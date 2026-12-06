@@ -1,0 +1,121 @@
+# PBD Self-Collision with CCD
+
+`OpenCloth_PBD_SelfCollision_CCD` stops the cloth from passing through itself by testing the **moving triangles and edges**, not just keeping particles apart. This is continuous collision detection (CCD). Unlike the [[particle-based version|PBD Self-Collision]], it cannot end up tangled: as long as the cloth starts without intersections, no motion, not even a violent drag, can pull it through itself.
+
+**Keys:** **1** hanging cloth scene (**R** releases the two pinned corners), **2** falling ribbon scene, **C** toggles self-collision, **W** wireframe, **Space** resets the scene. The window title shows the number of contacts and of particles frozen by the fail-safe.
+
+## Scenes
+
+* **1 – Hanging cloth:** the same 4 × 4 m sheet (30 × 30 quads) as in the particle-based demo, hanging above the ellipsoid. Release it and it drapes over the ellipsoid and piles up on the ground.
+* **2 – Falling ribbon:** a 0.3 × 6 m strip (4 × 80 quads) with a loose wave, dropped in front of the ellipsoid. It coils up on the ground, which gives lots of self-contact.
+
+## Why particles are not enough
+
+The particle-based demo pushes particles apart along the line between them. It never asks which side of the cloth a particle is on, so once a layer has passed through another one, it holds the crossed state in place. To prevent crossings, we have to detect the moment a vertex passes through a triangle, or an edge through another edge, and stop it there.
+
+## Continuous collision detection
+
+Within a substep, every particle moves in a straight line from its start position `X` to its end position `tmp_X` (after the PBD solver):
+
+```
+x(t) = X + t (tmp_X - X),   t in [0, 1]
+```
+
+A vertex can pass through a triangle, or an edge through another edge, only at a moment when the four points involved are **coplanar**. For points a, b, c, d moving linearly,
+
+```
+f(t) = ((b - a) × (c - a)) · (d - a)
+```
+
+is a cubic in t. Its roots in [0, 1] are the candidate collision times. At each root we compute the closest points (point–triangle or segment–segment) and check whether the primitives really touch. This is the method of Bridson, Fedkiw and Anderson (2002). Two kinds of pairs are tested:
+
+* **vertex–triangle**, for every vertex and every triangle it does not belong to
+* **edge–edge**, for every pair of edges that do not share a vertex
+
+A pair also counts as colliding if it **ends closer than the cloth thickness** (2 cm). That keeps layers a little apart, so CCD rarely has to deal with surfaces that already touch.
+
+### Robustness details
+
+* **Double precision.** The cubic is sensitive to rounding, so all CCD computations use doubles.
+* **Quick rejection.** On [0, 1] a cubic lies inside the convex hull of its Bernstein coefficients `c0`, `c0 + c1/3`, `c0 + (2c1 + c2)/3`, `c0 + c1 + c2 + c3`. If all four have the same sign there is no root, and that rejects most pairs before any root finding.
+* **Root finding.** The cubic is split at its extrema into monotonic pieces, and each piece with a sign change is bisected.
+* **Nearly coplanar motion.** When particles lie almost flat in one plane (cloth resting on the ground) and barely move, the cubic is dominated by rounding and can miss a crossing. As a backup, a pair also collides if it changes sides between start and end while it is close and overlapping.
+
+## Collision response
+
+Every collision is stored in one common form: four particles `i[k]` with weights `w[k]`, such that the separation along the contact normal `n` is `dot(n, Σ w[k] x[i[k]])`.
+
+| Pair | Weights |
+|---|---|
+| vertex p – triangle (a, b, c), closest point `u a + v b + s c` | `1, -u, -v, -s` |
+| edge (p1, p2) – edge (q1, q2), closest points at parameters α, β | `-(1-α), -α, 1-β, β` |
+
+`n` is oriented so that the separation was positive at the start of the substep. The response moves the end positions like a PBD constraint, in proportion to each particle's weight and inverse mass, until the pair is `thickness` apart again on the side it started on:
+
+```cpp
+delta = thickness - separation;
+s = delta / Σ w[k]² W[k];
+tmp_X[i[k]] += s * w[k] * W[k] * n;
+```
+
+Three limits keep this well behaved:
+
+* No particle moves more than half a grid spacing per pass. Otherwise a particle with a tiny weight, paired with others that cannot move, would get a huge kick.
+* A particle is never pushed into the ground. The ground collision of the next substep would push it back up, possibly through the layer above it.
+* Up to 5 passes. After the first pass, only pairs that include a particle moved in the previous pass are tested again; the others have not changed.
+
+## The fail-safe
+
+Pushing pairs apart can create new collisions with their neighbours, and 5 passes are not always enough. Anything that still **crosses** after the passes is put back at its start position `X`, which is collision free. Freezing can in turn create crossings with moving neighbours, so this repeats until nothing crosses. It always ends: at worst every particle involved is back where it started.
+
+This guarantees that the cloth never passes through itself. The price is that frozen particles lose their motion for that substep, so a very violent drag can make the cloth look briefly stuck.
+
+## Broad phase
+
+Testing all pairs of primitives every substep would be far too slow. Instead:
+
+* Every particle gets a **box** it is expected to stay in until the end of the frame: its start and end positions, plus 1.5 × its speed × the remaining time (at most 3 grid spacings), plus the thickness and a small margin. Each triangle and edge box is the union of its particles' boxes.
+* The boxes are entered into a **spatial hash**: cells of two grid spacings, sorted per table entry with a counting sort. Each vertex searches the cells of its box for triangles, and each edge searches for edges. Pairs whose boxes overlap become candidates.
+* The candidates are found **once per frame** and reused in all 4 substeps and all passes. If a particle leaves its box, they are rebuilt.
+* Particle speed is limited to one grid spacing per substep, which keeps the boxes small.
+
+## Other details
+
+* The dragged particle moves through `tmp_X` like any other particle, at most half a grid spacing per substep, so the collision handling sees its motion and can stop it at the cloth.
+* 4 substeps per 1/60 s with 10 PBD iterations each, as in the particle-based demo.
+
+## Results
+
+Measured in a test program that runs the demo's simulation code on the CPU. After every frame it checks every edge against every triangle for a proper crossing, in double precision:
+
+| Run | Self-collision (CCD) on | Off |
+|---|---|---|
+| Hanging cloth, released, no dragging | 0 crossings | up to 49 |
+| Hanging cloth, a corner dragged in loops at about 4, 8 and 11 m/s | 0 crossings | many |
+| Falling ribbon, no dragging | 0 crossings | up to 148 |
+| Falling ribbon, an end dragged in loops at about 4, 8 and 11 m/s | 0 crossings | many |
+
+**Cost** on the test machine: about 16–20 ms per 1/60 s while the cloth falls and rests, and up to about 65 ms during the most violent drag, when the fail-safe freezes many particles and the candidates are rebuilt often. The particle-based demo needs about 6–8 ms, and the cloth without self-collision about 3 ms.
+
+## Comparison with the particle-based demo
+
+| | [[PBD Self-Collision]] | PBD Self-Collision with CCD |
+|---|---|---|
+| Tests | particle pairs | vertex–triangle and edge–edge, over the whole substep |
+| Can tunnel or tangle | yes, under violent dragging | no |
+| Layer spacing | one grid spacing (0.133 m) | 2 cm |
+| Cost | lower | higher |
+| Code | about 100 lines | about 550 lines |
+
+## Possible improvements
+
+* **Impact zones** (Provot 1997, Bridson et al. 2002): instead of freezing the particles involved in unresolved collisions, move each group rigidly. This keeps their motion and looks smoother under violent dragging.
+* **Friction** between layers: limit the relative tangential motion at each contact.
+* A **BVH** instead of the spatial hash for the broad phase, which pays off on larger meshes.
+
+## References
+
+* R. Bridson, R. Fedkiw and J. Anderson, *Robust Treatment of Collisions, Contact and Friction for Cloth Animation*, SIGGRAPH 2002
+* X. Provot, *Collision and self-collision handling in cloth model dedicated to design garments*, Graphics Interface 1997
+* C. Ericson, *Real-Time Collision Detection*, Morgan Kaufmann 2004 (closest point routines)
+* M. Teschner et al., *Optimized Spatial Hashing for Collision Detection of Deformable Objects*, VMV 2003

@@ -76,7 +76,7 @@ The limits above make this hard to trigger by normal dragging, but they cannot r
 
 Robust solutions need more machinery:
 
-* **Prevent crossings completely** with continuous collision detection: test moving triangles against each other over the whole step (point–triangle and edge–edge tests), as in R. Bridson, R. Fedkiw and J. Anderson, *Robust Treatment of Collisions, Contact and Friction for Cloth Animation*, SIGGRAPH 2002. This is planned as the next self-collision demo.
+* **Prevent crossings completely** with continuous collision detection: test moving triangles against each other over the whole step (point–triangle and edge–edge tests), as in R. Bridson, R. Fedkiw and J. Anderson, *Robust Treatment of Collisions, Contact and Friction for Cloth Animation*, SIGGRAPH 2002. This is what the demo `OpenCloth_PBD_SelfCollision_CCD` does; see [[PBD Self-Collision with CCD]].
 * **Recover from crossings** by finding the intersecting regions and resolving them in the right direction: D. Baraff, A. Witkin and M. Kass, *Untangling Cloth*, SIGGRAPH 2003, or P. Volino and N. Magnenat-Thalmann, *Resolving Surface Collisions through Intersection Contour Minimization*, SIGGRAPH 2006.
 
 ## References

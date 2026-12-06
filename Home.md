@@ -17,6 +17,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_IMEX | Implicit-explicit integration (Desbrun et al.) — see [[IMEX Integration]] |
 | OpenCloth_PositionBasedDynamics | Position based dynamics (Müller et al.) — see [[Verlet and PBD]] |
 | OpenCloth_PBD_SelfCollision | Position based dynamics with self-collision and spatial hashing — see [[PBD Self-Collision]] |
+| OpenCloth_PBD_SelfCollision_CCD | Position based dynamics with self-collision by continuous collision detection; hanging cloth and falling ribbon scenes — see [[PBD Self-Collision with CCD]] |
 | OpenCloth_CoRotated_Linear_FEM | Co-rotated linear FEM with plasticity |
 | OpenCloth_MeshlessFEM | Meshless FEM |
 | OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
@@ -33,6 +34,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[IMEX Integration]]: the Desbrun et al. method as implemented here
 * [[Adding Wind and Collision]]: external forces and the ellipsoid collision
 * [[PBD Self-Collision]]: keeping the cloth from passing through itself, and the tangling limitation
+* [[PBD Self-Collision with CCD]]: continuous collision detection, so the cloth can never pass through itself
 * [[Release History]]: what changed in each release, and what is planned
 
 ## Live WebGL demos

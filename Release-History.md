@@ -3,6 +3,7 @@
 ## Since 0.1
 
 * New demo **OpenCloth_PBD_SelfCollision**: particle-based self-collision with spatial hashing, built on the position based dynamics demo. See [[PBD Self-Collision]], including its limitation: a cloth that has already been pulled through itself stays tangled.
+* New demo **OpenCloth_PBD_SelfCollision_CCD**: self-collision by continuous collision detection (vertex–triangle and edge–edge), with a fail-safe, so the cloth cannot pass through itself. Hanging cloth and falling ribbon scenes. See [[PBD Self-Collision with CCD]].
 * CUDA demo: switching mode with Space carries the cloth state over, so every mode continues from where the previous one stopped.
 * Textured WebGL demo: the texture is loaded with CORS and is now 256×256, so it works when served from raw.githack.com.
 
@@ -41,7 +42,7 @@ Before moving to GitHub, the project was hosted on Google Code, where an IMEX im
 
 Ideas that have been on the list, in no particular order:
 
-* self-collision with continuous collision detection (point-triangle and edge-edge tests over the whole step), so the cloth cannot pass through itself even under violent dragging
+* rigid impact zones and friction for the CCD self-collision demo
 * untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
 * spatial hashing or kd-trees for fast neighbour search
 * more collision primitives (spheres, boxes, convex hulls, meshes)

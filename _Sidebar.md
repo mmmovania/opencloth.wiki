@@ -13,6 +13,7 @@
 * [[IMEX Integration]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
+* [[PBD Self-Collision with CCD]]
 
 **Project**
 * [[Release History]]
