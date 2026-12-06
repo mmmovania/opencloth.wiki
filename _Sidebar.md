@@ -12,6 +12,7 @@
 * [[Verlet Integration on the GPU]]
 * [[IMEX Integration]]
 * [[Adding Wind and Collision]]
+* [[PBD Self-Collision]]
 
 **Project**
 * [[Release History]]

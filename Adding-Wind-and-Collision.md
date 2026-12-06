@@ -45,7 +45,7 @@ One OpenGL pitfall: `glutWireSphere` passes its vertices as a client-memory poin
 
 ## Beyond this
 
-The demos only collide with an ellipsoid and the floor, and the cloth can pass through itself. For more general collision detection and response, including self-collision, good starting points are:
+The demos collide with an ellipsoid and the floor. Only `OpenCloth_PBD_SelfCollision` stops the cloth passing through itself; see [[PBD Self-Collision]]. For more general collision detection and response, good starting points are:
 
 * X. Provot, [Collision and self-collision handling in cloth model dedicated to design garments](http://graphics.stanford.edu/courses/cs468-02-winter/Papers/Collisions_vetements.pdf)
 * Chapter 8 of *Cloth Modeling and Animation* (Eischen et al.), which the authors shared [online](http://legacy.mae.ncsu.edu/directories/faculty/eischen/AKPeters-Chap8.pdf)
