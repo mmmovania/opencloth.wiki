@@ -1,0 +1,67 @@
+# Verlet Integration on the GPU
+
+Verlet integration maps well to the GPU: every particle can be updated independently from the positions of the previous step. Two demos show this:
+
+* **OpenCloth_Verlet_GLSL(GPGPU)** runs the cloth in GLSL fragment shaders, and can switch to the CPU for comparison.
+* **OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU** runs the same 64×64 cloth on the CPU (plain and optimized), in GLSL, in CUDA and in OpenCL. Press space to switch mode.
+
+The GLSL implementation follows the point-centric approach described by [Georgii et al.](http://wwwcg.in.tum.de/Research/data/Publications/simpra05.pdf). The paper also describes an edge-centric variant, which OpenCloth does not use.
+
+## Data layout and ping-pong
+
+Each particle is one texel (GLSL) or one array element (CUDA, OpenCL) holding its position. Verlet needs the previous position too, so there are two arrays: `X` (current) and `X_last` (previous).
+
+A pass cannot read and write the same buffer, so there are two copies of the pair, indexed by `readID` and `writeID`. Each pass reads `X[readID]` and `X_last[readID]`, writes `X[writeID]` and `X_last[writeID]`, and then swaps the two indices. In GLSL the two pairs are the colour attachments of two framebuffer objects, written with multiple render targets (`glDrawBuffers(2, mrt)`). A pass draws a full screen quad so that the fragment shader runs once per particle.
+
+```cpp
+void GPGPUPass(GLSLShader& shader) {
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, fboID[writeID]);
+    glDrawBuffers(2, mrt);
+    // bind X[readID] to unit 0 and X_last[readID] to unit 1
+    shader.Use();
+        DrawFullScreenQuad();
+    shader.UnUse();
+    std::swap(readID, writeID);
+}
+```
+
+## The Verlet pass
+
+Per particle (`shaders/verlet.fs`, `verlet_kernel.cu`, `verlet_kernel.cl`):
+
+```
+x      = X[i];   x_last = X_last[i]
+v      = (x - x_last) / dt
+F      = gravity * mass + damping * v
+for each of the 12 neighbours (4 structural, 4 shear, 4 bend):
+    F += spring force (Hooke + damping along the spring)
+a      = F / mass                       (0 for the two pinned corners)
+x_new  = 2x - x_last + a·dt²
+collide with the ellipsoid and the floor
+X[i] = x_new;   X_last[i] = x
+```
+
+The constants (spring stiffness and damping, gravity, mass, damping, the substep dt and the ellipsoid matrices) are set once in `main.cpp`. The GLSL shader receives them as uniforms. The CUDA kernel receives them as one `ClothParams` struct passed by value (see `cloth_params.h`). The OpenCL kernel receives them as kernel arguments. Before release 0.1, each backend had its own hard-coded copy, and the copies had drifted apart.
+
+## Time stepping
+
+Each frame takes as many fixed 1/60 s steps as the elapsed time requires (see [[Units and Time Stepping]]). Every step is 16 substeps, and each substep is:
+
+1. one Verlet pass
+2. two [[Strain Limiting]] passes (`shaders/strain.fs`, the `strainLimit` kernels)
+
+That is 48 passes or kernel launches per 1/60 s. This costs little on a 64×64 grid, and it lets every mode run at the same real-time speed regardless of frame rate.
+
+## Getting the positions to the screen
+
+* **GLSL:** the final positions are copied into the vertex buffer with a pixel buffer readback (`glReadPixels` into `GL_PIXEL_PACK_BUFFER`).
+* **CUDA:** the vertex buffer is registered with CUDA (`cudaGraphicsGLRegisterBuffer`). The kernels write the positions straight into it while it is mapped.
+* **OpenCL:** the kernel writes to an OpenCL buffer that is read back into the mapped vertex buffer.
+
+## Dragging points
+
+To pick a point, its position is read from the vertex buffer. The buffer must be bound before `glMapBuffer`; mapping with nothing bound returns NULL. Dragging writes the new position into both the current and the previous position, so the point has zero velocity. In GLSL this is `glTexSubImage2D` into the two textures. In CUDA and OpenCL, `SetPointCUDA` and `SetPointOpenCL` write into the buffers that the next launch reads.
+
+## Known limitation
+
+Each mode in the CUDA demo keeps its own copy of the cloth, so switching mode continues from wherever that mode last stopped.

@@ -1,1 +1,57 @@
-Welcome to the opencloth wiki!
+# OpenCloth
+
+OpenCloth is a collection of OpenGL cloth simulation demos. Each method is implemented as simply as possible, in a single source file, so that learners can see exactly what it takes to get a cloth simulation running, without wrapping the code in a library or a class hierarchy. It is not meant to be dropped into a game engine; it is meant to be read, run and then re-implemented in your own engine or on another platform or graphics API.
+
+## Methods
+
+All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with.
+
+| Demo | Method |
+|---|---|
+| OpenCloth_ExplicitEuler | Explicit (forward) Euler integration |
+| OpenCloth_ExplicitEuler_TextureMapped_Lit | Explicit Euler with texture mapping and lighting |
+| OpenCloth_ExplicitEuler_Wind | Explicit Euler with a wind force |
+| OpenCloth_SemiImplicit | Semi-implicit (symplectic) Euler |
+| OpenCloth_Verlet | Verlet integration |
+| OpenCloth_ImplicitEuler | Implicit Euler (Baraff & Witkin) solved with conjugate gradients |
+| OpenCloth_IMEX | Implicit-explicit integration (Desbrun et al.) — see [[IMEX Integration]] |
+| OpenCloth_PositionBasedDynamics | Position based dynamics (Müller et al.) — see [[Verlet and PBD]] |
+| OpenCloth_CoRotated_Linear_FEM | Co-rotated linear FEM with plasticity |
+| OpenCloth_MeshlessFEM | Meshless FEM |
+| OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
+| OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
+| OpenCloth_WebGL | WebGL port of the explicit Euler demo |
+
+## Pages
+
+* [[Building and Running]]: download, build with Visual Studio, controls
+* [[Units and Time Stepping]]: the physical units, the fixed time step and why explicit methods need substeps
+* [[Strain Limiting]]: Provot's dynamic inverse on the CPU and on the GPU
+* [[Verlet and PBD]]: how Verlet integration and position based dynamics differ
+* [[Verlet Integration on the GPU]]: the GLSL ping-pong approach and the CUDA/OpenCL kernels
+* [[IMEX Integration]]: the Desbrun et al. method as implemented here
+* [[Adding Wind and Collision]]: external forces and the ellipsoid collision
+* [[Release History]]: what changed in each release, and what is planned
+
+## Live WebGL demos
+
+* [Live WebGL Demo 1](https://raw.githack.com/mmmovania/opencloth/master/OpenCloth_WebGL/WebGLOpenCloth.html)
+* [Live WebGL Demo 2](https://raw.githack.com/mmmovania/opencloth/master/OpenCloth_WebGL/WebGLOpenClothTextured.html)
+
+## Videos
+
+* [Explicit Euler integration](http://www.youtube.com/watch?v=5MuzlGmLngY)
+* [Manipulation](http://www.youtube.com/watch?v=2E7h38U5-as)
+
+## Understanding the code
+
+If something in the code does not make sense, the SIGGRAPH 2008 course notes [Realtime Physics](http://www.matthiasmueller.info/realtimephysics/) by Müller et al. cover most of the methods used here.
+
+## Publications using OpenCloth
+
+* M. Vo, S. G. Narasimhan, and Y. Sheikh, [Texture Illumination Separation for Single-shot Structured Light Reconstruction](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=7121014), IEEE Transactions on Pattern Analysis and Machine Intelligence (PAMI), June 2015.
+* M. Vo, S. G. Narasimhan, and Y. Sheikh, [Separating Texture and Illumination for Single-Shot Structured Light Reconstruction](https://www.cs.cmu.edu/~ILIM/projects/IL/TextIllumSep/papers/CCD14.pdf), CVPR Workshops, June 2014.
+* Hanwen Li and Yi Wan, [An object-oriented system for dynamics-based 3D cloth simulation](http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=6221705), IEEE ICIST, March 2012.
+* Stephen Spinks, [Mass Spring Particle Systems](http://www.stephenspinks.com/project.html), BSc (Hons.) Final Year Report, University of Glamorgan, May 2012.
+
+If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
