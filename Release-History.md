@@ -40,13 +40,4 @@ Before moving to GitHub, the project was hosted on Google Code, where an IMEX im
 
 ## Planned
 
-Ideas that have been on the list, in no particular order:
-
-* rigid impact zones and friction for the CCD self-collision demo
-* untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
-* spatial hashing or kd-trees for fast neighbour search
-* more collision primitives (spheres, boxes, convex hulls, meshes)
-* hierarchical position based dynamics
-* a single demo application with all methods
-* a platform independent library
-* soft bodies (tetrahedral and hexahedral FEM)
+See the [[Roadmap]].

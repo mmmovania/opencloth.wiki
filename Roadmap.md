@@ -1,0 +1,68 @@
+# Roadmap
+
+OpenCloth 0.1 is a set of single-file demos. The next releases add collision handling (broad phase, narrow phase, continuous collision detection, robust contact) and current solvers such as XPBD and Vertex Block Descent. All of these share the same collision machinery, so copying it into every demo would leave many diverging versions of the same BVH and CCD code, and methods could not be compared fairly.
+
+OpenCloth therefore grows a small **core library**, and keeps the single-file demos on top of it. A learner can still read one short file per method; the shared machinery lives in core, where it is written and tested once.
+
+Each milestone has a [GitHub milestone](https://github.com/mmmovania/opencloth/milestones) with one issue per item.
+
+## Structure
+
+```
+core/      simulation only, no OpenGL: math, cloth mesh, collision, solvers, tests
+app/       one showcase application (Dear ImGui + GLFW) hosting every method
+demos/     one readable main.cpp per method, built on core
+classic/   the 0.1 demos, kept as they are
+```
+
+Every new method ships as three things: the code in core, a short demo, and a wiki page, the way [[PBD Self-Collision]] and [[PBD Self-Collision with CCD]] were added.
+
+## Design rules
+
+1. **Core never includes OpenGL.** Rendering lives in the app and the demos only. Core stays usable as middleware, can be tested without a window, and can be built for the web later.
+2. **Collision is separate from solving.** The pipeline is broad phase → candidate pairs → narrow phase and CCD → contacts, and every solver consumes the same contacts. Comparing XPBD with VBD on the same scene then compares the solvers, not two collision implementations.
+3. **Structure of arrays** for particle data (positions, velocities, inverse masses), so the same layout maps to CUDA.
+4. **Every feature comes with a test.** Headless regression tests check for NaNs, energy bounds and, once collision is in, that no triangle intersects another after a step.
+
+## Milestones
+
+### 0.2: Foundation (no new physics)
+* CMake build for Windows, Linux and macOS, next to the Visual Studio solution
+* core cloth mesh: particles, edges, triangles, bending pairs, pinned particles
+* shared code moved out of the demos: picking and the mouse spring, fixed time stepping, camera, ground and ellipsoid colliders
+* explicit Euler, implicit Euler, Verlet and PBD ported to core
+* showcase app with a method selector, parameter sliders and timing plots
+* headless regression tests
+
+### 0.3: Collision infrastructure
+* broad phase: AABB bounding volume hierarchy with refitting (cloth topology does not change), and a spatial hash, with a benchmark comparing them
+* narrow phase: vertex–triangle and edge–edge proximity tests
+* continuous collision detection moved from the CCD demo into core
+* one contact representation for all solvers: normal, distance, barycentric coordinates, friction
+* collision with triangle meshes and signed distance fields, not only analytic shapes
+
+### 0.4: Solvers
+* XPBD, and small-steps XPBD. A small step from PBD, so it is the first test of the core design.
+* Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts
+* optionally Projective Dynamics, which sits between PBD and implicit methods
+
+### 0.5: Robust contact
+* predictive contacts
+* ESIC and other intersection-free contact methods
+* rigid impact zones as the fail-safe for CCD
+* untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
+* friction for cloth–object and cloth–cloth contact
+* standard benchmark scenes: drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel
+
+### 0.6: GPU
+* GPU bounding volume hierarchy (linear BVH, Karras 2012)
+* CUDA XPBD and VBD
+
+### 1.0
+* stable core API and documentation
+* benchmark results for all methods in the wiki
+
+## Later
+* hierarchical position based dynamics
+* more collision primitives (boxes, convex hulls)
+* soft bodies with tetrahedral and hexahedral FEM

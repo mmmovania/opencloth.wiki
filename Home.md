@@ -35,7 +35,8 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[Adding Wind and Collision]]: external forces and the ellipsoid collision
 * [[PBD Self-Collision]]: keeping the cloth from passing through itself, and the tangling limitation
 * [[PBD Self-Collision with CCD]]: continuous collision detection, so the cloth can never pass through itself
-* [[Release History]]: what changed in each release, and what is planned
+* [[Release History]]: what changed in each release
+* [[Roadmap]]: the plan for 0.2 to 1.0: a core library, collision infrastructure and current solvers
 
 ## Live WebGL demos
 
