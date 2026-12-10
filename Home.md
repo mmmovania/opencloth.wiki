@@ -22,7 +22,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_MeshlessFEM | Meshless FEM |
 | OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
-| OpenCloth_WebGL | WebGL port of the explicit Euler demo |
+| OpenCloth_WebGL | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured |
 
 ## Pages
 
