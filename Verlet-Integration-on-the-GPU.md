@@ -32,10 +32,11 @@ Per particle (`shaders/verlet.fs`, `verlet_kernel.cu`, `verlet_kernel.cl`):
 ```
 x      = X[i];   x_last = X_last[i]
 v      = (x - x_last) / dt
-F      = gravity * mass + damping * v
+m      = mass of an interior particle, halved on an edge (a quarter at a corner)
+F      = (gravity + damping * v) * m
 for each of the 12 neighbours (4 structural, 4 shear, 4 bend):
     F += spring force (Hooke + damping along the spring)
-a      = F / mass                       (0 for the two pinned corners)
+a      = F / m                          (0 for the two pinned corners)
 x_new  = 2x - x_last + a·dt²
 collide with the ellipsoid and the floor
 X[i] = x_new;   X_last[i] = x
@@ -45,12 +46,12 @@ The constants (spring stiffness and damping, gravity, mass, damping, the substep
 
 ## Time stepping
 
-Each frame takes as many fixed 1/60 s steps as the elapsed time requires (see [[Units and Time Stepping]]). Every step is 16 substeps, and each substep is:
+Each frame takes as many fixed 1/60 s steps as the elapsed time requires (see [[Units and Time Stepping]]). Every step is 48 substeps, and each substep is:
 
 1. one Verlet pass
 2. two [[Strain Limiting]] passes (`shaders/strain.fs`, the `strainLimit` kernels)
 
-That is 48 passes or kernel launches per 1/60 s. This costs little on a 64×64 grid, and it lets every mode run at the same real-time speed regardless of frame rate.
+That is 144 passes or kernel launches per 1/60 s. The particles of the 64×64 grid weigh less than a gram (see [[Units and Time Stepping]]), so Verlet needs these small steps. This costs little on the GPU, and it lets every mode run at the same real-time speed regardless of frame rate.
 
 ## Getting the positions to the screen
 

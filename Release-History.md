@@ -5,6 +5,8 @@
 * New demo **OpenCloth_PBD_SelfCollision**: particle-based self-collision with spatial hashing, built on the position based dynamics demo. See [[PBD Self-Collision]], including its limitation: a cloth that has already been pulled through itself stays tangled.
 * New demo **OpenCloth_PBD_SelfCollision_CCD**: self-collision by continuous collision detection (vertex–triangle and edge–edge), with a fail-safe, so the cloth cannot pass through itself. Hanging cloth and falling ribbon scenes. See [[PBD Self-Collision with CCD]].
 * CUDA demo: switching mode with Space carries the cloth state over, so every mode continues from where the previous one stopped.
+* **Fabric weight in gsm:** every cloth demo takes its mass from `FABRIC_GSM` (200 g/m², medium cotton), spread over the particles as lumped masses (edges half, corners a quarter), with air damping per kg. The explicit demos take more substeps, since the light edge particles need smaller steps. See [[Units and Time Stepping]].
+* Mouse dragging with a damped spring in every non-PBD demo, and with a mouse line in the PBD demos.
 * Textured WebGL demo: the texture is loaded with CORS and is now 256×256, so it works when served from raw.githack.com.
 
 ## 0.1 (December 2026)
