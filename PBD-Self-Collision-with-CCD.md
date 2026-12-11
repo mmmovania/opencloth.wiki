@@ -1,5 +1,3 @@
-# PBD Self-Collision with CCD
-
 `OpenCloth_PBD_SelfCollision_CCD` stops the cloth from passing through itself by testing the **moving triangles and edges**, not just keeping particles apart. This is continuous collision detection (CCD). Unlike the [[particle-based version|PBD Self-Collision]], it cannot end up tangled: as long as the cloth starts without intersections, no motion, not even a violent drag, can pull it through itself.
 
 **Keys:** **1** hanging cloth scene (**R** releases the two pinned corners), **2** falling ribbon scene, **C** toggles self-collision, **D** cycles the broad-phase debug view, **W** wireframe, **Space** resets the scene. The window title shows the number of contacts and of particles frozen by the fail-safe, and the time spent in the broad and narrow phase.
