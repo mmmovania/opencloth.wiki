@@ -1,5 +1,3 @@
-# Release History
-
 ## Since 0.1
 
 * New demo **OpenCloth_PBD_SelfCollision**: particle-based self-collision with spatial hashing, built on the position based dynamics demo. See [[PBD Self-Collision]], including its limitation: a cloth that has already been pulled through itself stays tangled.
