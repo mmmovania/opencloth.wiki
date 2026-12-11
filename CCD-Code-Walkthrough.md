@@ -1,5 +1,3 @@
-# CCD Code Walkthrough
-
 This guide explains `OpenCloth_PBD_SelfCollision_CCD/main.cpp`, the position based dynamics cloth that cannot pass through itself. It follows the code in the order it runs, with line references, so you can read it side by side with the source.
 
 **Line numbers** such as [L858](https://github.com/mmmovania/opencloth/blob/f764c83/OpenCloth_PBD_SelfCollision_CCD/main.cpp#L858) are links to that line of `OpenCloth_PBD_SelfCollision_CCD/main.cpp` at commit [`f764c83`](https://github.com/mmmovania/opencloth/tree/f764c83), the version this page describes. Later versions of the file may have moved the code, but the links always open this one.
