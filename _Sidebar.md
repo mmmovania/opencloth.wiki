@@ -14,6 +14,7 @@
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]
+  * [[CCD Code Walkthrough]]
 
 **Project**
 * [[Release History]]
