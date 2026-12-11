@@ -1,5 +1,3 @@
-# IMEX Integration
-
 `OpenCloth_IMEX` implements the implicit-explicit method of Desbrun, Schröder and Barr, [Interactive Animation of Structured Deformable Objects](http://www.multires.caltech.edu/pubs/GI99.pdf) (Graphics Interface 1999).
 
 Explicit methods are cheap but need tiny time steps with stiff springs. Implicit methods are stable at large steps but must solve a large linear system every step. IMEX sits in between: it treats the **linear** part of the spring forces implicitly, with a matrix that is computed once at start-up, and fixes the error this introduces with a cheap **corrector**.
