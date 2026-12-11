@@ -1,5 +1,3 @@
-# PBD Self-Collision
-
 `OpenCloth_PBD_SelfCollision` adds self-collision to the [[position based dynamics|Verlet and PBD]] cloth. Without it, a folding cloth passes straight through itself. This page explains the approach, how its parameters were chosen, and its main limitation.
 
 Press **R** to release the sheet so it falls onto the ellipsoid and folds, **C** to toggle self-collision, **W** for wireframe and **Space** to reset. The window title shows the current number of contacts.
