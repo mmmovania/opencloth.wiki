@@ -78,6 +78,23 @@ Testing all pairs of primitives every substep would be far too slow. Instead:
 * The boxes are entered into a **spatial hash**: cells of two grid spacings, sorted per table entry with a counting sort. Each vertex searches the cells of its box for triangles, and each edge searches for edges. Pairs whose boxes overlap become candidates.
 * The candidates are found **once per frame** and reused in all 4 substeps and all passes. If a particle leaves its box, they are rebuilt.
 * Particle speed is limited to one grid spacing per substep, which keeps the boxes small.
+* **Substep box test.** The frame boxes are large while the cloth moves fast (40,000–130,000 candidates), and most candidate pairs are far apart within any one substep. So before the narrow phase, each pair is checked against the particles' boxes for the current substep only: start to end position, enlarged by the thickness. Every narrow-phase test needs the two primitives to come within the thickness during the substep, so a pair whose substep boxes are apart is skipped. This skips about 85% of the candidates and makes the demo 1.8–2.8× faster. Rebuilding the candidates every substep with tight boxes instead was tried, and was slower: the rebuild costs more than it saves.
+
+### Debug view
+
+Press **D** to cycle through views of the broad phase:
+
+| View | Shows |
+|---|---|
+| hash grid cells | the cells of the triangle hash that hold at least one triangle box, blue (one triangle) to red (the most crowded cell) |
+| particle boxes | every particle's box for the frame (yellow); fast particles get large boxes |
+| candidate pairs | vertex to triangle centre (orange) and edge centre to edge centre (magenta) for pairs that went to the narrow phase; dark lines are pairs skipped by the substep box test |
+
+The window title shows the broad-phase rebuilds and time, the candidates, the pairs tested in the narrow phase, and the narrow-phase time per frame.
+
+### Why a hanging cloth still costs time
+
+Even when the cloth hangs still, about 6,000 candidate pairs reach the narrow phase: triangles a grid spacing or two apart in the flat cloth. They are close, so no box test can skip them, yet a flat or gently curved region cannot collide with itself. Skipping them needs **self-collision culling**: normal cones (Provot 1997; Volino and Magnenat-Thalmann 1994) on a bounding volume hierarchy, which skip whole regions whose normals all point roughly the same way, or connectivity-based culling (Tang et al. 2008). See *Possible improvements*.
 
 ## Other details
 
@@ -111,7 +128,7 @@ Measured in a test program that runs the demo's simulation code on the CPU. Afte
 
 * **Impact zones** (Provot 1997, Bridson et al. 2002): instead of freezing the particles involved in unresolved collisions, move each group rigidly. This keeps their motion and looks smoother under violent dragging.
 * **Friction** between layers: limit the relative tangential motion at each contact.
-* A **BVH** instead of the spatial hash for the broad phase, which pays off on larger meshes.
+* A **BVH with normal cones** for the broad phase. The cloth's topology never changes, so the hierarchy can be built once and refitted every step, which Teschner et al. (2004) report as about ten times faster than rebuilding. Its main advantage for self-collision is normal-cone culling, which skips flat regions entirely (see *Why a hanging cloth still costs time*). The spatial hash cannot do that, though PSCC (Tang et al. 2018) adds normal cones to spatial hashing on the GPU. The Roadmap (0.3) plans both, with a benchmark.
 
 ## References
 
