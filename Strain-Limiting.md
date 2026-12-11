@@ -1,5 +1,3 @@
-# Strain Limiting
-
 Mass-spring cloth with realistic stiffness still stretches visibly near the pinned corners, where every spring below them pulls on a few springs at the top. Making the springs stiffer would need ever smaller time steps. Instead, OpenCloth uses the strain limiting of Provot (*Deformation constraints in a mass-spring model to describe rigid cloth behavior*, Graphics Interface 1995): after each step, any spring longer than its allowed length is shortened directly by moving its end points.
 
 ## CPU version
