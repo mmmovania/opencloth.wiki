@@ -1,5 +1,3 @@
-# Units and Time Stepping
-
 Since release 0.1 all demos use SI units and the same time stepping scheme, so their parameters can be compared with each other and with the literature.
 
 ## Units
