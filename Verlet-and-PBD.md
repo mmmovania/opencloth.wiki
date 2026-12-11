@@ -1,5 +1,3 @@
-# Verlet and PBD
-
 A common question is how Jakobsen's Verlet-based approach differs from position based dynamics (PBD).
 
 Every cloth simulation method does the same three things in each step:
