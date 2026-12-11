@@ -1,5 +1,3 @@
-# Building and Running
-
 ## Running the prebuilt demos
 
 Download the zip from the latest [release](https://github.com/mmmovania/opencloth/releases), or clone the repository. The 64-bit Windows executables are in the `bin` folder together with everything they need at run time:
