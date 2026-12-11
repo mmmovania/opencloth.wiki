@@ -1,5 +1,3 @@
-# Verlet Integration on the GPU
-
 Verlet integration maps well to the GPU: every particle can be updated independently from the positions of the previous step. Two demos show this:
 
 * **OpenCloth_Verlet_GLSL(GPGPU)** runs the cloth in GLSL fragment shaders, and can switch to the CPU for comparison.
