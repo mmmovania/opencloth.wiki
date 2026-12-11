@@ -1,5 +1,3 @@
-# Adding Wind and Collision
-
 ## Wind
 
 Wind is just another external force. It is added in `ComputeForces`, next to gravity. `OpenCloth_ExplicitEuler_Wind` treats the wind as an acceleration, like gravity, so both are scaled by the particle mass. Press W to toggle it.
