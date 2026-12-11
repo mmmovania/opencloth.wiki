@@ -25,7 +25,7 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 ## Milestones
 
 ### 0.2: Foundation (no new physics)
-* CMake build for Windows, Linux and macOS, next to the Visual Studio solution
+* CMake build for Windows, Linux and macOS, next to the Visual Studio solution (done)
 * core cloth mesh: particles, edges, triangles, bending pairs, pinned particles
 * shared code moved out of the demos: picking and the mouse spring, fixed time stepping, camera, ground and ellipsoid colliders
 * explicit Euler, implicit Euler, Verlet and PBD ported to core
