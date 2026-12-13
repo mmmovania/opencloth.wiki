@@ -1,13 +1,32 @@
 `OpenCloth_PBD_SelfCollision_CCD` stops the cloth from passing through itself by testing the **moving triangles and edges**, not just keeping particles apart. This is continuous collision detection (CCD). Unlike the [[particle-based version|PBD Self-Collision]], it cannot end up tangled: as long as the cloth starts without intersections, no motion, not even a violent drag, can pull it through itself.
 
-**Keys:** **1** hanging cloth scene (**R** releases the two pinned corners), **2** falling ribbon scene, **C** toggles self-collision, **D** cycles the broad-phase debug view, **W** wireframe, **Space** resets the scene. The window title shows the number of contacts and of particles frozen by the fail-safe, and the time spent in the broad and narrow phase.
+**Keys:** **1** hanging cloth (**R** releases the two pinned corners), **2** ribbon around a cylinder, **3** cloth on a rotating sphere, **4** falling ribbon, **5** twisting ribbon, **C** toggles self-collision, **D** cycles the broad-phase debug view, **W** wireframe, **Space** resets the scene. The window title shows the number of contacts and of particles frozen by the fail-safe, and the time spent in the broad and narrow phase.
 
 For a line-by-line explanation of the code, with links into the source, see [[CCD Code Walkthrough]].
 
 ## Scenes
 
+Scenes 2 and 3 follow the classic examples of Bridson, Fedkiw and Anderson (2002).
+
 * **1 – Hanging cloth:** the same 4 × 4 m sheet (30 × 30 quads) as in the particle-based demo, hanging above the ellipsoid. Release it and it drapes over the ellipsoid and piles up on the ground.
-* **2 – Falling ribbon:** a 0.3 × 6 m strip (4 × 80 quads) with a loose wave, dropped in front of the ellipsoid. It coils up on the ground, which gives lots of self-contact.
+* **2 – Ribbon around a cylinder:** a 0.2 × 3.9 m ribbon (4 × 78 quads) loops under a horizontal cylinder. Its two upper end rows first move together, then turn around each other, 2.5 turns in 10 s, while coming down 0.5 m. The two strands twist into a rope that tightens onto the cylinder. The ends come down because winding the strands around each other takes up ribbon length; with the ends held at a fixed height, the ribbon would have to stretch instead.
+* **3 – Cloth on a rotating sphere:** a 3.2 × 3.2 m cloth (40 × 40 quads) drapes over a sphere of 0.5 m radius resting on the ground. After 2 s the sphere starts to spin about the vertical axis (2 rad/s). It grips the cloth by friction and drags it around, while the cloth lying on the ground holds back, so the cloth twists into folds around the sphere.
+* **4 – Falling ribbon:** a 0.3 × 10 m strip (4 × 134 quads) with a loose wave, dropped from 12 m in front of the ellipsoid. It coils up on the ground, which gives lots of self-contact.
+* **5 – Twisting ribbon:** a floating 0.2 × 3 m ribbon (4 × 60 quads, no gravity). Its two end rows turn about the ribbon's long axis in opposite directions (10 turns in 20 s) while they move together. The ribbon first twists into a helix, then forms a loop that winds around itself into a tight coil, like an over-twisted rubber band. A wider ribbon, more turns or a faster twist stretch it instead, because the position based constraints give way before the ribbon buckles.
+
+In scenes 2 and 5 the end rows are **driven**: they have zero inverse mass, and each substep `DrivenEndPosition` moves them through `tmp_X`, like the dragged particle. So the continuous collision detection sees their motion, and the constraints and collisions never move them.
+
+### Colliders and friction
+
+The cylinder and the sphere push particles out of their surface (plus 1 cm) after the constraints, and apply **Coulomb friction** in the position based form of Macklin et al. (2014), `FrictionCorrection`:
+
+* `depth` is how far the contact pushed the particle out in this substep, which is proportional to the normal force;
+* `slide` is how far the particle moved along the surface in this substep, relative to the surface;
+* if `|slide| < μ·depth`, the particle sticks (static friction); otherwise it slides on, slowed down by `μ·depth` (kinetic friction).
+
+For the spinning sphere, `slide` is measured relative to the moving surface, `ω × r · h`, which is what makes the sphere drag the cloth. The coefficients are μ = 0.5 for the cylinder, μ = 5 for the sphere (rubbery: a draped cloth presses only lightly on it, and a smaller μ lets the sphere spin underneath), and μ = 0.8 for the ground in the sphere scene. Gripping the cloth completely on both the sphere and the ground stretched it up to five times its length, since nothing could slip; with Coulomb friction on the ground, the cloth there slips once the twist pulls hard enough.
+
+The other scenes keep the ground friction of the other demos (half the sliding removed per substep) and the ellipsoid without friction.
 
 ## Why particles are not enough
 
@@ -127,7 +146,7 @@ Measured in a test program that runs the demo's simulation code on the CPU. Afte
 ## Possible improvements
 
 * **Impact zones** (Provot 1997, Bridson et al. 2002): instead of freezing the particles involved in unresolved collisions, move each group rigidly. This keeps their motion and looks smoother under violent dragging.
-* **Friction** between layers: limit the relative tangential motion at each contact.
+* **Friction** between layers: limit the relative tangential motion at each contact, as the colliders already do.
 * A **BVH with normal cones** for the broad phase. The cloth's topology never changes, so the hierarchy can be built once and refitted every step, which Teschner et al. (2004) report as about ten times faster than rebuilding. Its main advantage for self-collision is normal-cone culling, which skips flat regions entirely (see *Why a hanging cloth still costs time*). The spatial hash cannot do that, though PSCC (Tang et al. 2018) adds normal cones to spatial hashing on the GPU. The Roadmap (0.3) plans both, with a benchmark.
 
 ## References

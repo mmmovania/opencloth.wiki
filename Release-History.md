@@ -6,6 +6,7 @@
 * **Fabric weight in gsm:** every cloth demo takes its mass from `FABRIC_GSM` (200 g/m², medium cotton), spread over the particles as lumped masses (edges half, corners a quarter), with air damping per kg. The explicit demos take more substeps, since the light edge particles need smaller steps. See [[Units and Time Stepping]].
 * Mouse dragging with a damped spring in every non-PBD demo, and with a mouse line in the PBD demos.
 * **CCD demo 1.8–2.8× faster** with a per-substep box test before the narrow phase, and a broad-phase debug view on **D**. See [[PBD Self-Collision with CCD]].
+* **CCD demo scenes:** ribbon twisted around a cylinder and cloth on a rotating sphere (after Bridson et al. 2002), a twisting ribbon, and a longer falling ribbon dropped from 12 m. The cylinder and sphere have Coulomb friction. See [[PBD Self-Collision with CCD]].
 * **WebGL demos on three.js r187:** ES modules loaded from a CDN through an import map, split into `cloth.js` (simulation), `app.js` (scene, fixed time step, mouse dragging, controls panel) and one entry module per page. The cloth is a `PlaneGeometry` whose vertex buffer the simulation writes directly.
 * Textured WebGL demo: the texture is loaded with CORS and is now 256×256, so it works when served from raw.githack.com.
 
