@@ -33,24 +33,41 @@ cmake -S . -B build
 cmake --build build --config Release
 ```
 
-The demos are written to `build/bin` (`build/bin/Release` with a Visual Studio generator), together with the GPU demos' `shaders/` folder, `verlet_kernel.cl` and, on Windows, the freeglut and GLEW DLLs. Run a demo from that folder, since the GPU demos load their shaders from the working folder:
+The demos are written to `build/bin` (`build/bin/Release` with a Visual Studio generator), together with the GPU demos' `shaders/` folder, `verlet_kernel.cl` and, on Windows, the freeglut and GLEW DLLs from `dep\`. Run a demo from that folder, since the GPU demos load their shaders from the working folder:
 
 ```
 cd build/bin
 ./OpenCloth_ImplicitEuler
 ```
 
-Dependencies per platform:
+#### Dependencies
 
-| Platform | Install first | Notes |
+The demos need freeglut, GLEW and GLM. CMake uses a local copy of each when it finds one:
+
+| Platform | Local copies used | Notes |
 |---|---|---|
-| Windows | CMake (Visual Studio 2019 or later, or MinGW-w64) | uses the prebuilt freeglut and GLEW in `dep\` |
-| Linux | `sudo apt install build-essential cmake freeglut3-dev libglew-dev` | tested on Ubuntu 24.04 with GCC and Clang |
-| macOS | `brew install cmake freeglut glew` | untested; freeglut on macOS needs XQuartz |
+| Windows | the prebuilt freeglut and GLEW in `dep\` | Visual Studio 2019 or later, or MinGW-w64 |
+| Linux | system packages: `sudo apt install build-essential cmake freeglut3-dev libglew-dev` | tested on Ubuntu 24.04 with GCC and Clang |
+| macOS | Homebrew: `brew install cmake freeglut glew` | untested; freeglut on macOS needs XQuartz |
+| all | GLM 0.9.0 in `dep/glm` | |
+
+**Anything it does not find is downloaded automatically** while CMake configures, with git from GitHub, into `build/_deps`, and built as a static library (so no DLLs are needed for it):
+
+| Library | Downloaded version |
+|---|---|
+| freeglut | 3.6.0 (`freeglut/freeglut`) |
+| GLEW | 2.2.0 (`Perlmint/glew-cmake`, GLEW with a CMake build) |
+| GLM | 0.9.5.4 (`g-truc/glm`), the last GLM that, like 0.9.0, takes angles in degrees |
+
+This needs git and an internet connection. Building freeglut on Linux needs the X11 development headers (`sudo apt install libx11-dev libxext-dev`; `libxrandr-dev` and `libxi-dev` are optional). Two options control the downloads:
+
+* `-DOPENCLOTH_DOWNLOAD_DEPS=OFF`: never download; CMake stops with an install hint when a library is missing.
+* `-DOPENCLOTH_FORCE_DOWNLOAD=ON`: download all three even when local copies exist, for example to build without `dep\` or without system packages.
 
 Notes:
 
-* Every platform uses the **GLM 0.9.0** in `dep/glm`, not a system GLM. Newer GLM versions take angles in radians instead of degrees, which would change the demos.
+* GLM: newer versions than 0.9.5.4 take angles in radians instead of degrees, which would change the demos, so a system GLM is never used. With the downloaded GLM 0.9.5.4 the compiler prints a note that degree angles are deprecated; it is harmless.
+* With Visual Studio and downloaded libraries, the `#pragma comment(lib, ...)` lines for freeglut and `glew32.lib` are switched off, since CMake links the static libraries itself.
 * The CUDA demo is built only when CMake finds both the CUDA toolkit and OpenCL. `-DOPENCLOTH_CUDA=OFF` skips it.
 * The GLSL demo target is called `OpenCloth_Verlet_GLSL_GPGPU`, since CMake target names cannot contain brackets.
 * Outside Windows the demos get the few Windows functions they use (`QueryPerformanceCounter`, `Sleep`, `sprintf_s`, ...) from `common/portable.h`.
