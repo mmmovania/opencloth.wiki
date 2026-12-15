@@ -92,7 +92,9 @@ CMake also builds `opencloth_core` (`core/`), the code the demos share, with no 
 ctest --test-dir build
 ```
 
-`test_solvers` checks the core's solvers against the 0.1 demos. `-DOPENCLOTH_BUILD_TESTS=OFF` leaves the tests out. The core also builds on its own, without OpenGL or anything in `dep/`, for example on a headless machine:
+`test_solvers` checks the core's solvers against the 0.1 demos, and `test_stability` runs every method without a window (the cloth falls onto the ellipsoid, is dragged around it and let go) and checks for NaNs, bounded energy and settling. `node standalone_demos/OpenCloth_WebGL/app/test_stability.mjs` does the same for the web app. `-DOPENCLOTH_BUILD_TESTS=OFF` leaves the tests out.
+
+`sh tools/check.sh` runs all of them; `git config core.hooksPath tools/hooks` makes git run it before every commit and every patch applied with `git am` (CMake must be on the PATH; Node.js for the web app's test). The core also builds on its own, without OpenGL or anything in `dep/`, for example on a headless machine:
 
 ```
 cmake -S core -B build-core

@@ -4,13 +4,13 @@ The OpenCloth app (`app/`) shows the methods of the [[Core Library]] in one wind
 
 ## Methods
 
-Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an ellipsoid) with that demo's default parameters. Only the contact with the ellipsoid differs by default: the cloth slides over it and keeps a small margin from it (see below). With the contact set to "stop" and the margin to 0, the positions match the 0.1 demos to the last bit.
+Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an ellipsoid) with that demo's default parameters. By default two things differ: the cloth slides over the ellipsoid and keeps a small margin from it (see below), and implicit Euler takes 2 substeps a frame instead of 1, since with 1 the falling cloth lands deep in the ellipsoid and gains energy when it is pushed out (the stability test found this). With the contact set to "stop", the margin to 0 and implicit Euler's substeps to 1, the positions match the 0.1 demos to the last bit.
 
 | Method | Solver | Defaults |
 |---|---|---|
 | Explicit Euler | explicit Euler, midpoint or RK4, Provot strain limiting | 48 substeps, ks 500/500/600 N/m, kd -1, air drag -1.25 /s |
 | Verlet | position Verlet, positions-only strain limiting | 24 substeps, kd -0.25, air drag -1.25 /s |
-| Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients | one step per 1/60 s, kd -2, no air drag |
+| Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients | 2 substeps per 1/60 s (the demo: 1), kd -2, no air drag |
 | PBD | position based dynamics: distance and triangle bending constraints | 10 iterations, stretch 1, bending 0.5 |
 
 ## Using it

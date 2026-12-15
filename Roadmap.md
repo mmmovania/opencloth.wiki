@@ -30,7 +30,8 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * shared code moved out of the demos: picking and the mouse spring, fixed time stepping, ground and ellipsoid colliders (done; the camera goes into the app)
 * explicit Euler, implicit Euler, Verlet and PBD ported to core, checked against the 0.1 demos (done)
 * the 0.1 demos moved to `standalone_demos/` (done)
-* headless regression tests (done: `ctest` runs the core's tests)
+* headless regression tests (done: `ctest` runs the core's tests; every method is run without a window and checked for NaNs and bounded energy; git hooks run them before each commit)
+* a no-intersection check in the tests (with the collision milestone)
 * showcase app with a method selector, parameter sliders, pause/reset and timing plots (done, see [[OpenCloth App]])
 * the first `demos/` on core: one short program per method
 

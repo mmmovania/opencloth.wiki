@@ -7,7 +7,7 @@ The foundation for the methods to come: the code the demos share moved into a co
   * the cloth data as a structure of arrays (positions, velocities, masses), with edges, triangles, bending triples, pinned particles and a rectangular-grid generator. Every demo keeps its particles in it, through `common/cloth_glm.h`, which shows the arrays as `glm::vec3`s.
   * the **explicit Euler** (with midpoint and RK4), **Verlet**, **implicit Euler** and **position based dynamics** solvers, ported from the demos and checked against them: the same results to the last bit.
   * **picking** (the particle nearest the mouse, or along the mouse ray), the **mouse spring** and the PBD mouse constraint, the **ground** and **ellipsoid colliders** and **fixed time stepping**, used by every demo.
-  * tests run by `ctest`: the cloth data, the colliders, picking and stepping, and the solvers against values recorded from the 0.1 demos.
+  * tests run by `ctest`: the cloth data, the colliders, picking and stepping, the solvers against values recorded from the 0.1 demos, and every method run without a window and checked for NaNs, bounded energy and settling; the same for the web app with Node.js. Git hooks in `tools/hooks` run them before every commit.
 * **New layout:** the demos moved, unchanged, to `standalone_demos/`. The Visual Studio solution and CMake point there; the live WebGL links changed with them.
 * **GPU Verlet demos:** strain limiting averages its corrections and keeps the velocity, so the cloth no longer jitters when a pinned corner is moved; switching between CPU and GPU in the GLSL demo keeps the cloth where it is; picking takes the particle nearest the mouse.
 * **CUDA project:** finds the installed CUDA version by itself, and the solution loads without CUDA.
