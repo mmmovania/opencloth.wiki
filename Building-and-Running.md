@@ -73,6 +73,24 @@ Notes:
 * Outside Windows the demos get the few Windows functions they use (`QueryPerformanceCounter`, `Sleep`, `sprintf_s`, ...) from `common/portable.h`.
 * With Mesa drivers, vsync limits the frame rate to the monitor's refresh. Run a demo with `vblank_mode=0` in front to see the real simulation cost.
 
+#### Core library and tests
+
+CMake also builds `opencloth_core` (`core/`), the cloth data with no OpenGL that the demos will move to, and its test. Run the test with:
+
+```
+ctest --test-dir build
+```
+
+`-DOPENCLOTH_BUILD_TESTS=OFF` leaves the test out. The core also builds on its own, without OpenGL or anything in `dep/`, for example on a headless machine:
+
+```
+cmake -S core -B build-core
+cmake --build build-core
+ctest --test-dir build-core
+```
+
+See [`core/README.md`](https://github.com/mmmovania/opencloth/blob/master/core/README.md).
+
 ## Controls
 
 | Input | Action |

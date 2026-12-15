@@ -1,6 +1,6 @@
 `OpenCloth_PBD_SelfCollision_CCD` stops the cloth from passing through itself by testing the **moving triangles and edges**, not just keeping particles apart. This is continuous collision detection (CCD). Unlike the [[particle-based version|PBD Self-Collision]], it cannot end up tangled: as long as the cloth starts without intersections, no motion, not even a violent drag, can pull it through itself.
 
-**Keys:** **1** hanging cloth (**R** releases the two pinned corners), **2** ribbon around a cylinder, **3** cloth on a rotating sphere, **4** falling ribbon, **5** twisting ribbon, **C** toggles self-collision, **D** cycles the broad-phase debug view, **W** wireframe, **Space** resets the scene. The window title shows the number of contacts and of particles frozen by the fail-safe, and the time spent in the broad and narrow phase.
+**Keys:** **1** hanging cloth (**R** releases the two pinned corners), **2** ribbon around a cylinder, **3** cloth on a rotating sphere, **4** falling ribbon, **C** toggles self-collision, **D** cycles the broad-phase debug view, **W** wireframe, **Space** resets the scene. The window title shows the number of contacts and of particles frozen by the fail-safe, and the time spent in the broad and narrow phase.
 
 For a line-by-line explanation of the code, with links into the source, see [[CCD Code Walkthrough]].
 
@@ -10,11 +10,10 @@ Scenes 2 and 3 follow the classic examples of Bridson, Fedkiw and Anderson (2002
 
 * **1 – Hanging cloth:** the same 4 × 4 m sheet (30 × 30 quads) as in the particle-based demo, hanging above the ellipsoid. Release it and it drapes over the ellipsoid and piles up on the ground.
 * **2 – Ribbon around a cylinder:** a light cylinder (0.05 kg, 0.2 m radius) hangs in a loop of a 0.2 × 3.9 m ribbon (4 × 78 quads), whose two upper end rows are held still, close together. The cylinder turns about the vertical axis, 2.5 turns in 10 s, carrying the loop around, so the two strands twist into a rope. Winding the strands around each other takes up ribbon length, so the rope tightens and lifts the cylinder; its weight keeps the ribbon taut. The cylinder only moves up and down; its turning is prescribed. A heavier cylinder stretches the ribbon instead, because position based constraints give way under a load hundreds of times the mass of the particles.
-* **3 – Cloth on a rotating sphere:** a 3.2 × 3.2 m cloth (40 × 40 quads) drapes over a sphere of 0.5 m radius resting on the ground. After 2 s the sphere starts to spin about the vertical axis (2 rad/s). It grips the cloth by friction and drags it around, while the cloth lying on the ground holds back, so the cloth twists into folds around the sphere.
-* **4 – Falling ribbon:** a 0.3 × 10 m strip (4 × 134 quads) with a loose wave, dropped from 12 m in front of the ellipsoid. It coils up on the ground, which gives lots of self-contact.
-* **5 – Twisting ribbon:** a floating 0.2 × 3 m ribbon (4 × 60 quads, no gravity). Its two end rows turn about the ribbon's long axis in opposite directions (10 turns in 20 s) while they move together. The ribbon first twists into a helix, then forms a loop that winds around itself into a tight coil, like an over-twisted rubber band. A wider ribbon, more turns or a faster twist stretch it instead, because the position based constraints give way before the ribbon buckles.
+* **3 – Cloth on a rotating sphere:** a 3.2 × 3.2 m cloth (40 × 40 quads) drapes over a sphere of 0.5 m radius resting on the ground. After 2 s the sphere starts to spin about the vertical axis (2 rad/s). It grips the cloth by friction and drags it around, while the cloth lying on the ground holds back, so the cloth twists into folds around the sphere. This cloth is softer than in the other scenes (bending stiffness 0.02 instead of 0.5, `SPHERE_BEND`), so it wrinkles into many small spiral folds rather than a few broad lobes.
+* **4 – Falling ribbon:** a 0.4 × 50 m strip (2 × 500 quads) with a loose wave, hanging from 52 m down to 2 m, in front of the ellipsoid. It falls and piles up in coils on the ground, which gives lots of self-contact.
 
-In scene 2 the end rows are held still (zero inverse mass). In scene 5 they are **driven**: each substep `DrivenEndPosition` moves them through `tmp_X`, like the dragged particle, so the continuous collision detection sees their motion, and the constraints and collisions never move them.
+In scene 2 the end rows are held still (zero inverse mass), so the constraints and collisions never move them.
 
 ### Colliders and friction
 
@@ -122,7 +121,7 @@ Even when the cloth hangs still, about 6,000 candidate pairs reach the narrow ph
 
 ## Results
 
-Measured in a test program that runs the demo's simulation code on the CPU. After every frame it checks every edge against every triangle for a proper crossing, in double precision:
+Measured in a test program that runs the demo's simulation code on the CPU, with the scenes of the time (the falling ribbon was then 0.3 × 10 m). After every frame it checks every edge against every triangle for a proper crossing, in double precision:
 
 | Run | Self-collision (CCD) on | Off |
 |---|---|---|
