@@ -4,6 +4,8 @@ OpenCloth is a collection of OpenGL cloth simulation demos. Each method is imple
 
 The demos are in `standalone_demos/`, one program each. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
 
+The **[[OpenCloth App]]** shows the core's methods in one window, where you can switch between them, change their parameters while they run and compare their timings.
+
 ## Methods
 
 All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with. Each is a folder in `standalone_demos/`.
@@ -29,6 +31,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 ## Pages
 
 * [[Building and Running]]: download, build with Visual Studio or CMake, controls
+* [[OpenCloth App]]: every core method in one window, with parameter sliders and timing plots
 * [[Core Library]]: the shared code without OpenGL, its solvers and its tests
 * [[Units and Time Stepping]]: the physical units, the fixed time step and why explicit methods need substeps
 * [[Strain Limiting]]: Provot's dynamic inverse on the CPU and on the GPU

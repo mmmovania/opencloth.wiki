@@ -31,7 +31,8 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * explicit Euler, implicit Euler, Verlet and PBD ported to core, checked against the 0.1 demos (done)
 * the 0.1 demos moved to `standalone_demos/` (done)
 * headless regression tests (done: `ctest` runs the core's tests)
-* showcase app with a method selector, parameter sliders and timing plots, and the first `demos/` on core
+* showcase app with a method selector, parameter sliders, pause/reset and timing plots (done, see [[OpenCloth App]])
+* the first `demos/` on core: one short program per method
 
 ### 0.3: Collision infrastructure
 * broad phase: AABB bounding volume hierarchy with refitting (cloth topology does not change), and a spatial hash, with a benchmark comparing them

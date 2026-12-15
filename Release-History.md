@@ -2,10 +2,11 @@
 
 The foundation for the methods to come: the code the demos share moved into a core library without OpenGL, with tests, and the 0.1 demos moved to `standalone_demos/`. No new physics in the solvers, and the demos behave as before, except where a fix is listed below.
 
+* **The OpenCloth app** (`app/`), see [[OpenCloth App]]: the explicit Euler, Verlet, implicit Euler and PBD methods in one window, with a method selector, parameter sliders, pause, step and reset, mouse dragging, and ImPlot plots of each method's timing. Built with GLFW, Dear ImGui and ImPlot, which are in `dep/`. Each method implements one interface: `Init`, `Step`, `Render`, `DrawUI`, `OnMouse`.
 * **Core library** (`core/`, `opencloth_core`), see [[Core Library]]:
   * the cloth data as a structure of arrays (positions, velocities, masses), with edges, triangles, bending triples, pinned particles and a rectangular-grid generator. Every demo keeps its particles in it, through `common/cloth_glm.h`, which shows the arrays as `glm::vec3`s.
   * the **explicit Euler** (with midpoint and RK4), **Verlet**, **implicit Euler** and **position based dynamics** solvers, ported from the demos and checked against them: the same results to the last bit.
-  * **picking** (the particle nearest the mouse), the **mouse spring** and the PBD mouse constraint, the **ground** and **ellipsoid colliders** and **fixed time stepping**, used by every demo.
+  * **picking** (the particle nearest the mouse, or along the mouse ray), the **mouse spring** and the PBD mouse constraint, the **ground** and **ellipsoid colliders** and **fixed time stepping**, used by every demo.
   * tests run by `ctest`: the cloth data, the colliders, picking and stepping, and the solvers against values recorded from the 0.1 demos.
 * **New layout:** the demos moved, unchanged, to `standalone_demos/`. The Visual Studio solution and CMake point there; the live WebGL links changed with them.
 * **GPU Verlet demos:** strain limiting averages its corrections and keeps the velocity, so the cloth no longer jitters when a pinned corner is moved; switching between CPU and GPU in the GLSL demo keeps the cloth where it is; picking takes the particle nearest the mouse.

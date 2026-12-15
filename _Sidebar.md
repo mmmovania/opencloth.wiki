@@ -2,6 +2,7 @@
 
 **Getting started**
 * [[Building and Running]]
+* [[OpenCloth App]]
 * [[Core Library]]
 
 **Background**

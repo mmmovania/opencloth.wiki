@@ -74,6 +74,16 @@ Notes:
 * Outside Windows the demos get the few Windows functions they use (`QueryPerformanceCounter`, `Sleep`, `sprintf_s`, ...) from `common/portable.h`.
 * With Mesa drivers, vsync limits the frame rate to the monitor's refresh. Run a demo with `vblank_mode=0` in front to see the real simulation cost.
 
+#### The OpenCloth app
+
+CMake builds the [[OpenCloth App]] as `OpenCloth_App`. Its window library, GLFW, is built from `dep/glfw` unless GLFW 3.3 or later is installed; on Linux that needs the X11 development headers as well:
+
+```
+sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev
+```
+
+`-DOPENCLOTH_APP=OFF` leaves the app out. In Visual Studio it is the `OpenCloth_App` project of the solution (x64 only).
+
 #### Core library and tests
 
 CMake also builds `opencloth_core` (`core/`), the code the demos share, with no OpenGL (see [[Core Library]]), and its tests. Run them with:
