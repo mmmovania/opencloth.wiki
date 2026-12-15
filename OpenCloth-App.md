@@ -4,7 +4,7 @@ The OpenCloth app (`app/`) shows the methods of the [[Core Library]] in one wind
 
 ## Methods
 
-Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an ellipsoid) with that demo's default parameters, so it starts out exactly as its standalone demo does. The positions match the 0.1 demos to the last bit.
+Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an ellipsoid) with that demo's default parameters. Only the contact with the ellipsoid differs by default: the cloth slides over it and keeps a small margin from it (see below). With the contact set to "stop" and the margin to 0, the positions match the 0.1 demos to the last bit.
 
 | Method | Solver | Defaults |
 |---|---|---|
@@ -18,6 +18,8 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 * **Method**: the selector at the top. Switching restarts the simulation.
 * **Pause, Step, Reset**: buttons, or Space, S (when paused) and R.
 * **Scene**: quads per side and fabric weight (both restart the simulation), and the ellipsoid on or off. All methods share the scene, so they can be compared.
+  * **Ellipsoid contact**: "slide" (the default) removes the part of a particle's velocity that goes into the ellipsoid and reduces the part along it by the **contact friction** (0.2). "Stop" sets the whole velocity to zero, as the 0.1 demos do; with 48 substeps a frame, that glues the explicit Euler cloth to the ellipsoid.
+  * **Collision margin**: the particles keep this fraction of the radius (0.05) off the ellipsoid. Only the particles collide, so without a margin the triangles between them cut into the ellipsoid.
 * **Display**: the cloth's surface, its edges and its particles.
 * **Solver**: the method's own parameters (substeps, stiffness, damping, iterations, the integrator, strain limiting, the mouse spring), applied while it runs.
 * **Timing**: a plot of the simulation time of each frame for the current method, and a bar chart of the mean time per 1/60 s step of every method that has run. Switch between methods to compare them.
@@ -59,7 +61,7 @@ The same app runs in WebGL: [open it live](https://raw.githack.com/mmmovania/ope
 * `app/methods.js`: the same four methods with the same defaults and the same interface (`init`, `step`, `render`, `drawUI`, `onMouse`),
 * `app/main.js`: three.js for drawing, lil-gui for the panel, and the timing plots on a canvas.
 
-It has everything the C++ app has: the method selector, the sliders, pause, step and reset (Space, S, R), mouse dragging, the camera controls and both timing plots. After one second of simulation its positions are within 0.22 mm of the 0.1 demos', the difference between JavaScript's double and the C++ core's float arithmetic. `?method=N` in the address starts it with method N.
+It has everything the C++ app has: the method selector, the sliders, pause, step and reset (Space, S, R), mouse dragging, the camera controls and both timing plots. It has the same contact options. With "stop" and margin 0, after one second of simulation its positions are within 0.22 mm of the 0.1 demos', the difference between JavaScript's double and the C++ core's float arithmetic. `?method=N` in the address starts it with method N.
 
 ## Building and running
 
