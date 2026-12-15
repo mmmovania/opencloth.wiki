@@ -84,6 +84,8 @@ sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-d
 
 `-DOPENCLOTH_APP=OFF` leaves the app out. In Visual Studio it is the `OpenCloth_App` project of the solution (x64 only).
 
+The core computes in double precision; `-DOPENCLOTH_DOUBLE=OFF` switches it to float. The 0.1 demos always use the core in float (see [[Core Library]]).
+
 The demos on the core (`demos/`) build into the same `bin` as `OpenCloth_Demo_explicit_euler`, `_verlet`, `_implicit_euler` and `_pbd`; `-DOPENCLOTH_DEMOS=OFF` leaves them out. They take `--frames N` and `--screenshot file.ppm` to run without a person.
 
 #### Core library and tests

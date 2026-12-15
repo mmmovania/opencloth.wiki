@@ -16,11 +16,17 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 
 `v0.1_demos/common/cloth_glm.h`, outside the core, lets the 0.1 demos index the core's arrays as `glm::vec3`s (`X[i] += h * V.get(i)`), so their GLM code reads as before.
 
+## Precision
+
+Every number in the core is an `opencloth::Real` (`opencloth/real.h`): `double` by default, `float` when `OPENCLOTH_FLOAT` is defined. Collision, the narrow phase and continuous collision detection in particular, needs double precision: the cubic solved for the time of impact is sensitive to rounding.
+
+CMake builds both: `opencloth_core` in double (float with `-DOPENCLOTH_DOUBLE=OFF`) for the [[OpenCloth App]] and `demos/`, and `opencloth_core_float` for the 0.1 demos, which read the core's arrays as `glm::vec3`s and copy them into float GPU buffers. In Visual Studio the 0.1 demos get `OPENCLOTH_FLOAT` from `visual_studio_project\opencloth_v0.1_common.props`. Every test runs in both precisions.
+
 ## The same results as the demos
 
-The solvers were ported from the 0.1 demos with every operation in the same order, so they give the same numbers to the last bit. Two checks show it:
+The solvers were ported from the 0.1 demos with every operation in the same order, so in float they give the same numbers to the last bit. Two checks show it:
 
-* `test_solvers` runs the demos' scene (the hanging cloth falling onto the ellipsoid) for one second with each solver and compares the positions with values recorded from the 0.1 demos. With GCC and Clang the difference is zero; the test allows 1 mm for compilers that round differently or fuse multiply-adds.
+* `test_solvers_float` runs the demos' scene (the hanging cloth falling onto the ellipsoid) for one second with each solver and compares the positions with values recorded from the 0.1 demos. With GCC and Clang the difference is zero; the test allows 1 mm for compilers that round differently or fuse multiply-adds. In double (`test_solvers`) the demos' float rounding is gone; contact with the ellipsoid amplifies the difference to about 2 mm after a second, and the test allows 1 cm.
 * During development, the core's solvers were put into the demos in place of their own code and the demos were run headless, mouse dragging included: every frame was identical.
 
 ## A step, put together

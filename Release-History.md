@@ -1,3 +1,9 @@
+## 0.3 (not yet released)
+
+Collision infrastructure: see the [[Roadmap]].
+
+* **Precision:** the core computes in double by default, through one number type, `opencloth::Real` (`float` with `-DOPENCLOTH_DOUBLE=OFF`). The 0.1 demos use the core in float and are unchanged; every test runs in both precisions. See [[Core Library]].
+
 ## 0.2 (15 December 2026)
 
 Tag [`v0.2`](https://github.com/mmmovania/opencloth/releases/tag/v0.2).
