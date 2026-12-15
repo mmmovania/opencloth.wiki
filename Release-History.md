@@ -1,4 +1,6 @@
-## 0.2 (not yet released)
+## 0.2 (15 December 2026)
+
+Tag [`v0.2`](https://github.com/mmmovania/opencloth/releases/tag/v0.2).
 
 The foundation for the methods to come: the code the demos share moved into a core library without OpenGL, with tests, and the 0.1 demos moved to `v0.1_demos/`. No new physics in the solvers, and the demos behave as before, except where a fix is listed below.
 

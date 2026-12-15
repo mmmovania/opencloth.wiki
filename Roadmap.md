@@ -25,7 +25,7 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 
 ## Milestones
 
-### 0.2: Foundation (no new physics)
+### 0.2: Foundation (no new physics), released 15 December 2026
 * CMake build for Windows, Linux and macOS, next to the Visual Studio solution (done)
 * core cloth mesh: particles, edges, triangles, bending pairs, pinned particles, used by every demo (done)
 * shared code moved out of the demos: picking and the mouse spring, fixed time stepping, ground and ellipsoid colliders (done; the camera goes into the app)
