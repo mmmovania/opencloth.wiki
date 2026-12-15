@@ -10,7 +10,8 @@ Each milestone has a [GitHub milestone](https://github.com/mmmovania/opencloth/m
 core/              simulation only, no OpenGL: math, cloth mesh, collision, solvers, tests
 app/               one showcase application (Dear ImGui + GLFW) hosting every method
 demos/             one readable main.cpp per method, built on core
-standalone_demos/  the 0.1 demos, kept as they are
+v0.1_demos/        the 0.1 demos, kept as they are, with their own solution
+web/               the WebGL demos and the app in the browser
 ```
 
 Every new method ships as three things: the code in core, a short demo, and a wiki page, the way [[PBD Self-Collision]] and [[PBD Self-Collision with CCD]] were added.
@@ -29,7 +30,7 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * core cloth mesh: particles, edges, triangles, bending pairs, pinned particles, used by every demo (done)
 * shared code moved out of the demos: picking and the mouse spring, fixed time stepping, ground and ellipsoid colliders (done; the camera goes into the app)
 * explicit Euler, implicit Euler, Verlet and PBD ported to core, checked against the 0.1 demos (done)
-* the 0.1 demos moved to `standalone_demos/` (done)
+* the 0.1 demos moved to `v0.1_demos/`, the WebGL demos to `web/` (done)
 * headless regression tests (done: `ctest` runs the core's tests; every method is run without a window and checked for NaNs and bounded energy; git hooks run them before each commit)
 * a no-intersection check in the tests (with the collision milestone)
 * showcase app with a method selector, parameter sliders, pause/reset and timing plots (done, see [[OpenCloth App]])

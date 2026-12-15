@@ -55,7 +55,7 @@ Adding a method takes a class in `app/methods/`, a line in `MakeMethods()` in `a
 
 ## In the browser
 
-The same app runs in WebGL: [open it live](https://raw.githack.com/mmmovania/opencloth/master/standalone_demos/OpenCloth_WebGL/WebGLOpenClothApp.html), nothing to install. It is `standalone_demos/OpenCloth_WebGL/WebGLOpenClothApp.html`, with
+The same app runs in WebGL: [open it live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html), nothing to install. It is `web/WebGLOpenClothApp.html`, with
 
 * `app/core.js`: the core library ported to JavaScript (the grid, forces, the integrators, implicit Euler with conjugate gradients, strain limiting, PBD, the colliders, picking along the mouse ray and fixed time stepping),
 * `app/methods.js`: the same four methods with the same defaults and the same interface (`init`, `step`, `render`, `drawUI`, `onMouse`),
@@ -65,7 +65,7 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 
 ## Building and running
 
-* **Visual Studio:** build the `OpenCloth_App` project of `opencloth\opencloth.sln` as Release | x64. It is written to `bin\` with the other demos.
+* **Visual Studio:** build the `OpenCloth_App` project of `opencloth.sln` as Release | x64. It is written to `bin\` with the other demos.
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 

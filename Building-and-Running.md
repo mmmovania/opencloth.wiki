@@ -10,22 +10,22 @@ Double click any exe. The GPU demos need a GPU that supports framebuffer objects
 
 ## Building from source
 
-There are two ways: the Visual Studio solution (Windows) and CMake (Windows, Linux and macOS). Both build the same sources.
+There are two ways: the Visual Studio solutions (Windows) and CMake (Windows, Linux and macOS). Both build the same sources.
 
 ### Visual Studio
 
-1. Open `opencloth\opencloth.sln` in Visual Studio 2019 or later.
+1. Open a solution in Visual Studio 2019 or later: `opencloth.sln` at the top of the repository for the [[OpenCloth App]] and the demos on the core (`demos\`), or `v0.1_demos\OpenCloth_v0.1.sln` for the 0.1 demos.
 2. Select **Release | x64** and build the solution.
 3. Every demo is written to `bin`. A post-build step copies the 64-bit DLLs, the project's `shaders` folder and any `.cl` kernel there as well, so the exe runs straight away, from Visual Studio (F5, which runs it inside `bin`) or by double clicking.
 
 Notes:
 
 * **Debug | x64** builds also go to `bin`, with a `_d` suffix (for example `OpenCloth_Verlet_d.exe`), so they do not overwrite the Release builds. They are excluded from git.
-* The demos' projects are in `standalone_demos\`, one folder per demo, the app's in `app\` and the demos on the core (`OpenCloth_Demo_*`) in `demos\`; the solution in `opencloth\` holds them all.
+* The 0.1 demos' projects are in `v0.1_demos\`, one folder per demo, next to their solution; the app's is in `app\` and the demos on the core (`OpenCloth_Demo_*`) are in `demos\`, in `opencloth.sln`.
 * The CUDA demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) needs a **CUDA toolkit** with its Visual Studio integration; the project uses the newest one it finds (or the one in `CUDA_PATH`, if Visual Studio has it). Its OpenCL path uses `OpenCL.lib` from the same toolkit. Without CUDA the solution still loads and the other demos build.
-* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy, and the core library's sources, which every demo compiles) live in `opencloth\opencloth_common.props`, which every project imports.
+* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy, and the core library's sources, which every demo compiles) live in `v0.1_demos\opencloth_common.props` for the 0.1 demos and in `opencloth.props` for the app and `demos\`.
 * The dependencies are in `dep\`: freeglut, GLEW and GLM.
-* Win32 configurations are still present and build to `opencloth\Release` / `opencloth\Debug`; they need the 32-bit DLLs from `dep\`.
+* The 0.1 demos still have Win32 configurations, which build to `v0.1_demos\Release` / `v0.1_demos\Debug`; they need the 32-bit DLLs from `dep\`. The app and `demos\` are x64 only.
 
 ### CMake
 
@@ -71,7 +71,7 @@ Notes:
 * With Visual Studio and downloaded libraries, the `#pragma comment(lib, ...)` lines for freeglut and `glew32.lib` are switched off, since CMake links the static libraries itself.
 * The CUDA demo is built only when CMake finds both the CUDA toolkit and OpenCL. `-DOPENCLOTH_CUDA=OFF` skips it.
 * The GLSL demo target is called `OpenCloth_Verlet_GLSL_GPGPU`, since CMake target names cannot contain brackets.
-* Outside Windows the demos get the few Windows functions they use (`QueryPerformanceCounter`, `Sleep`, `sprintf_s`, ...) from `common/portable.h`.
+* Outside Windows the demos get the few Windows functions they use (`QueryPerformanceCounter`, `Sleep`, `sprintf_s`, ...) from `v0.1_demos/common/portable.h`.
 * With Mesa drivers, vsync limits the frame rate to the monitor's refresh. Run a demo with `vblank_mode=0` in front to see the real simulation cost.
 
 #### The OpenCloth app
@@ -94,7 +94,7 @@ CMake also builds `opencloth_core` (`core/`), the code the demos share, with no 
 ctest --test-dir build
 ```
 
-`test_solvers` checks the core's solvers against the 0.1 demos, and `test_stability` runs every method without a window (the cloth falls onto the ellipsoid, is dragged around it and let go) and checks for NaNs, bounded energy and settling. `node standalone_demos/OpenCloth_WebGL/app/test_stability.mjs` does the same for the web app. `-DOPENCLOTH_BUILD_TESTS=OFF` leaves the tests out.
+`test_solvers` checks the core's solvers against the 0.1 demos, and `test_stability` runs every method without a window (the cloth falls onto the ellipsoid, is dragged around it and let go) and checks for NaNs, bounded energy and settling. `node web/app/test_stability.mjs` does the same for the web app. `-DOPENCLOTH_BUILD_TESTS=OFF` leaves the tests out.
 
 `sh tools/check.sh` runs all of them; `git config core.hooksPath tools/hooks` makes git run it before every commit and every patch applied with `git am` (CMake must be on the PATH; Node.js for the web app's test). The core also builds on its own, without OpenGL or anything in `dep/`, for example on a headless machine:
 

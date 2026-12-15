@@ -1,4 +1,4 @@
-`core/` holds `opencloth_core`, the code the OpenCloth demos share. It has no OpenGL and needs nothing but a C++14 compiler, so it builds and runs its tests anywhere, also on a machine without a screen. The demos in `standalone_demos/` keep their cloth in it; the methods planned in the [[Roadmap]] (XPBD, Vertex Block Descent, the collision pipeline) will be written in it, so that they can be compared on the same footing.
+`core/` holds `opencloth_core`, the code the OpenCloth demos share. It has no OpenGL and needs nothing but a C++14 compiler, so it builds and runs its tests anywhere, also on a machine without a screen. The 0.1 demos in `v0.1_demos/` keep their cloth in it; the methods planned in the [[Roadmap]] (XPBD, Vertex Block Descent, the collision pipeline) will be written in it, so that they can be compared on the same footing.
 
 The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/blob/master/core/README.md). This page gives the overview.
 
@@ -14,7 +14,7 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/stepping.h` | Fixed time steps of 1/60 s, at most 5 after a slow frame. See [[Units and Time Stepping]]. |
 | `opencloth/vec3.h` | `Vec3`, `Mat3` and `Mat4`, computed in the same order as GLM. |
 
-`common/cloth_glm.h`, outside the core, lets the demos index the core's arrays as `glm::vec3`s (`X[i] += h * V.get(i)`), so their GLM code reads as before.
+`v0.1_demos/common/cloth_glm.h`, outside the core, lets the 0.1 demos index the core's arrays as `glm::vec3`s (`X[i] += h * V.get(i)`), so their GLM code reads as before.
 
 ## The same results as the demos
 
@@ -68,6 +68,6 @@ cmake --build build-core
 ctest --test-dir build-core
 ```
 
-The Visual Studio projects compile the core's sources through `opencloth\opencloth_common.props`.
+The Visual Studio projects compile the core's sources through their property sheets: `opencloth.props` for the app and `demos/`, `v0.1_demos\opencloth_common.props` for the 0.1 demos.
 
 _Last modified: 15 December 2026_

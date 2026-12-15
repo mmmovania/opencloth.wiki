@@ -2,13 +2,13 @@
 
 OpenCloth is a collection of OpenGL cloth simulation demos. Each method is implemented as simply as possible, in a single source file, so that learners can see exactly what it takes to get a cloth simulation running. It is meant to be read, run and then re-implemented in your own engine or on another platform or graphics API.
 
-The demos are in `standalone_demos/`, one program each. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
+The 0.1 demos are in `v0.1_demos/`, one program each, and the WebGL demos in `web/`. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
 
 The **[[OpenCloth App]]** shows the core's methods in one window, where you can switch between them, change their parameters while they run and compare their timings. The **[demos on the core](https://github.com/mmmovania/opencloth/tree/master/demos)** (`demos/`) show the same methods one at a time, each in one short file.
 
 ## Methods
 
-All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with. Each is a folder in `standalone_demos/`.
+All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with. Each is a folder in `v0.1_demos/`, except the WebGL demos, which are in `web/`.
 
 | Demo | Method |
 |---|---|
@@ -26,7 +26,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_MeshlessFEM | Meshless FEM |
 | OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
-| OpenCloth_WebGL | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
+| WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
 ## Pages
 
@@ -47,9 +47,9 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 ## Live WebGL demos
 
-* [The OpenCloth app in WebGL](https://raw.githack.com/mmmovania/opencloth/master/standalone_demos/OpenCloth_WebGL/WebGLOpenClothApp.html): every core method in the browser
-* [Live WebGL Demo 1](https://raw.githack.com/mmmovania/opencloth/master/standalone_demos/OpenCloth_WebGL/WebGLOpenCloth.html)
-* [Live WebGL Demo 2](https://raw.githack.com/mmmovania/opencloth/master/standalone_demos/OpenCloth_WebGL/WebGLOpenClothTextured.html)
+* [The OpenCloth app in WebGL](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html): every core method in the browser
+* [Live WebGL Demo 1](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenCloth.html)
+* [Live WebGL Demo 2](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothTextured.html)
 
 ## Videos
 
