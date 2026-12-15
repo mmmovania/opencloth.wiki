@@ -51,6 +51,16 @@ for (int s = 0; s < substeps_; s++) {
 
 Adding a method takes a class in `app/methods/`, a line in `MakeMethods()` in `app/main.cpp`, and the file in `CMakeLists.txt` and `OpenCloth_App.vcxproj`. See [`app/README.md`](https://github.com/mmmovania/opencloth/blob/master/app/README.md).
 
+## In the browser
+
+The same app runs in WebGL: [open it live](https://raw.githack.com/mmmovania/opencloth/master/standalone_demos/OpenCloth_WebGL/WebGLOpenClothApp.html), nothing to install. It is `standalone_demos/OpenCloth_WebGL/WebGLOpenClothApp.html`, with
+
+* `app/core.js`: the core library ported to JavaScript (the grid, forces, the integrators, implicit Euler with conjugate gradients, strain limiting, PBD, the colliders, picking along the mouse ray and fixed time stepping),
+* `app/methods.js`: the same four methods with the same defaults and the same interface (`init`, `step`, `render`, `drawUI`, `onMouse`),
+* `app/main.js`: three.js for drawing, lil-gui for the panel, and the timing plots on a canvas.
+
+It has everything the C++ app has: the method selector, the sliders, pause, step and reset (Space, S, R), mouse dragging, the camera controls and both timing plots. After one second of simulation its positions are within 0.22 mm of the 0.1 demos', the difference between JavaScript's double and the C++ core's float arithmetic. `?method=N` in the address starts it with method N.
+
 ## Building and running
 
 * **Visual Studio:** build the `OpenCloth_App` project of `opencloth\opencloth.sln` as Release | x64. It is written to `bin\` with the other demos.
