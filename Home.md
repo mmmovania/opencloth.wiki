@@ -64,3 +64,5 @@ If something in the code does not make sense, the SIGGRAPH 2008 course notes [Re
 * Stephen Spinks, [Mass Spring Particle Systems](http://www.stephenspinks.com/project.html), BSc (Hons.) Final Year Report, University of Glamorgan, May 2012.
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
+
+_Last modified: 15 December 2026_

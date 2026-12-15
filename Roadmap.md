@@ -65,3 +65,5 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * hierarchical position based dynamics
 * more collision primitives (boxes, convex hulls)
 * soft bodies with tetrahedral and hexahedral FEM
+
+_Last modified: 15 December 2026_

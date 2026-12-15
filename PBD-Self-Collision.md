@@ -83,3 +83,5 @@ Robust solutions need more machinery:
 * M. Teschner, B. Heidelberger, M. Müller, D. Pomeranets and M. Gross, *Optimized Spatial Hashing for Collision Detection of Deformable Objects*, VMV 2003
 * R. Bridson, R. Fedkiw and J. Anderson, *Robust Treatment of Collisions, Contact and Friction for Cloth Animation*, SIGGRAPH 2002
 * D. Baraff, A. Witkin and M. Kass, *Untangling Cloth*, SIGGRAPH 2003
+
+_Last modified: 11 December 2026_

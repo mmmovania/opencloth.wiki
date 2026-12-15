@@ -33,3 +33,5 @@ Further reading:
 
 * T. Jakobsen, [Advanced Character Physics](http://www.gamasutra.com/resource_guide/20030121/jacobson_01.shtml), GDC 2001
 * M. Müller et al., [Position Based Dynamics](http://www.matthiasmueller.info/publications/posBasedDyn.pdf)
+
+_Last modified: 11 December 2026_

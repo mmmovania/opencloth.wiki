@@ -108,3 +108,5 @@ See [`core/README.md`](https://github.com/mmmovania/opencloth/blob/master/core/R
 | X / S / E (Meshless FEM) | Choose the visualised quantity |
 | , / . (Meshless FEM) | Decrease / increase Young's modulus |
 | [ / ] (Meshless FEM) | Decrease / increase Poisson's ratio |
+
+_Last modified: 15 December 2026_

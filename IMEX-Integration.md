@@ -91,3 +91,5 @@ IMEX stays stable with fewer substeps, but because it approximates the implicit 
 ## Reference
 
 M. Desbrun, P. Schröder and A. Barr, [Interactive Animation of Structured Deformable Objects](http://www.multires.caltech.edu/pubs/GI99.pdf), Graphics Interface 1999.
+
+_Last modified: 11 December 2026_

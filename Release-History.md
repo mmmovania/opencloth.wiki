@@ -56,3 +56,5 @@ Before moving to GitHub, the project was hosted on Google Code, where an IMEX im
 ## Planned
 
 See the [[Roadmap]].
+
+_Last modified: 15 December 2026_

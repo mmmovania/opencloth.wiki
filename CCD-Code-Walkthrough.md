@@ -565,3 +565,5 @@ The counters are reset at the start of each frame in `StepPhysics` ([L1281–128
 * P. Volino, N. Magnenat-Thalmann. *Efficient Self-Collision Detection on Smoothly Discretized Surface Animations using Geometrical Shape Regularity.* Eurographics 1994. Culling self-collision tests in smooth regions.
 * M. Tang, S. Curtis, S.-E. Yoon, D. Manocha. *Interactive Continuous Collision Detection between Deformable Models using Connectivity-Based Culling.* SPM 2008 (TVCG 2009). Continuous normal cones and orphan sets.
 * M. Tang, Z. Liu, R. Tong, D. Manocha. *PSCC: Parallel Self-Collision Culling with Spatial Hashing on GPUs.* I3D 2018. Normal cones combined with spatial hashing.
+
+_Last modified: 15 December 2026_

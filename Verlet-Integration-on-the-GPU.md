@@ -64,3 +64,5 @@ To pick a point, its position is read from the vertex buffer. The buffer must be
 ## Known limitation
 
 Each mode in the CUDA demo keeps its own copy of the cloth, so switching mode continues from wherever that mode last stopped.
+
+_Last modified: 11 December 2026_

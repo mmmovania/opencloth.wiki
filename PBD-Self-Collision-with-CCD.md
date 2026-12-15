@@ -154,3 +154,5 @@ Measured in a test program that runs the demo's simulation code on the CPU, with
 * X. Provot, *Collision and self-collision handling in cloth model dedicated to design garments*, Graphics Interface 1997
 * C. Ericson, *Real-Time Collision Detection*, Morgan Kaufmann 2004 (closest point routines)
 * M. Teschner et al., *Optimized Spatial Hashing for Collision Detection of Deformable Objects*, VMV 2003
+
+_Last modified: 15 December 2026_

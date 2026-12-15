@@ -57,3 +57,5 @@ The demos collide with an ellipsoid and the floor. Only `OpenCloth_PBD_SelfColli
 
 * X. Provot, [Collision and self-collision handling in cloth model dedicated to design garments](http://graphics.stanford.edu/courses/cs468-02-winter/Papers/Collisions_vetements.pdf)
 * Chapter 8 of *Cloth Modeling and Animation* (Eischen et al.), which the authors shared [online](http://legacy.mae.ncsu.edu/directories/faculty/eischen/AKPeters-Chap8.pdf)
+
+_Last modified: 15 December 2026_

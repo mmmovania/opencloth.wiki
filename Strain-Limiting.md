@@ -50,3 +50,5 @@ Two settings make the Jacobi version work:
 On the 64×64 cloth, the worst stretch drops from about 2.4× to 1.15× the rest length with these settings, and the cloth settles cleanly. Averaging the corrections instead of summing them was also tried: it limits the stretch less and leaves the cloth jittering.
 
 The same pass exists as a GLSL shader (`shaders/strain.fs`), a CUDA kernel (`strainLimit` in `verlet_kernel.cu`) and an OpenCL kernel (`strainLimit` in `verlet_kernel.cl`). Each one reads the positions written by the Verlet pass, writes corrected positions to the other buffer of the ping-pong pair, and passes the previous positions through unchanged.
+
+_Last modified: 11 December 2026_

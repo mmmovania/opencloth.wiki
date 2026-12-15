@@ -69,3 +69,5 @@ ctest --test-dir build-core
 ```
 
 The Visual Studio projects compile the core's sources through `opencloth\opencloth_common.props`.
+
+_Last modified: 15 December 2026_

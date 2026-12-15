@@ -118,3 +118,5 @@ void StepPhysics(float dt) {
 Raising Ks, lowering the particle mass or making the grid finer shortens the stiffest period, so those changes may need more substeps. A symptom of too few substeps is jitter that never settles or a cloth that explodes within a second. The values above leave a margin: for example the GPU cloth blows up below about 30 substeps, and explicit Euler blows up at 24 when a corner is pulled hard.
 
 The GPU demos use the same spring stiffness as the CPU demos, which for a square grid describes the same fabric at any resolution. Their particles are much lighter (0.8 g, 0.2 g at a corner), so their spring damping is lower (Kd = -0.05), since strong explicit damping on so little mass would need even smaller steps.
+
+_Last modified: 15 December 2026_
