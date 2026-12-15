@@ -21,8 +21,9 @@ There are two ways: the Visual Studio solution (Windows) and CMake (Windows, Lin
 Notes:
 
 * **Debug | x64** builds also go to `bin`, with a `_d` suffix (for example `OpenCloth_Verlet_d.exe`), so they do not overwrite the Release builds. They are excluded from git.
-* The CUDA demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) needs the **CUDA 11.8** toolkit to build. Its OpenCL path uses `OpenCL.lib` from the same toolkit.
-* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy) live in `opencloth\opencloth_common.props`, which every project imports.
+* The demos' projects are in `standalone_demos\`, one folder per demo; the solution in `opencloth\` holds them all.
+* The CUDA demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) needs a **CUDA toolkit** with its Visual Studio integration; the project uses the newest one it finds (or the one in `CUDA_PATH`, if Visual Studio has it). Its OpenCL path uses `OpenCL.lib` from the same toolkit. Without CUDA the solution still loads and the other demos build.
+* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy, and the core library's sources, which every demo compiles) live in `opencloth\opencloth_common.props`, which every project imports.
 * The dependencies are in `dep\`: freeglut, GLEW and GLM.
 * Win32 configurations are still present and build to `opencloth\Release` / `opencloth\Debug`; they need the 32-bit DLLs from `dep\`.
 
@@ -75,13 +76,13 @@ Notes:
 
 #### Core library and tests
 
-CMake also builds `opencloth_core` (`core/`), the cloth data with no OpenGL that the demos will move to, and its test. Run the test with:
+CMake also builds `opencloth_core` (`core/`), the code the demos share, with no OpenGL (see [[Core Library]]), and its tests. Run them with:
 
 ```
 ctest --test-dir build
 ```
 
-`-DOPENCLOTH_BUILD_TESTS=OFF` leaves the test out. The core also builds on its own, without OpenGL or anything in `dep/`, for example on a headless machine:
+`test_solvers` checks the core's solvers against the 0.1 demos. `-DOPENCLOTH_BUILD_TESTS=OFF` leaves the tests out. The core also builds on its own, without OpenGL or anything in `dep/`, for example on a headless machine:
 
 ```
 cmake -S core -B build-core

@@ -73,17 +73,18 @@ Kd is stored as a negative number because it multiplies the rate of stretching d
 
 ## Fixed time step
 
-Every demo advances the simulation in fixed steps of 1/60 s, independent of the frame rate. Each frame adds the real elapsed time to an accumulator and takes as many fixed steps as fit:
+Every demo advances the simulation in fixed steps of 1/60 s, independent of the frame rate. Each frame adds the real elapsed time to an accumulator and takes as many fixed steps as fit. The core's `opencloth::FixedTimeStep` (`opencloth/stepping.h`) does the bookkeeping:
 
 ```cpp
-accumulator += frameTimeQP / 1000.0f;      // milliseconds -> seconds
-if (accumulator > 5 * timeStep)
-    accumulator = 5 * timeStep;            // after a slow frame catch up by at most 5 steps
-while (accumulator >= timeStep) {
-    StepPhysics(timeStep);
-    accumulator -= timeStep;
-}
+opencloth::FixedTimeStep stepper(timeStep, 5);   // 1/60 s steps, at most 5 after a slow frame
+
+// every frame
+stepper.AddTime(frameTimeQP / 1000.0);           // milliseconds -> seconds
+while (stepper.TakeStep())
+    StepPhysics(stepper.step);
 ```
+
+Inside, `AddTime` adds to the accumulator and caps it at 5 steps, and `TakeStep` takes one step off while a whole step fits.
 
 The cap stops a long pause (a breakpoint, dragging the window) from triggering hundreds of steps at once.
 

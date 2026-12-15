@@ -1,0 +1,71 @@
+`core/` holds `opencloth_core`, the code the OpenCloth demos share. It has no OpenGL and needs nothing but a C++14 compiler, so it builds and runs its tests anywhere, also on a machine without a screen. The demos in `standalone_demos/` keep their cloth in it; the methods planned in the [[Roadmap]] (XPBD, Vertex Block Descent, the collision pipeline) will be written in it, so that they can be compared on the same footing.
+
+The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/blob/master/core/README.md). This page gives the overview.
+
+## What is in it
+
+| Header | Contents |
+|---|---|
+| `opencloth/cloth.h` | `ParticleData`: positions, velocities, masses and inverse masses as a structure of arrays (one array per component). `Cloth`: the particles with edges (structural and shear), triangles, bending triples and pinned particles. `MakeGrid()` builds the rectangular cloth of the demos. |
+| `opencloth/mass_spring.h` | The mass-spring cloth: springs, forces (gravity, air drag, damped springs, the mouse spring), explicit Euler with the midpoint and RK4 options, Verlet, implicit Euler (Baraff and Witkin, conjugate gradients) and Provot's strain limiting. |
+| `opencloth/pbd.h` | Position based dynamics: distance and triangle bending constraints, velocity and centre-of-mass damping, the mouse constraint. |
+| `opencloth/interaction.h` | Picking the particle nearest to a point, the mouse spring, the PBD mouse constraint, dragging at a limited speed. |
+| `opencloth/colliders.h` | The ground (with friction) and the ellipsoid. |
+| `opencloth/stepping.h` | Fixed time steps of 1/60 s, at most 5 after a slow frame. See [[Units and Time Stepping]]. |
+| `opencloth/vec3.h` | `Vec3`, `Mat3` and `Mat4`, computed in the same order as GLM. |
+
+`common/cloth_glm.h`, outside the core, lets the demos index the core's arrays as `glm::vec3`s (`X[i] += h * V.get(i)`), so their GLM code reads as before.
+
+## The same results as the demos
+
+The solvers were ported from the 0.1 demos with every operation in the same order, so they give the same numbers to the last bit. Two checks show it:
+
+* `test_solvers` runs the demos' scene (the hanging cloth falling onto the ellipsoid) for one second with each solver and compares the positions with values recorded from the 0.1 demos. With GCC and Clang the difference is zero; the test allows 1 mm for compilers that round differently or fuse multiply-adds.
+* During development, the core's solvers were put into the demos in place of their own code and the demos were run headless, mouse dragging included: every frame was identical.
+
+## A step, put together
+
+The explicit Euler demo's step, written with the core (48 substeps of `h`):
+
+```cpp
+#include "opencloth/cloth.h"
+#include "opencloth/colliders.h"
+#include "opencloth/mass_spring.h"
+using namespace opencloth;
+
+Cloth cloth = MakeGrid(grid);
+cloth.Pin(0);
+cloth.Pin(20);
+ParticleData& p = cloth.particles;
+std::vector<Spring> springs = MakeSprings(cloth, SpringStiffness());
+ForceParams params;              // gravity -9.81 m/s^2
+params.damping = -1.25f;         // air drag per kg
+MouseDrag mouse;                 // index -1: no mouse
+Ground ground;                   // y = 0
+Ellipsoid ellipsoid;             // transform and inverse from the scene
+Vec3Array f;
+
+for (int s = 0; s < 48; s++) {
+    ComputeForces(p, springs, params, mouse, f);
+    IntegrateExplicitEuler(p, f, h);
+    CollideGround(ground, p.x.data(), p.y.data(), p.z.data(), nullptr, nullptr, nullptr, p.size(),
+                  [](size_t) {});
+    CollideEllipsoid(ellipsoid, p.x.data(), p.y.data(), p.z.data(), p.size(),
+                     [&](size_t i) { p.vx[i] = p.vy[i] = p.vz[i] = 0; });
+    LimitStrain(p, springs, h);
+}
+```
+
+The Verlet, implicit Euler and PBD steps are in `core/README.md` and `core/tests/test_solvers.cpp`.
+
+## Building and testing
+
+CMake builds the core with the demos, and `ctest --test-dir build` runs its tests. It also builds on its own:
+
+```
+cmake -S core -B build-core
+cmake --build build-core
+ctest --test-dir build-core
+```
+
+The Visual Studio projects compile the core's sources through `opencloth\opencloth_common.props`.

@@ -1,10 +1,12 @@
 # OpenCloth
 
-OpenCloth is a collection of OpenGL cloth simulation demos. Each method is implemented as simply as possible, in a single source file, so that learners can see exactly what it takes to get a cloth simulation running, without wrapping the code in a library or a class hierarchy. It is not meant to be dropped into a game engine; it is meant to be read, run and then re-implemented in your own engine or on another platform or graphics API.
+OpenCloth is a collection of OpenGL cloth simulation demos. Each method is implemented as simply as possible, in a single source file, so that learners can see exactly what it takes to get a cloth simulation running. It is meant to be read, run and then re-implemented in your own engine or on another platform or graphics API.
+
+The demos are in `standalone_demos/`, one program each. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
 
 ## Methods
 
-All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with.
+All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with. Each is a folder in `standalone_demos/`.
 
 | Demo | Method |
 |---|---|
@@ -26,7 +28,8 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 ## Pages
 
-* [[Building and Running]]: download, build with Visual Studio, controls
+* [[Building and Running]]: download, build with Visual Studio or CMake, controls
+* [[Core Library]]: the shared code without OpenGL, its solvers and its tests
 * [[Units and Time Stepping]]: the physical units, the fixed time step and why explicit methods need substeps
 * [[Strain Limiting]]: Provot's dynamic inverse on the CPU and on the GPU
 * [[Verlet and PBD]]: how Verlet integration and position based dynamics differ
@@ -37,12 +40,12 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[PBD Self-Collision with CCD]]: continuous collision detection, so the cloth can never pass through itself
   * [[CCD Code Walkthrough]]: the CCD code explained step by step, with links to the source lines
 * [[Release History]]: what changed in each release
-* [[Roadmap]]: the plan for 0.2 to 1.0: a core library, collision infrastructure and current solvers
+* [[Roadmap]]: the plan to 1.0: a core library, collision infrastructure and current solvers
 
 ## Live WebGL demos
 
-* [Live WebGL Demo 1](https://raw.githack.com/mmmovania/opencloth/master/OpenCloth_WebGL/WebGLOpenCloth.html)
-* [Live WebGL Demo 2](https://raw.githack.com/mmmovania/opencloth/master/OpenCloth_WebGL/WebGLOpenClothTextured.html)
+* [Live WebGL Demo 1](https://raw.githack.com/mmmovania/opencloth/master/standalone_demos/OpenCloth_WebGL/WebGLOpenCloth.html)
+* [Live WebGL Demo 2](https://raw.githack.com/mmmovania/opencloth/master/standalone_demos/OpenCloth_WebGL/WebGLOpenClothTextured.html)
 
 ## Videos
 

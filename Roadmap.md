@@ -1,16 +1,16 @@
-OpenCloth 0.1 is a set of single-file demos. The next releases add collision handling (broad phase, narrow phase, continuous collision detection, robust contact) and current solvers such as XPBD and Vertex Block Descent. All of these share the same collision machinery, so copying it into every demo would leave many diverging versions of the same BVH and CCD code, and methods could not be compared fairly.
+OpenCloth 0.1 was a set of single-file demos. The next releases add collision handling (broad phase, narrow phase, continuous collision detection, robust contact) and current solvers such as XPBD and Vertex Block Descent. All of these share the same collision machinery, so copying it into every demo would leave many diverging versions of the same BVH and CCD code, and methods could not be compared fairly.
 
-OpenCloth therefore grows a small **core library**, and keeps the single-file demos on top of it. A learner can still read one short file per method; the shared machinery lives in core, where it is written and tested once.
+OpenCloth therefore grows a small **core library** (since 0.2, see [[Core Library]]), and keeps the single-file demos next to it. A learner can still read one short file per method; the shared machinery lives in core, where it is written and tested once.
 
 Each milestone has a [GitHub milestone](https://github.com/mmmovania/opencloth/milestones) with one issue per item.
 
 ## Structure
 
 ```
-core/      simulation only, no OpenGL: math, cloth mesh, collision, solvers, tests
-app/       one showcase application (Dear ImGui + GLFW) hosting every method
-demos/     one readable main.cpp per method, built on core
-classic/   the 0.1 demos, kept as they are
+core/              simulation only, no OpenGL: math, cloth mesh, collision, solvers, tests
+app/               one showcase application (Dear ImGui + GLFW) hosting every method
+demos/             one readable main.cpp per method, built on core
+standalone_demos/  the 0.1 demos, kept as they are
 ```
 
 Every new method ships as three things: the code in core, a short demo, and a wiki page, the way [[PBD Self-Collision]] and [[PBD Self-Collision with CCD]] were added.
@@ -26,11 +26,12 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 
 ### 0.2: Foundation (no new physics)
 * CMake build for Windows, Linux and macOS, next to the Visual Studio solution (done)
-* core cloth mesh: particles, edges, triangles, bending pairs, pinned particles
-* shared code moved out of the demos: picking and the mouse spring, fixed time stepping, camera, ground and ellipsoid colliders
-* explicit Euler, implicit Euler, Verlet and PBD ported to core
-* showcase app with a method selector, parameter sliders and timing plots
-* headless regression tests
+* core cloth mesh: particles, edges, triangles, bending pairs, pinned particles, used by every demo (done)
+* shared code moved out of the demos: picking and the mouse spring, fixed time stepping, ground and ellipsoid colliders (done; the camera goes into the app)
+* explicit Euler, implicit Euler, Verlet and PBD ported to core, checked against the 0.1 demos (done)
+* the 0.1 demos moved to `standalone_demos/` (done)
+* headless regression tests (done: `ctest` runs the core's tests)
+* showcase app with a method selector, parameter sliders and timing plots, and the first `demos/` on core
 
 ### 0.3: Collision infrastructure
 * broad phase: AABB bounding volume hierarchy with refitting (cloth topology does not change), and a spatial hash, with a benchmark comparing them

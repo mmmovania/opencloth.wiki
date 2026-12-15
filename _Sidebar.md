@@ -2,6 +2,7 @@
 
 **Getting started**
 * [[Building and Running]]
+* [[Core Library]]
 
 **Background**
 * [[Units and Time Stepping]]

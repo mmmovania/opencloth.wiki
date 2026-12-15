@@ -1,4 +1,4 @@
-This guide explains `OpenCloth_PBD_SelfCollision_CCD/main.cpp`, the position based dynamics cloth that cannot pass through itself. It follows the code in the order it runs, with line references, so you can read it side by side with the source.
+This guide explains `standalone_demos/OpenCloth_PBD_SelfCollision_CCD/main.cpp`, the position based dynamics cloth that cannot pass through itself. It follows the code in the order it runs, with line references, so you can read it side by side with the source.
 
 **Line numbers** such as [L1063](https://github.com/mmmovania/opencloth/blob/7dff264/OpenCloth_PBD_SelfCollision_CCD/main.cpp#L1063) are links to that line of `OpenCloth_PBD_SelfCollision_CCD/main.cpp` at commit [`7dff264`](https://github.com/mmmovania/opencloth/tree/7dff264), the version this page describes. Later versions of the file may have moved the code, but the links always open this one.
 
