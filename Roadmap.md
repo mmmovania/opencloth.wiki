@@ -65,6 +65,10 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 
 ## Later
 * hierarchical position based dynamics
+* Extended position based dynamics (XPBD)
+* Strain based dynamics (SBD)
+* Vertex Block Descent (VBD)
+* Augmented Vertex Block Descent (AVBD)
 * more collision primitives (boxes, convex hulls)
 * soft bodies with tetrahedral and hexahedral FEM
 
