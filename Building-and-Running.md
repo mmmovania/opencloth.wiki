@@ -14,18 +14,18 @@ There are two ways: the Visual Studio solutions (Windows) and CMake (Windows, Li
 
 ### Visual Studio
 
-1. Open a solution in Visual Studio 2019 or later: `opencloth.sln` at the top of the repository for the [[OpenCloth App]] and the demos on the core (`demos\`), or `v0.1_demos\OpenCloth_v0.1.sln` for the 0.1 demos.
+1. Open a solution from `visual_studio_project\` in Visual Studio 2019 or later: `opencloth.sln` for the [[OpenCloth App]] and the demos on the core (`demos\`), or `opencloth_v0.1.sln` for the 0.1 demos.
 2. Select **Release | x64** and build the solution.
 3. Every demo is written to `bin`. A post-build step copies the 64-bit DLLs, the project's `shaders` folder and any `.cl` kernel there as well, so the exe runs straight away, from Visual Studio (F5, which runs it inside `bin`) or by double clicking.
 
 Notes:
 
 * **Debug | x64** builds also go to `bin`, with a `_d` suffix (for example `OpenCloth_Verlet_d.exe`), so they do not overwrite the Release builds. They are excluded from git.
-* The 0.1 demos' projects are in `v0.1_demos\`, one folder per demo, next to their solution; the app's is in `app\` and the demos on the core (`OpenCloth_Demo_*`) are in `demos\`, in `opencloth.sln`.
+* The projects stay next to their sources: the 0.1 demos' in `v0.1_demos\`, one folder per demo (each also with a solution of its own), the app's in `app\` and the demos on the core (`OpenCloth_Demo_*`) in `demos\`.
 * The CUDA demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) needs a **CUDA toolkit** with its Visual Studio integration; the project uses the newest one it finds (or the one in `CUDA_PATH`, if Visual Studio has it). Its OpenCL path uses `OpenCL.lib` from the same toolkit. Without CUDA the solution still loads and the other demos build.
-* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy, and the core library's sources, which every demo compiles) live in `v0.1_demos\opencloth_common.props` for the 0.1 demos and in `opencloth.props` for the app and `demos\`.
+* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy, and the core library's sources, which every demo compiles) live next to the solutions, in `visual_studio_project\opencloth_v0.1_common.props` for the 0.1 demos and `visual_studio_project\opencloth_common.props` for the app and `demos\`.
 * The dependencies are in `dep\`: freeglut, GLEW and GLM.
-* The 0.1 demos still have Win32 configurations, which build to `v0.1_demos\Release` / `v0.1_demos\Debug`; they need the 32-bit DLLs from `dep\`. The app and `demos\` are x64 only.
+* The 0.1 demos still have Win32 configurations, which build to `visual_studio_project\Release` / `visual_studio_project\Debug`; they need the 32-bit DLLs from `dep\`. The app and `demos\` are x64 only.
 
 ### CMake
 

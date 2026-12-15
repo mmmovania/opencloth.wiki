@@ -68,6 +68,6 @@ cmake --build build-core
 ctest --test-dir build-core
 ```
 
-The Visual Studio projects compile the core's sources through their property sheets: `opencloth.props` for the app and `demos/`, `v0.1_demos\opencloth_common.props` for the 0.1 demos.
+The Visual Studio projects compile the core's sources through the property sheets in `visual_studio_project\`: `opencloth_common.props` for the app and `demos/`, `opencloth_v0.1_common.props` for the 0.1 demos.
 
 _Last modified: 15 December 2026_

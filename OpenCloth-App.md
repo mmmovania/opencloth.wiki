@@ -65,7 +65,7 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 
 ## Building and running
 
-* **Visual Studio:** build the `OpenCloth_App` project of `opencloth.sln` as Release | x64. It is written to `bin\` with the other demos.
+* **Visual Studio:** build the `OpenCloth_App` project of `visual_studio_project\opencloth.sln` as Release | x64. It is written to `bin\` with the other demos.
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 

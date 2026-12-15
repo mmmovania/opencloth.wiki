@@ -10,7 +10,7 @@ Each milestone has a [GitHub milestone](https://github.com/mmmovania/opencloth/m
 core/              simulation only, no OpenGL: math, cloth mesh, collision, solvers, tests
 app/               one showcase application (Dear ImGui + GLFW) hosting every method
 demos/             one readable main.cpp per method, built on core
-v0.1_demos/        the 0.1 demos, kept as they are, with their own solution
+v0.1_demos/        the 0.1 demos, kept as they are
 web/               the WebGL demos and the app in the browser
 ```
 
