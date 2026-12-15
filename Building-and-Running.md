@@ -21,7 +21,7 @@ There are two ways: the Visual Studio solution (Windows) and CMake (Windows, Lin
 Notes:
 
 * **Debug | x64** builds also go to `bin`, with a `_d` suffix (for example `OpenCloth_Verlet_d.exe`), so they do not overwrite the Release builds. They are excluded from git.
-* The demos' projects are in `standalone_demos\`, one folder per demo; the solution in `opencloth\` holds them all.
+* The demos' projects are in `standalone_demos\`, one folder per demo, the app's in `app\` and the demos on the core (`OpenCloth_Demo_*`) in `demos\`; the solution in `opencloth\` holds them all.
 * The CUDA demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) needs a **CUDA toolkit** with its Visual Studio integration; the project uses the newest one it finds (or the one in `CUDA_PATH`, if Visual Studio has it). Its OpenCL path uses `OpenCL.lib` from the same toolkit. Without CUDA the solution still loads and the other demos build.
 * The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy, and the core library's sources, which every demo compiles) live in `opencloth\opencloth_common.props`, which every project imports.
 * The dependencies are in `dep\`: freeglut, GLEW and GLM.
@@ -83,6 +83,8 @@ sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-d
 ```
 
 `-DOPENCLOTH_APP=OFF` leaves the app out. In Visual Studio it is the `OpenCloth_App` project of the solution (x64 only).
+
+The demos on the core (`demos/`) build into the same `bin` as `OpenCloth_Demo_explicit_euler`, `_verlet`, `_implicit_euler` and `_pbd`; `-DOPENCLOTH_DEMOS=OFF` leaves them out. They take `--frames N` and `--screenshot file.ppm` to run without a person.
 
 #### Core library and tests
 

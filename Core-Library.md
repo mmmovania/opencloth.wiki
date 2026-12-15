@@ -56,7 +56,7 @@ for (int s = 0; s < 48; s++) {
 }
 ```
 
-The Verlet, implicit Euler and PBD steps are in `core/README.md` and `core/tests/test_solvers.cpp`.
+The Verlet, implicit Euler and PBD steps are in `core/README.md` and `core/tests/test_solvers.cpp`. Each method also has a short program in [`demos/`](https://github.com/mmmovania/opencloth/tree/master/demos) that puts its step in a window with the mouse.
 
 ## Building and testing
 

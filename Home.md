@@ -4,7 +4,7 @@ OpenCloth is a collection of OpenGL cloth simulation demos. Each method is imple
 
 The demos are in `standalone_demos/`, one program each. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
 
-The **[[OpenCloth App]]** shows the core's methods in one window, where you can switch between them, change their parameters while they run and compare their timings.
+The **[[OpenCloth App]]** shows the core's methods in one window, where you can switch between them, change their parameters while they run and compare their timings. The **[demos on the core](https://github.com/mmmovania/opencloth/tree/master/demos)** (`demos/`) show the same methods one at a time, each in one short file.
 
 ## Methods
 
