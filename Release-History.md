@@ -2,6 +2,8 @@
 
 Collision infrastructure: see the [[Roadmap]].
 
+* **Position-based cloth on the GPU,** after Simon Green, "Stupid OpenGL Shader Tricks" (NVIDIA, GDC 2003): Jakobsen's Verlet with distance constraints (structural, shear and bending) in GLSL fragment shaders, as GPU Verlet in the web app and as the C++ demo `OpenCloth_PBD_GLSL(GPGPU)` (`demos/pbd_glsl`); `opencloth::JacobiVerlet` is the same on the CPU, and both stability tests run it. See [[Position-Based Cloth on the GPU]].
+* **Implicit Euler's derivatives and stability** in both apps: the springs coloured by df/dx or df/dv, heatmaps of both matrices, and the circle test. See [[OpenCloth App]].
 * **Precision:** the core computes in double by default, through one number type, `opencloth::Real` (`float` with `-DOPENCLOTH_DOUBLE=OFF`). The 0.1 demos use the core in float and are unchanged; every test runs in both precisions. See [[Core Library]].
 
 ## 0.2 (15 December 2026)
@@ -67,4 +69,4 @@ Before moving to GitHub, the project was hosted on Google Code, where an IMEX im
 
 See the [[Roadmap]].
 
-_Last modified: 15 December 2026_
+_Last modified: 16 December 2026_

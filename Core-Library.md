@@ -9,6 +9,7 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/cloth.h` | `ParticleData`: positions, velocities, masses and inverse masses as a structure of arrays (one array per component). `Cloth`: the particles with edges (structural and shear), triangles, bending triples and pinned particles. `MakeGrid()` builds the rectangular cloth of the demos. |
 | `opencloth/mass_spring.h` | The mass-spring cloth: springs, forces (gravity, air drag, damped springs, the mouse spring), explicit Euler with the midpoint and RK4 options, Verlet, implicit Euler (Baraff and Witkin, conjugate gradients) and Provot's strain limiting. |
 | `opencloth/pbd.h` | Position based dynamics: distance and triangle bending constraints, velocity and centre-of-mass damping, the mouse constraint. |
+| `opencloth/jacobi_verlet.h` | Jakobsen's position-based Verlet as fragment shaders compute it (Jacobi passes over the grid neighbours), after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003): the CPU version of the GPU method, see [[Position-Based Cloth on the GPU]]. |
 | `opencloth/interaction.h` | Picking the particle nearest to a point, the mouse spring, the PBD mouse constraint, dragging at a limited speed. |
 | `opencloth/colliders.h` | The ground (with friction) and the ellipsoid. |
 | `opencloth/stepping.h` | Fixed time steps of 1/60 s, at most 5 after a slow frame. See [[Units and Time Stepping]]. |
@@ -76,4 +77,4 @@ ctest --test-dir build-core
 
 The Visual Studio projects compile the core's sources through the property sheets in `visual_studio_project\`: `opencloth_common.props` for the app and `demos/`, `opencloth_v0.1_common.props` for the 0.1 demos.
 
-_Last modified: 15 December 2026_
+_Last modified: 16 December 2026_

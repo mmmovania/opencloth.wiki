@@ -3,6 +3,8 @@ Verlet integration maps well to the GPU: every particle can be updated independe
 * **OpenCloth_Verlet_GLSL(GPGPU)** runs the cloth in GLSL fragment shaders, and can switch to the CPU for comparison.
 * **OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU** runs the same 64×64 cloth on the CPU (plain and optimized), in GLSL, in CUDA and in OpenCL. Press space to switch mode.
 
+For position-based cloth on the GPU (constraints instead of springs, after Simon Green's GDC 2003 talk), see [[Position-Based Cloth on the GPU]].
+
 The GLSL implementation follows the point-centric approach described by [Georgii et al.](http://wwwcg.in.tum.de/Research/data/Publications/simpra05.pdf). The paper also describes an edge-centric variant, which OpenCloth does not use.
 
 ## Data layout and ping-pong
@@ -65,4 +67,4 @@ To pick a point, its position is read from the vertex buffer. The buffer must be
 
 Each mode in the CUDA demo keeps its own copy of the cloth, so switching mode continues from wherever that mode last stopped.
 
-_Last modified: 11 December 2026_
+_Last modified: 16 December 2026_

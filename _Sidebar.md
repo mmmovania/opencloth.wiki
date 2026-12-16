@@ -12,6 +12,7 @@
 
 **Methods**
 * [[Verlet Integration on the GPU]]
+* [[Position-Based Cloth on the GPU]]
 * [[IMEX Integration]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]

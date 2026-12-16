@@ -26,6 +26,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_MeshlessFEM | Meshless FEM |
 | OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
+| OpenCloth_PBD_GLSL(GPGPU) (`demos/pbd_glsl`) | Position-based Verlet in GLSL fragment shaders after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003); also GPU Verlet in the web app — see [[Position-Based Cloth on the GPU]] |
 | WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
 ## Pages
@@ -37,6 +38,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[Strain Limiting]]: Provot's dynamic inverse on the CPU and on the GPU
 * [[Verlet and PBD]]: how Verlet integration and position based dynamics differ
 * [[Verlet Integration on the GPU]]: the GLSL ping-pong approach and the CUDA/OpenCL kernels
+* [[Position-Based Cloth on the GPU]]: the GDC 2003 fragment-shader cloth (Green, after Jakobsen), in C++ and in the browser
 * [[IMEX Integration]]: the Desbrun et al. method as implemented here
 * [[Adding Wind and Collision]]: external forces and the ellipsoid collision
 * [[PBD Self-Collision]]: keeping the cloth from passing through itself, and the tangling limitation
@@ -69,4 +71,4 @@ If something in the code does not make sense, the SIGGRAPH 2008 course notes [Re
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 15 December 2026_
+_Last modified: 16 December 2026_

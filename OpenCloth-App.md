@@ -62,7 +62,8 @@ The same app runs in WebGL: [open it live](https://raw.githack.com/mmmovania/ope
 
 * `app/core.js`: the core library ported to JavaScript (the grid, forces, the integrators, implicit Euler with conjugate gradients, strain limiting, PBD, the colliders, picking along the mouse ray and fixed time stepping),
 * `app/methods.js`: the same four methods with the same defaults and the same interface (`init`, `step`, `render`, `drawUI`, `onMouse`),
-* `app/main.js`: three.js for drawing, lil-gui for the panel, and the timing plots on a canvas.
+* `app/main.js`: three.js for drawing, lil-gui for the panel, and the timing plots on a canvas,
+* `app/gpu_method.js`: a fifth method, **GPU Verlet (GLSL)**: the cloth of Simon Green's "Stupid OpenGL Shader Tricks" (GDC 2003) in fragment shaders, simulated and drawn on the GPU (see [[Position-Based Cloth on the GPU]]). Its panel shows the GPU time per step where the browser reports it; `openclothApp.checkGpu(300)` in the console compares it with its CPU version.
 
 It has everything the C++ app has: the method selector, the sliders, pause, step and reset (Space, S, R), mouse dragging, the camera controls and both timing plots. It has the same contact options. With "stop" and margin 0, after one second of simulation its positions are within 0.22 mm of the 0.1 demos', the difference between JavaScript's double and the C++ core's float arithmetic. `?method=N` in the address starts it with method N.
 
