@@ -28,7 +28,8 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
 | OpenCloth_PBD_GLSL(GPGPU) (`demos/pbd_glsl`) | Position-based Verlet in GLSL fragment shaders after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003); also GPU PBD in both apps — see [[Position-Based Cloth on the GPU]] |
 | OpenCloth_MassSpring_Verlet_GLSL(GPGPU) (`demos/spring_verlet_glsl`) | Mass-spring cloth and position Verlet in GLSL fragment shaders, after OpenCloth_Verlet_GLSL(GPGPU); also GPU Mass Spring Verlet in both apps — see [[Verlet Integration on the GPU]] |
-| WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD and GPU Mass Spring Verlet in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
+| OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
+| WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet and GPU Implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
 ## Pages
 
@@ -40,6 +41,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[Verlet and PBD]]: how Verlet integration and position based dynamics differ
 * [[Verlet Integration on the GPU]]: the GLSL ping-pong approach and the CUDA/OpenCL kernels
 * [[Position-Based Cloth on the GPU]]: the GDC 2003 fragment-shader cloth (Green, after Jakobsen), in C++ and in the browser
+* [[Implicit Euler on the GPU]]: backward Euler with conjugate gradients in fragment shaders (Rodriguez-Navarro and Susin, VRIPHYS 2006)
 * [[IMEX Integration]]: the Desbrun et al. method as implemented here
 * [[Adding Wind and Collision]]: external forces and the ellipsoid collision
 * [[PBD Self-Collision]]: keeping the cloth from passing through itself, and the tangling limitation
@@ -55,6 +57,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [Live WebGL Demo 2](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothTextured.html)
 * [GPU PBD (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPU.html): position-based cloth simulated in fragment shaders (Green, GDC 2003)
 * [GPU Mass Spring Verlet (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMassSpring.html): mass-spring cloth simulated in fragment shaders
+* [GPU Implicit Euler (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUImplicit.html): implicit Euler and conjugate gradients in fragment shaders (Rodriguez-Navarro and Susin, VRIPHYS 2006)
 
 ## Videos
 

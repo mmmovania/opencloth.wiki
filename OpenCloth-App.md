@@ -13,9 +13,10 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 | Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients | 2 substeps per 1/60 s (the demo: 1), kd -2, no air drag |
 | PBD | position based dynamics: distance and triangle bending constraints | 10 iterations, stretch 1, bending 0.5 |
 | GPU PBD (GLSL) | Jakobsen's position-based Verlet in GLSL fragment shaders, after Simon Green (GDC 2003): see [[Position-Based Cloth on the GPU]] | 4 substeps of 20 Jacobi passes, relaxation 1.5, damping 0.99 |
+| GPU Implicit Euler (GLSL) | backward Euler for the springs, conjugate gradients in fragment shaders after Rodriguez-Navarro and Susin (VRIPHYS 2006): see [[Implicit Euler on the GPU]] | as implicit Euler: 2 substeps of 50 iterations, kd -2 |
 | GPU Mass Spring Verlet (GLSL) | mass-spring forces and position Verlet in GLSL fragment shaders, after the 0.1 demo `OpenCloth_Verlet_GLSL(GPGPU)`: see [[Verlet Integration on the GPU]] | as Verlet: 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
 
-The two GPU methods simulate the cloth in float textures and draw it straight from them; the positions come back to the CPU only to pick a particle. Their panels show the GPU time per step.
+The three GPU methods simulate the cloth in float textures and draw it straight from them; the positions come back to the CPU only to pick a particle. Their panels show the GPU time per step.
 
 ## Using it
 
