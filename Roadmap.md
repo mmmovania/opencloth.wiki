@@ -36,7 +36,7 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * showcase app with a method selector, parameter sliders, pause/reset and timing plots (done, see [[OpenCloth App]])
 * the first `demos/` on core: one short program per method (done: [explicit Euler, Verlet, implicit Euler and PBD](https://github.com/mmmovania/opencloth/tree/master/demos), each a `main.cpp` of about 70 lines)
 
-### 0.3: Collision infrastructure (done; see [[Collision]])
+### 0.3: Collision infrastructure, released 16 December 2026 (see [[Collision]])
 * broad phase: AABB bounding volume hierarchy with refitting (cloth topology does not change), and a spatial hash, with a benchmark comparing them (done: `broad_phase.h`, `bench_broad_phase`)
 * narrow phase: vertex–triangle and edge–edge proximity tests (done: `proximity.h`)
 * continuous collision detection moved from the CCD demo into core (done: `ccd.h`, with the self-collision step, contacts kept apart inside PBD's iterations for stacking, and Coulomb friction)
@@ -48,6 +48,7 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * XPBD, and small-steps XPBD. A small step from PBD, so it is the first test of the core design.
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts
 * optionally Projective Dynamics, which sits between PBD and implicit methods
+* corotated linear FEM for cloth (Etzmuss, Keckeisen and Strasser, 2003): triangle elements with their rotation taken out, solved with the implicit Euler of the core; then on the GPU, after Rodriguez-Navarro and Susin (VRIPHYS 2006)
 
 ### 0.5: Robust contact
 * predictive contacts

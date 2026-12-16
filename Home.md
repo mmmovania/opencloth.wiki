@@ -4,6 +4,8 @@ OpenCloth is a collection of OpenGL cloth simulation demos. Each method is imple
 
 The 0.1 demos are in `v0.1_demos/`, one program each, and the WebGL demos in `web/`. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
 
+Since 0.3 the core also has the collision pipeline every solver shares: contacts, a refitted BVH and a spatial hash, continuous collision detection with self-collision that holds stacks of cloth, and triangle meshes and signed distance fields as obstacles; see [[Collision]].
+
 See the **[[Gallery]]** for pictures of what is on offer.
 
 <img width="260" alt="A falling ribbon coiled into a pile" src="images/self-collision-ribbon-pile.jpg" /> <img width="260" alt="Cloth wound round a spinning sphere" src="images/self-collision-spinning-sphere.jpg" /> <img width="260" alt="Ten sheets stacked over a sphere" src="images/self-collision-ten-sheets.jpg" />

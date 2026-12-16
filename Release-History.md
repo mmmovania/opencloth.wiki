@@ -1,6 +1,18 @@
-## 0.3 (not yet released)
+## 0.3 (16 December 2026)
 
-Collision infrastructure: see the [[Roadmap]].
+Tag [`v0.3`](https://github.com/mmmovania/opencloth/releases/tag/v0.3).
+
+Collision infrastructure: one collision pipeline in the core that every solver shares, self-collision that holds stacks of cloth, meshes and distance fields as obstacles, and three GPU methods in GLSL. See [[Collision]] and the [[Gallery]].
+
+* **Contacts** (#29): one representation for every solver (`opencloth/contact.h`): up to four particles with weights and a normal, so a particle against an obstacle, a vertex against a triangle and an edge against an edge are one type. Every CPU method of the app and the demos takes its ground and ellipsoid through it, with the same results as before. Coulomb friction for position solvers (`ApplyContactPositionFriction`), and capsules.
+* **Narrow phase** (#27): vertex–triangle and edge–edge proximity (`opencloth/proximity.h`).
+* **Broad phase** (#25, #26): a bounding volume hierarchy built once and refitted every step, and a spatial hash, finding exactly the same pairs (`opencloth/broad_phase.h`); `bench_broad_phase` compares them (the hash wins on open cloth, the BVH once layers fill the hash's cells).
+* **Continuous collision detection in the core** (#28), from the 0.1 CCD demo (`opencloth/ccd.h`): the coplanarity cubic with Bernstein rejection, a separating-axis test first, the backups for nearly coplanar motion, in double. `SelfCollision` resolves the contacts in passes and puts back what still crosses (the fail-safe); for PBD, `Gather()` / `ApplyGathered()` keep close pairs apart inside the iterations, with friction between layers, so that stacks settle (in the ten-sheet scene, the particles put back went from 42 000 to none). The ten-layer benchmark went from 131 s to 18 s.
+* **No-intersection check** (#48): the stability tests count the edges through a triangle after every step (`CountIntersections`); the methods with self-collision must have none.
+* **Self-collision on the core** (#49): "PBD + self-collision" in the app (thickness, passes, BVH or hash, the BVH drawn one level at a time), and `demos/self_collision` (`OpenCloth_Demo_self_collision`) with ten scenes: a falling ribbon, a cloth on a spinning sphere, ten sheets, a cloth on another, a twisting ribbon, a ribbon between two counter-turning cylinders, a cylinder winding up a ribbon sling, the ellipsoid, a table and a torus.
+* **Meshes and signed distance fields** (#30, `opencloth/mesh_collider.h`): triangle meshes from OBJ files (or boxes and tori), whose collider also catches a path through a triangle, and distance fields on a grid from a function or a closed mesh. The table and the torus are a "still shape" in both apps, and scenes of the demo.
+* **Collision in the web app** (#50): the collision code in JavaScript (`web/app/collision.js`), "PBD + self-collision" and the still shapes in the web app, the demo's scenes on `WebGLOpenClothSelfCollision.html`, and `test_collision.mjs`.
+* **Documentation** (#51): the [[Collision]] page, a collision example in `core/README.md`, the [[Gallery]] and a gallery in the README.
 
 * **Position-based cloth on the GPU,** after Simon Green, "Stupid OpenGL Shader Tricks" (NVIDIA, GDC 2003): Jakobsen's Verlet with distance constraints (structural, shear and bending) in GLSL fragment shaders, as the method GPU PBD (GLSL) in both apps and as the C++ demo `OpenCloth_PBD_GLSL(GPGPU)` (`demos/pbd_glsl`); `opencloth::JacobiVerlet` is the same on the CPU, and both stability tests run it. See [[Position-Based Cloth on the GPU]].
 * **GPU Mass Spring Verlet,** after the 0.1 demo `OpenCloth_Verlet_GLSL(GPGPU)`: mass-spring forces on the grid and position Verlet, then strain limiting and contact, in fragment shaders. A method of both apps, the C++ demo `OpenCloth_MassSpring_Verlet_GLSL(GPGPU)` (`demos/spring_verlet_glsl`) and the page `web/WebGLOpenClothGPUMassSpring.html`; `opencloth::GridSpringVerlet` is the same on the CPU. See [[Verlet Integration on the GPU]].
