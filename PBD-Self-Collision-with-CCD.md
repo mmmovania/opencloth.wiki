@@ -148,6 +148,15 @@ Measured in a test program that runs the demo's simulation code on the CPU, with
 * **Friction** between layers: limit the relative tangential motion at each contact, as the colliders already do.
 * A **BVH with normal cones** for the broad phase. The cloth's topology never changes, so the hierarchy can be built once and refitted every step, which Teschner et al. (2004) report as about ten times faster than rebuilding. Its main advantage for self-collision is normal-cone culling, which skips flat regions entirely (see *Why a hanging cloth still costs time*). The spatial hash cannot do that, though PSCC (Tang et al. 2018) adds normal cones to spatial hashing on the GPU. The Roadmap (0.3) plans both, with a benchmark.
 
+## On the core: `demos/self_collision`
+
+Since 0.3 the CCD of this demo is in the core library (`core/include/opencloth/ccd.h`, with a BVH or spatial hash broad phase), and `demos/self_collision` runs it in eight scenes, also in the browser ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html)). Besides the resolve passes and the fail-safe above, the pairs closer than twice the thickness are gathered once a substep and kept apart inside PBD's iterations, with Coulomb friction between the layers, so that stacks of cloth settle. All the scenes are in the [[Gallery]].
+
+| | | |
+|:---:|:---:|:---:|
+| ![A falling ribbon coiled into a pile](images/self-collision-ribbon-pile.jpg) | ![Ten sheets stacked over a sphere](images/self-collision-ten-sheets.jpg) | ![A cylinder winding up a ribbon sling](images/self-collision-sling.jpg) |
+| Falling ribbon | Ten sheets | Cylinder winding up a sling |
+
 ## References
 
 * R. Bridson, R. Fedkiw and J. Anderson, *Robust Treatment of Collisions, Contact and Friction for Cloth Animation*, SIGGRAPH 2002
@@ -155,4 +164,4 @@ Measured in a test program that runs the demo's simulation code on the CPU, with
 * C. Ericson, *Real-Time Collision Detection*, Morgan Kaufmann 2004 (closest point routines)
 * M. Teschner et al., *Optimized Spatial Hashing for Collision Detection of Deformable Objects*, VMV 2003
 
-_Last modified: 15 December 2026_
+_Last modified: 16 December 2026_

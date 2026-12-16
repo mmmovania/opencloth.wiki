@@ -1,5 +1,7 @@
 **[[Home]]**
 
+**[[Gallery]]**
+
 **Getting started**
 * [[Building and Running]]
 * [[OpenCloth App]]

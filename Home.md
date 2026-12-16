@@ -4,6 +4,10 @@ OpenCloth is a collection of OpenGL cloth simulation demos. Each method is imple
 
 The 0.1 demos are in `v0.1_demos/`, one program each, and the WebGL demos in `web/`. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
 
+See the **[[Gallery]]** for pictures of what is on offer.
+
+<img width="260" alt="A falling ribbon coiled into a pile" src="images/self-collision-ribbon-pile.jpg" /> <img width="260" alt="Cloth wound round a spinning sphere" src="images/self-collision-spinning-sphere.jpg" /> <img width="260" alt="Ten sheets stacked over a sphere" src="images/self-collision-ten-sheets.jpg" />
+
 The **[[OpenCloth App]]** shows the core's methods in one window, where you can switch between them, change their parameters while they run and compare their timings. The **[demos on the core](https://github.com/mmmovania/opencloth/tree/master/demos)** (`demos/`) show the same methods one at a time, each in one short file.
 
 ## Methods
@@ -28,11 +32,13 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
 | OpenCloth_PBD_GLSL(GPGPU) (`demos/pbd_glsl`) | Position-based Verlet in GLSL fragment shaders after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003); also GPU PBD in both apps — see [[Position-Based Cloth on the GPU]] |
 | OpenCloth_MassSpring_Verlet_GLSL(GPGPU) (`demos/spring_verlet_glsl`) | Mass-spring cloth and position Verlet in GLSL fragment shaders, after OpenCloth_Verlet_GLSL(GPGPU); also GPU Mass Spring Verlet in both apps — see [[Verlet Integration on the GPU]] |
+| `demos/self_collision` | Position based dynamics with self-collision by CCD, on the core: falling ribbon, spinning sphere, ten sheets, cloth on cloth, twisting ribbon, ribbon between two cylinders, ribbon sling; also "PBD + self-collision" in both apps and `web/WebGLOpenClothSelfCollision.html` — see [[PBD Self-Collision with CCD]] and the [[Gallery]] |
 | OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
 | WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet and GPU Implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
 ## Pages
 
+* [[Gallery]]: pictures of the app, the self-collision scenes and the GPU methods
 * [[Building and Running]]: download, build with Visual Studio or CMake, controls
 * [[OpenCloth App]]: every core method in one window, with parameter sliders and timing plots
 * [[Core Library]]: the shared code without OpenGL, its solvers and its tests
@@ -58,6 +64,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [GPU PBD (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPU.html): position-based cloth simulated in fragment shaders (Green, GDC 2003)
 * [GPU Mass Spring Verlet (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMassSpring.html): mass-spring cloth simulated in fragment shaders
 * [GPU Implicit Euler (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUImplicit.html): implicit Euler and conjugate gradients in fragment shaders (Rodriguez-Navarro and Susin, VRIPHYS 2006)
+* [PBD with self-collision](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html): the eight self-collision scenes; the cloth never passes through itself
 
 ## Videos
 
