@@ -1,4 +1,4 @@
-OpenCloth 0.1 was a set of single-file demos. The next releases add collision handling (broad phase, narrow phase, continuous collision detection, robust contact) and current solvers such as XPBD and Vertex Block Descent. All of these share the same collision machinery, so copying it into every demo would leave many diverging versions of the same BVH and CCD code, and methods could not be compared fairly.
+OpenCloth 0.1 was a set of single-file demos. OpenCloth 0.2 converts to using OpenCloth core library with basic demos. The next releases add collision handling (broad phase, narrow phase, continuous collision detection, robust contact) and current solvers such as XPBD and Vertex Block Descent. All of these share the same collision machinery, so copying it into every demo would leave many diverging versions of the same BVH and CCD code, and methods could not be compared fairly.
 
 OpenCloth therefore grows a small **core library** (since 0.2, see [[Core Library]]), and keeps the single-file demos next to it. A learner can still read one short file per method; the shared machinery lives in core, where it is written and tested once.
 
