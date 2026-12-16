@@ -8,10 +8,14 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 
 | Method | Solver | Defaults |
 |---|---|---|
-| Explicit Euler | explicit Euler, midpoint or RK4, Provot strain limiting | 48 substeps, ks 500/500/600 N/m, kd -1, air drag -1.25 /s |
+| Explicit Euler | explicit Euler, midpoint or RK4, Provot strain limiting | 48 substeps (more if the cloth needs them, see *Stable steps*), ks 500/500/600 N/m, kd -1, air drag -1.25 /s |
 | Verlet | position Verlet, positions-only strain limiting | 24 substeps, kd -0.25, air drag -1.25 /s |
 | Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients | 2 substeps per 1/60 s (the demo: 1), kd -2, no air drag |
 | PBD | position based dynamics: distance and triangle bending constraints | 10 iterations, stretch 1, bending 0.5 |
+| GPU PBD (GLSL) | Jakobsen's position-based Verlet in GLSL fragment shaders, after Simon Green (GDC 2003): see [[Position-Based Cloth on the GPU]] | 4 substeps of 20 Jacobi passes, relaxation 1.5, damping 0.99 |
+| GPU Mass Spring Verlet (GLSL) | mass-spring forces and position Verlet in GLSL fragment shaders, after the 0.1 demo `OpenCloth_Verlet_GLSL(GPGPU)`: see [[Verlet Integration on the GPU]] | as Verlet: 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
+
+The two GPU methods simulate the cloth in float textures and draw it straight from them; the positions come back to the CPU only to pick a particle. Their panels show the GPU time per step.
 
 ## Using it
 
@@ -26,7 +30,26 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 * **Implicit Euler: derivatives and stability.** Under **Derivatives** in its solver settings, in both the C++ and the web app:
   * **Color springs by** df/dx or df/dv: each spring in the colour of the size (Frobenius norm) of its 3×3 block in the solver's matrix, over a grey surface, with a colour scale. The auto range spans the 5th to 95th percentile, so a few springs pulled hard at a pinned corner do not squeeze the colours of the rest. df/dx = −ks (n nᵀ + (1 − L/l)(I − n nᵀ)) grows as a spring stretches; for a compressed spring the solver keeps only its part along the spring. df/dv = kd n nᵀ has the same size |kd| for every spring; only its direction turns.
   * **Plots**, with two tabs. **df/dx and df/dv**: both 3n × 3n matrices as heatmaps, one cell per particle pair; the bright diagonal holds each particle's sum over its springs. **Stability**: the circle test of Witkin and Baraff's SIGGRAPH course notes. On x′ = ω(−y, x) the exact solution goes round a circle; each step multiplies the point by the method's amplification factor R(ihω). Explicit Euler (|R| = √(1 + (hω)²) > 1) spirals out, implicit Euler (|R| = 1/√(1 + (hω)²) < 1) spirals in: stable at any step, but it damps. Midpoint and RK4 are there for comparison. **The cloth's** sets hω to a structural spring of the current cloth over one substep: about 3 radians by default, which is why explicit Euler needs 48 substeps and implicit Euler damps the cloth so much.
+* **Explicit Euler: stability.** "plots: stability" opens the same Stability tab for explicit Euler (see *Stable steps*).
 * **Mouse**: left drag on the cloth pulls a particle: a damped spring for the force-based methods, a constraint for PBD; a pinned corner follows the mouse directly. Left drag elsewhere turns the camera, right or middle drag moves it, and the wheel zooms.
+
+## Stable steps
+
+An explicit method is stable only while every mode of the cloth, scaled by the step, lies in the method's **region of stability**: the h·λ where one step's amplification factor has |R(hλ)| ≤ 1. For explicit Euler, R = 1 + hλ, so the region is the disk of radius 1 round −1. A spring mode x″ = −d x′ − ω² x has λ² + dλ + ω² = 0.
+
+The damping of the springs, kd, is per spring, while the particles get lighter as the grid gets finer (their mass goes as 1/quads²). The damping rate per kilogram, d, therefore grows as quads², and on a fine cloth its mode is overdamped and real: λ ≈ −d. Stability then needs h·d ≲ 2. With the default 48 substeps (h = 1/2880 s):
+
+| quads per side | d (1/s) | ω (rad/s) | h·\|λ\| | |
+|---|---|---|---|---|
+| 20 | 1 920 | 1 022 | (complex pair, inside) | stable |
+| 36 | 6 222 | 1 840 | 1.95 | stable |
+| 37 | 6 572 | 1 891 | 2.07 | blows up within a few steps |
+
+The blow-up starts at the particle next to a pinned corner; contact, strain limiting and air drag play no part. The core finds the largest rates with a power iteration over the springs (`opencloth::MaxSpringRates`, 100 iterations: d within 0.2 %), and `ExplicitStableStep` and `VerletStableStep` turn them into the largest stable step (for Verlet with the velocity (x − x_prev)/h: h²ω² + 2hd ≤ 4). **Auto substeps**, on by default for explicit Euler and GPU Mass Spring Verlet, raises the substeps to that step with a 5 % margin, and the note next to it says from how many substeps the cloth is stable (53 for explicit Euler at 37 quads, 147 at 60).
+
+The **Stability** tab shows it, for explicit and for implicit Euler: next to the circle test, the plane of h·λ with each integrator's region (explicit Euler the disk round −1, implicit Euler everything outside the disk round +1, midpoint and RK4 for comparison), the circle test's point ihω, and the cloth's stiffest mode at the current substep (white squares). Below, explicit Euler at 37 quads with auto substeps off: the left square lies just outside the disk.
+
+![Explicit Euler's Stability tab: 37 quads, 48 substeps, the cloth's stiffest mode just outside the disk](images/stability-regions.png)
 
 The app picks a particle along the ray from the camera through the mouse (`opencloth::PickParticleOnRay`), so it does not need to read the depth buffer as the GLUT demos do.
 
@@ -63,7 +86,7 @@ The same app runs in WebGL: [open it live](https://raw.githack.com/mmmovania/ope
 * `app/core.js`: the core library ported to JavaScript (the grid, forces, the integrators, implicit Euler with conjugate gradients, strain limiting, PBD, the colliders, picking along the mouse ray and fixed time stepping),
 * `app/methods.js`: the same four methods with the same defaults and the same interface (`init`, `step`, `render`, `drawUI`, `onMouse`),
 * `app/main.js`: three.js for drawing, lil-gui for the panel, and the timing plots on a canvas,
-* `app/gpu_method.js`: a fifth method, **GPU Verlet (GLSL)**: the cloth of Simon Green's "Stupid OpenGL Shader Tricks" (GDC 2003) in fragment shaders, simulated and drawn on the GPU (see [[Position-Based Cloth on the GPU]]). Its panel shows the GPU time per step where the browser reports it; `openclothApp.checkGpu(300)` in the console compares it with its CPU version.
+* `app/gpu_method.js`: the two GPU methods, **GPU PBD (GLSL)** (see [[Position-Based Cloth on the GPU]]) and **GPU Mass Spring Verlet (GLSL)** (see [[Verlet Integration on the GPU]]), simulated and drawn on the GPU. Their panels show the GPU time per step where the browser reports it; `openclothApp.checkGpu(300)` and `openclothApp.checkGpu(120, 'springs')` in the console compare them with their CPU versions.
 
 It has everything the C++ app has: the method selector, the sliders, pause, step and reset (Space, S, R), mouse dragging, the camera controls and both timing plots. It has the same contact options. With "stop" and margin 0, after one second of simulation its positions are within 0.22 mm of the 0.1 demos', the difference between JavaScript's double and the C++ core's float arithmetic. `?method=N` in the address starts it with method N.
 
