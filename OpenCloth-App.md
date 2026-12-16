@@ -23,6 +23,9 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 * **Display**: the cloth's surface, its edges and its particles.
 * **Solver**: the method's own parameters (substeps, stiffness, damping, iterations, the integrator, strain limiting, the mouse spring), applied while it runs.
 * **Timing**: a plot of the simulation time of each frame for the current method, and a bar chart of the mean time per 1/60 s step of every method that has run. Switch between methods to compare them.
+* **Implicit Euler: derivatives and stability.** Under **Derivatives** in its solver settings, in both the C++ and the web app:
+  * **Color springs by** df/dx or df/dv: each spring in the colour of the size (Frobenius norm) of its 3×3 block in the solver's matrix, over a grey surface, with a colour scale. The auto range spans the 5th to 95th percentile, so a few springs pulled hard at a pinned corner do not squeeze the colours of the rest. df/dx = −ks (n nᵀ + (1 − L/l)(I − n nᵀ)) grows as a spring stretches; for a compressed spring the solver keeps only its part along the spring. df/dv = kd n nᵀ has the same size |kd| for every spring; only its direction turns.
+  * **Plots**, with two tabs. **df/dx and df/dv**: both 3n × 3n matrices as heatmaps, one cell per particle pair; the bright diagonal holds each particle's sum over its springs. **Stability**: the circle test of Witkin and Baraff's SIGGRAPH course notes. On x′ = ω(−y, x) the exact solution goes round a circle; each step multiplies the point by the method's amplification factor R(ihω). Explicit Euler (|R| = √(1 + (hω)²) > 1) spirals out, implicit Euler (|R| = 1/√(1 + (hω)²) < 1) spirals in: stable at any step, but it damps. Midpoint and RK4 are there for comparison. **The cloth's** sets hω to a structural spring of the current cloth over one substep: about 3 radians by default, which is why explicit Euler needs 48 substeps and implicit Euler damps the cloth so much.
 * **Mouse**: left drag on the cloth pulls a particle: a damped spring for the force-based methods, a constraint for PBD; a pinned corner follows the mouse directly. Left drag elsewhere turns the camera, right or middle drag moves it, and the wheel zooms.
 
 The app picks a particle along the ray from the camera through the mouse (`opencloth::PickParticleOnRay`), so it does not need to read the depth buffer as the GLUT demos do.
@@ -69,4 +72,4 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 
-_Last modified: 15 December 2026_
+_Last modified: 16 December 2026_
