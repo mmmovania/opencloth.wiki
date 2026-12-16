@@ -32,16 +32,17 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * explicit Euler, implicit Euler, Verlet and PBD ported to core, checked against the 0.1 demos (done)
 * the 0.1 demos moved to `v0.1_demos/`, the WebGL demos to `web/` (done)
 * headless regression tests (done: `ctest` runs the core's tests; every method is run without a window and checked for NaNs and bounded energy; git hooks run them before each commit)
-* a no-intersection check in the tests (with the collision milestone)
+* a no-intersection check in the tests (done in 0.3: `CountIntersections` after every step; the methods with self-collision must have none)
 * showcase app with a method selector, parameter sliders, pause/reset and timing plots (done, see [[OpenCloth App]])
 * the first `demos/` on core: one short program per method (done: [explicit Euler, Verlet, implicit Euler and PBD](https://github.com/mmmovania/opencloth/tree/master/demos), each a `main.cpp` of about 70 lines)
 
-### 0.3: Collision infrastructure
-* broad phase: AABB bounding volume hierarchy with refitting (cloth topology does not change), and a spatial hash, with a benchmark comparing them
-* narrow phase: vertex–triangle and edge–edge proximity tests
-* continuous collision detection moved from the CCD demo into core
-* one contact representation for all solvers: normal, distance, barycentric coordinates, friction
-* collision with triangle meshes and signed distance fields, not only analytic shapes
+### 0.3: Collision infrastructure (done; see [[Collision]])
+* broad phase: AABB bounding volume hierarchy with refitting (cloth topology does not change), and a spatial hash, with a benchmark comparing them (done: `broad_phase.h`, `bench_broad_phase`)
+* narrow phase: vertex–triangle and edge–edge proximity tests (done: `proximity.h`)
+* continuous collision detection moved from the CCD demo into core (done: `ccd.h`, with the self-collision step, contacts kept apart inside PBD's iterations for stacking, and Coulomb friction)
+* one contact representation for all solvers: normal, distance, barycentric coordinates, friction (done: `contact.h`; every CPU method uses it)
+* collision with triangle meshes and signed distance fields, not only analytic shapes (done: `mesh_collider.h`, and the "still shape" in both apps)
+* self-collision on the core: `demos/self_collision` with ten scenes, "PBD + self-collision" in both apps, all of it in the browser too (done)
 
 ### 0.4: Solvers
 * XPBD, and small-steps XPBD. A small step from PBD, so it is the first test of the core design.
@@ -53,7 +54,7 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * ESIC and other intersection-free contact methods
 * rigid impact zones as the fail-safe for CCD
 * untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
-* friction for cloth–object and cloth–cloth contact
+* friction for cloth–object and cloth–cloth contact (Coulomb position friction came in 0.3; still to do for the force-based solvers' cloth–cloth contact)
 * standard benchmark scenes: drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel
 
 ### 0.6: GPU
@@ -73,4 +74,4 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * more collision primitives (boxes, convex hulls)
 * soft bodies with tetrahedral and hexahedral FEM
 
-_Last modified: 15 December 2026_
+_Last modified: 16 December 2026_

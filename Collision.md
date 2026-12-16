@@ -1,0 +1,145 @@
+# Collision
+
+How OpenCloth keeps cloth out of obstacles and out of itself, since 0.3. All solvers share one collision pipeline in the core library (`core/`), with the same code in JavaScript for the web (`web/app/collision.js`):
+
+```
+particle boxes → broad phase → candidate pairs → narrow phase / CCD → contacts → the solver applies them
+```
+
+Every part comes with a test, and the stability tests fail if the cloth ever passes through itself. This page explains each step and why it is built the way it is. The step-by-step history is in [[PBD Self-Collision with CCD]] (the 0.1 demo this grew out of) and the [[CCD Code Walkthrough]].
+
+| | | |
+|:---:|:---:|:---:|
+| ![A falling ribbon coiled into a pile](images/self-collision-ribbon-pile.jpg) | ![Ten sheets stacked over a sphere](images/self-collision-ten-sheets.jpg) | ![A cylinder winding up a ribbon sling](images/self-collision-sling.jpg) |
+| self-collision | stacking | moving obstacles and friction |
+
+## Contacts: one representation
+
+`opencloth/contact.h`. A contact is up to four particles `i[k]` with weights `w[k]` and a unit normal `n`, such that the separation of the two sides along `n` is
+
+```
+s = n · Σ w[k] x[i[k]]
+```
+
+and the contact is met when `s` reaches the thickness. Three kinds fit this one form:
+
+| contact | particles | weights |
+|---|---|---|
+| a particle and an obstacle | 1 | `{ 1 }`, plus the `target` the obstacle puts it at and the obstacle's `velocity` there |
+| vertex p and triangle (a, b, c) | 4 | `{ 1, -u, -v, -t }`, with u a + v b + t c the closest point |
+| edge (p1, p2) and edge (q1, q2) | 4 | `{ -(1-s), -s, 1-t, t }`, with s and t the closest points |
+
+Because every solver reads the same `Contact`, comparing two solvers on a scene compares the solvers, not two collision codes. The responses work on the solvers' own arrays:
+
+* `ApplyContactPosition`: moves the particles along `n` until the separation is the thickness (an obstacle's contact: to its target), each by its share of the inverse masses, and at most `max_correction`. The position solvers (PBD) use this.
+* `ApplyContactVelocity` and `ApplyContactVerlet`: remove the velocity into the contact and reduce the sliding by the friction (or stop it, as the 0.1 demos did). The force-based solvers use these.
+* `ApplyContactPositionFriction`: Coulomb friction for position solvers. The sliding over the surface in a step, relative to the obstacle's own motion, shrinks by up to friction × how far the contact pushed the particle out; all of it while shorter, so the particle sticks. A spinning sphere then carries the cloth along with it, and cloth rests on a slope.
+
+## Broad phase: which pairs to test
+
+`opencloth/broad_phase.h`. A cloth of n particles has about n² vertex–triangle and edge–edge pairs, and almost none of them are close. Every particle gets a box (where it starts the step and where it ends, grown by a margin), every triangle and edge the box of its particles, and the broad phase finds the pairs whose boxes overlap. Two broad phases find exactly the same pairs (the tests check both against testing all pairs):
+
+* **BVH, refitted** (`BvhBroadPhase`): a bounding volume hierarchy over the triangles and one over the edges, built once by splitting at the median of the longest axis, then only refitted (the boxes recomputed bottom-up) every step. Cloth bends but never tears, so triangles stay next to their neighbours and the tree stays good. Vertex–triangle pairs come from each particle's box against the triangles' tree, edge–edge pairs from the edges' tree walked against itself (`Bvh::SelfPairs`), each pair found once.
+* **Spatial hash** (`HashBroadPhase`): every box is entered into the cells of a uniform grid it overlaps; the cells are hashed into a table and sorted by a counting sort. This is the 0.1 demo's method.
+
+`bench_broad_phase` compares them (times on one core; the pair counts are the same for both):
+
+| cloth, 80 × 80 quads | BVH, refitted | BVH, rebuilt | spatial hash |
+|---|---|---|---|
+| draping over the ellipsoid | 16.6 ms | 22.7 ms | 16.6 ms |
+| pushed into folds | 28.4 ms | 26.4 ms | 23.7 ms |
+| rolled up, layers 5 cm apart | 31.3 ms | 38.0 ms | 41.8 ms |
+
+They are close. The hash wins on open cloth (it has no tree to walk); the refitted BVH wins once layers of cloth fill the hash's cells, which is the case self-collision is for. Both stay, behind one interface: "broad phase" in the app's panel switches between them. The full table is in [core/README.md](https://github.com/mmmovania/opencloth/blob/master/core/README.md#which-broad-phase).
+
+![The web app with the boxes of one level of the BVH drawn over the cloth](images/web-app.jpg)
+
+"show BVH" in both apps (B in `demos/self_collision`) draws one level of the triangles' tree, from the root's single box down to the leaves, the triangles' own boxes.
+
+## Narrow phase and CCD: does the pair meet?
+
+`opencloth/proximity.h` and `opencloth/ccd.h`.
+
+**Proximity.** `VertexTriangleProximity` and `EdgeEdgeProximity` find the closest points (Ericson, *Real-Time Collision Detection*) and give a contact when they are closer than the thickness. When they nearly touch, the direction between them is only rounding, so the normal falls back to the triangle's (or the two edges') normal; it is turned to the side the pair started on.
+
+**Continuous collision detection.** Proximity at the end of a step is not enough: a vertex moving faster than the thickness passes through a triangle between two steps without ever being close at a step. Over a step every particle moves on a straight line, so the four points of a pair are coplanar at the roots of a cubic in t (`CubicRoots`), and the pair meets if, at such a root, the vertex is inside the triangle (or the two edges' closest points touch). In order of cost:
+
+1. **Separating axis.** Along the triangle's normal (or the cross product of the two edges) at the start, if the start and end positions of one side and of the other never come within the thickness, they cannot meet. Every point moves on a line, so it stays in its interval. This rejects most pairs with a few dot products.
+2. **Proximity at the end**, as above.
+3. **The cubic**, with Bernstein rejection: on [0, 1] the cubic lies within the convex hull of its Bernstein coefficients, so if all four have one sign there is no root. Otherwise the interval is split at the cubic's extrema into monotonic pieces and each piece is bisected. All of it is in double, whatever `Real` is: the cubic is sensitive to rounding.
+4. **A backup for nearly coplanar motion**, where the cubic is close to zero everywhere: the vertex changed sides of the triangle while close to it and over it (or the edge changed sides of the other edge). Nearly parallel edges have no meaningful side, since their cross product turns at random; for them the vertex–triangle tests see the crossing instead.
+
+The contact's normal always points to the side the pair started on, which is free of intersections.
+
+## The self-collision step
+
+`SelfCollision` (`opencloth/ccd.h`), on positions `x0` (the start of a step, free of intersections) and `x1` (where the solver put the particles):
+
+1. **Resolve passes.** Detect every pair meeting on the way or ending closer than the thickness, then apply the contacts a few times (`sweeps`, forwards then backwards, so that their order does not push the cloth one way). The broad phase runs once for all the passes.
+2. **The fail-safe.** Whatever still crosses goes back to its start, which is free of intersections, and again until nothing crosses. `frozen` says which particles went back.
+
+The cloth can therefore never pass through itself. The stability tests check this after every step with `CountIntersections` (#48), and "PBD + self-collision" must have none.
+
+### Stacking: contacts inside the iterations
+
+Applied only after the solver, the passes cannot hold a stack of cloth. A layer resting on another is pushed down again by gravity and the constraints every step, the stack sinks into itself, and the fail-safe freezes particles in mid-air. In the ten-sheet scene this put back 42 000 particles. Two changes fixed it:
+
+* **Gathered pairs.** After predicting, `Gather(x0, x1, margin)` finds the pairs closer than twice the thickness once a substep. `ApplyGathered()` keeps them apart inside PBD's iterations, together with the constraints, the ground and the obstacles, so that the solver finds positions where all of them hold.
+* **Friction between layers** (`ApplyGatheredFriction`): Coulomb's, with the depth of each pair as its normal force, applied in a few sweeps that share each pair's budget. Without it the top sheets slide off a stack; with too little sweeping the friction is too weak to hold them.
+
+The particles put back in the ten-sheet scene dropped to none. `demos/self_collision` steps this way: predict, gather, ten iterations of constraints + ground + obstacles + gathered pairs, friction, `Resolve()`, finish.
+
+### Speed
+
+The narrow phase dominates, and most candidate pairs are rejected early, so the work was in rejecting them more cheaply. The changes were: the broad phase run once per resolve instead of once per pass; tight motion boxes and the separating-axis test before the cubic; `Box::Add` inline; the edges' tree walked against itself; and the resolve passes reduced to two with sweeps. Together they took the ten-layer benchmark from 131 s to 18 s.
+
+## Still shapes: meshes and distance fields
+
+`opencloth/mesh_collider.h` (#30). Obstacles other than the ground, the ellipsoid, spheres and capsules:
+
+| | `MeshCollider` | `SdfCollider` |
+|---|---|---|
+| shape | any triangle mesh (OBJ, `BoxMesh`, `TorusMesh`, joined with `Append`), open or closed | signed distances on a grid, trilinear in between; from a function (`BoxSdf`, `TorusSdf`, `SphereSdf`) or from a closed mesh |
+| test | a BVH over the triangles; contact if the particle ends closer than the thickness, or its path from `x0` crossed a triangle | one lookup; contact if the distance is below the thickness, pushed out along the gradient |
+| fast particles | caught: a path through a thin wall is a crossing | can cross a part thinner than its step |
+| cost | grows with the triangles near the particle | the same for any shape; memory grows with the grid |
+
+A field built from a mesh takes the distance to the nearest triangle (`Bvh::Nearest`) and the sign from how often a ray from the point crosses the mesh. Both colliders give the same obstacle contacts, so the friction functions take them.
+
+**Sharp edges need a margin.** Particles are kept off the shape, but the cloth's triangles between them are not, so a table's edge cuts through the cloth if the margin is much smaller than the particle spacing. Keeping half the spacing off it hides this.
+
+| | |
+|:---:|:---:|
+| ![A cloth on a table, a triangle mesh](images/shape-table.jpg) | ![A cloth on a torus, a distance field](images/shape-torus.jpg) |
+| a table: a triangle mesh (`demos/self_collision`, key 9) | a torus: a distance field built from its mesh (key 0) |
+
+In both apps, "still shape" in the Scene panel puts the table or the torus under the cloth for every CPU method (`--shape N` in the C++ app, `?shape=N` on the web); the GPU methods collide with the ellipsoid only.
+
+## Where it is
+
+| | C++ (`core/`) | JavaScript (`web/app/collision.js`) | tests |
+|---|---|---|---|
+| contacts | `contact.h` | `makeContact`, `applyContact*` | `test_contact` |
+| narrow phase | `proximity.h` | `vertexTriangleProximity`, `edgeEdgeProximity` | `test_contact` |
+| broad phase | `broad_phase.h` | `Bvh`, `BvhBroadPhase`, `HashBroadPhase` | `test_broad_phase`, `bench_broad_phase` |
+| CCD, self-collision | `ccd.h` | `vertexTriangleCcd`, `edgeEdgeCcd`, `SelfCollision` | `test_ccd`, `test_stability` |
+| meshes and fields | `mesh_collider.h` | `MeshCollider`, `SdfCollider` | `test_mesh_collider` |
+
+The web tests (`web/app/test_collision.mjs`, `test_stability.mjs`) run the same checks on the JavaScript. To see it all:
+
+* `demos/self_collision`: ten scenes (falling ribbon, spinning sphere, ten sheets, cloth on cloth, twisting ribbon, ribbon between two cylinders, ribbon sling, the ellipsoid, a table, a torus), also [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html); see the [[Gallery]]
+* "PBD + self-collision" and "still shape" in the [[OpenCloth App]], in C++ and [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html)
+
+## Not yet
+
+Planned for 0.5 (see the [[Roadmap]]): predictive contacts, intersection-free contact (ESIC), rigid impact zones instead of putting particles back, and untangling cloth that is already tangled. The GPU methods still collide with the ellipsoid only.
+
+## References
+
+* R. Bridson, R. Fedkiw and J. Anderson, "Robust treatment of collisions, contact and friction for cloth animation", SIGGRAPH 2002.
+* X. Provot, "Collision and self-collision handling in cloth model dedicated to design garments", Graphics Interface 1997.
+* M. Teschner et al., "Optimized spatial hashing for collision detection of deformable objects", VMV 2003; and "Collision detection for deformable objects", Eurographics STAR 2004.
+* C. Ericson, *Real-Time Collision Detection*, Morgan Kaufmann 2005.
+* T. Möller and B. Trumbore, "Fast, minimum storage ray-triangle intersection", Journal of Graphics Tools 1997.
+
+_Last modified: 16 December 2026_

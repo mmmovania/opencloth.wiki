@@ -6,6 +6,7 @@
 * [[Building and Running]]
 * [[OpenCloth App]]
 * [[Core Library]]
+* [[Collision]]
 
 **Background**
 * [[Units and Time Stepping]]

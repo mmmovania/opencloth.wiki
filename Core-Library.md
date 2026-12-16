@@ -12,6 +12,7 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/jacobi_verlet.h` | Jakobsen's position-based Verlet as fragment shaders compute it (Jacobi passes over the grid neighbours), after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003): the CPU version of the GPU method, see [[Position-Based Cloth on the GPU]]. |
 | `opencloth/interaction.h` | Picking the particle nearest to a point, the mouse spring, the PBD mouse constraint, dragging at a limited speed. |
 | `opencloth/colliders.h` | The ground (with friction) and the ellipsoid. |
+| `opencloth/contact.h`, `proximity.h`, `broad_phase.h`, `ccd.h`, `mesh_collider.h` | Collision (0.3): one contact representation for every solver, the narrow phase, a refitted BVH and a spatial hash, continuous collision detection and the self-collision step, triangle-mesh and signed-distance-field colliders. See [[Collision]]. |
 | `opencloth/stepping.h` | Fixed time steps of 1/60 s, at most 5 after a slow frame. See [[Units and Time Stepping]]. |
 | `opencloth/vec3.h` | `Vec3`, `Mat3` and `Mat4`, computed in the same order as GLM. |
 

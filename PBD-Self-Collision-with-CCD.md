@@ -150,7 +150,7 @@ Measured in a test program that runs the demo's simulation code on the CPU, with
 
 ## On the core: `demos/self_collision`
 
-Since 0.3 the CCD of this demo is in the core library (`core/include/opencloth/ccd.h`, with a BVH or spatial hash broad phase), and `demos/self_collision` runs it in eight scenes, also in the browser ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html)). Besides the resolve passes and the fail-safe above, the pairs closer than twice the thickness are gathered once a substep and kept apart inside PBD's iterations, with Coulomb friction between the layers, so that stacks of cloth settle. All the scenes are in the [[Gallery]].
+Since 0.3 the CCD of this demo is in the core library (`core/include/opencloth/ccd.h`, with a BVH or spatial hash broad phase), and `demos/self_collision` runs it in ten scenes, also in the browser ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html)). Besides the resolve passes and the fail-safe above, the pairs closer than twice the thickness are gathered once a substep and kept apart inside PBD's iterations, with Coulomb friction between the layers, so that stacks of cloth settle. All the scenes are in the [[Gallery]]; the whole pipeline, as it is now, is on the [[Collision]] page.
 
 | | | |
 |:---:|:---:|:---:|
