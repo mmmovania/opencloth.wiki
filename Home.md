@@ -27,7 +27,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
 | OpenCloth_PBD_GLSL(GPGPU) (`demos/pbd_glsl`) | Position-based Verlet in GLSL fragment shaders after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003); also GPU Verlet in the web app — see [[Position-Based Cloth on the GPU]] |
-| WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
+| WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD Verlet in GLSL fragment shaders (`WebGLOpenClothGPU.html`, see [[Position-Based Cloth on the GPU]]); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
 ## Pages
 
@@ -52,6 +52,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [The OpenCloth app in WebGL](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html): every core method in the browser
 * [Live WebGL Demo 1](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenCloth.html)
 * [Live WebGL Demo 2](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothTextured.html)
+* [GPU PBD Verlet (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPU.html): the cloth simulated in fragment shaders (Green, GDC 2003)
 
 ## Videos
 
