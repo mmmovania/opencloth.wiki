@@ -69,9 +69,9 @@ Semi-implicit Euler is not unconditionally stable: very stiff springs or a very 
 * `web/app/core.js`, `methods.js`, `main.js`: the same in the browser
 * `core/tests/test_solvers.cpp`: against the 0.1 demo (the same to the last bit in float), against Verlet, and the stable step on a single spring
 
-Further reading:
+## References:
 
 * E. Hairer, C. Lubich and G. Wanner, *Geometric Numerical Integration*, Springer, 2nd edition 2006, chapter I (the symplectic Euler method)
-* A. Witkin and D. Baraff, *Physically Based Modeling*, SIGGRAPH course notes (the circle test)
+* A. Witkin and D. Baraff, *Physically Based Modeling*, SIGGRAPH 1997 course notes, available online, URL: https://www.cs.cmu.edu/~baraff/sigcourse/ (Accessed on 17 December 2026)
 
 _Last modified: 17 December 2026_
