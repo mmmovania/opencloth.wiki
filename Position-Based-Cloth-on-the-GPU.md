@@ -2,7 +2,7 @@ Cloth simulated entirely in fragment shaders, after Simon Green's talk **"Stupid
 
 OpenCloth has it in the browser and in C++, with the same algorithm and the same defaults:
 
-* **In the browser,** on a page of its own: **GPU PBD (GLSL)**, `web/WebGLOpenClothGPU.html` ([open it live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPU.html)); and as the method **GPU PBD (GLSL)** of the [[OpenCloth App]] in WebGL ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=10)), next to the CPU methods. Both use the same solver, `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own: **GPU PBD (GLSL)**, `web/WebGLOpenClothGPU.html` ([open it live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPU.html)); and as the method **GPU PBD (GLSL)** of the [[OpenCloth App]] in WebGL ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=11)), next to the CPU methods. Both use the same solver, `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `demos/pbd_glsl`, the project `OpenCloth_PBD_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_PBD_GLSL_GPGPU` with CMake), OpenGL 3.3; and the method **GPU PBD (GLSL)** of the C++ [[OpenCloth App]]. Both use `demos/common/gpu_cloth.h`.
 
 `opencloth::JacobiVerlet` (`core/include/opencloth/jacobi_verlet.h`, and `JacobiVerlet` in `web/app/core.js`) computes the same on the CPU, operation for operation, so that the GPU can be checked against it.

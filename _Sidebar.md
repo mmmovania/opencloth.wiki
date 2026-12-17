@@ -23,6 +23,7 @@
 * [[Meshless FEM]]
 * [[Wind]]
 * [[XPBD]]
+* [[Strain Based Dynamics]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]

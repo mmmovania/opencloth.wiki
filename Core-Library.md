@@ -15,6 +15,7 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/wind.h` | The wind (since 0.4): a pressure drag and skin friction on every triangle from the air's relative velocity, and gusts; every solver takes the forces. See [[Wind]]. |
 | `opencloth/energy.h` | The elastic energies shared by the solvers (since 0.4): springs, triangle bending, StVK triangles and tetrahedra, each with gradient, Hessian and a constraint form. See *Energies and constraints* below. |
 | `opencloth/xpbd.h` | XPBD (since 0.45): the springs as constraints with compliance 1/ks and Lagrange multipliers, optional triangle bending, the mouse as a limited zero-length spring. See [[XPBD]]. |
+| `opencloth/sbd.h` | Strain based dynamics (since 0.45): PBD on each triangle's or tetrahedron's strain tensor, a stiffness per stretch, shear and the area or volume. See [[Strain Based Dynamics]]. |
 | `opencloth/pbd.h` | Position based dynamics: distance and triangle bending constraints, velocity and centre-of-mass damping, the mouse constraint. |
 | `opencloth/jacobi_verlet.h` | Jakobsen's position-based Verlet as fragment shaders compute it (Jacobi passes over the grid neighbours), after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003): the CPU version of the GPU method, see [[Position-Based Cloth on the GPU]]. |
 | `opencloth/interaction.h` | Picking the particle nearest to a point, the mouse spring, the PBD mouse constraint, dragging at a limited speed. |
