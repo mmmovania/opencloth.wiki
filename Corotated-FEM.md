@@ -63,7 +63,7 @@ The GPU version, after Rodriguez-Navarro and Susin (VRIPHYS 2006), is planned fo
 
 ## Seeing the elements
 
-The method's **Elements** section in both apps is a debug view of the finite elements. `CorotatedFem::ElementStates` gives the following for each element:
+**Display > Elements** in both apps, shown when Corotated FEM is the method, is a debug view of the finite elements. `CorotatedFem::ElementStates` gives the following for each element:
 
 * its rotation R;
 * the size of its corotated strain, |sym(Rᵀ F) - I|;
