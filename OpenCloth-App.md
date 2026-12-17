@@ -25,6 +25,9 @@ The three GPU methods simulate the cloth in float textures and draw it straight 
 * **Method**: the selector at the top. Switching restarts the simulation.
 * **Pause, Step, Reset**: buttons, or Space, S (when paused) and R.
 * **Scene**: quads per side and fabric weight (both restart the simulation), and the ellipsoid on or off. All methods share the scene, so they can be compared.
+  * **body** (since 0.4): the cloth, or a **soft body**, a beam of 10 × 3 × 3 cubes of 20 cm cut into 450 tetrahedra, held at one end over the ellipsoid, with its density (15 kg/m³ by default, about expanded polystyrene). The mass-spring methods put springs on the tetrahedra's edges and PBD distance constraints, so the beam sags and wobbles as a spring network does. The finite element methods (corotated and meshless FEM) will simulate it as a solid. The GPU methods simulate the cloth only. `--body 1` in the C++ app, `?body=1` in the web app.
+
+    ![A soft body of tetrahedra sagging onto the ellipsoid, implicit Euler with springs on its edges](images/soft-body.jpg)
   * **Ellipsoid contact**: "slide" (the default) removes the part of a particle's velocity that goes into the ellipsoid and reduces the part along it by the **contact friction** (0.2). "Stop" sets the whole velocity to zero, as the 0.1 demos do; with 48 substeps a frame, that glues the explicit Euler cloth to the ellipsoid.
   * **Collision margin**: the particles keep this fraction of the radius (0.05) off the ellipsoid. Only the particles collide, so without a margin the triangles between them cut into the ellipsoid.
 * **Display**: the cloth's surface, its edges and its particles.
