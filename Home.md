@@ -2,7 +2,7 @@
 
 OpenCloth is a collection of OpenGL cloth simulation demos. Each method is implemented as simply as possible, in a single source file, so that learners can see exactly what it takes to get a cloth simulation running. It is meant to be read, run and then re-implemented in your own engine or on another platform or graphics API.
 
-The 0.1 demos are in `v0.1_demos/`, one program each, and the WebGL demos in `web/`. Since 0.2 the code they share (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
+OpenCloth began (0.1) as one program per method; those demos stayed in `v0.1_demos/` until 0.4 and are in the [`v0.4` tag](https://github.com/mmmovania/opencloth/tree/v0.4/v0.1_demos). The WebGL demos are in `web/`. Since 0.2 the code they shared (the cloth data, the explicit Euler, Verlet, implicit Euler and PBD solvers, picking, the ground and ellipsoid colliders and fixed time stepping) is also in a small library without OpenGL, `core/`, with tests: see [[Core Library]]. It is the base for the methods still to come (see the [[Roadmap]]).
 
 Since 0.3 the core also has the collision pipeline every solver shares: contacts, a refitted BVH and a spatial hash, continuous collision detection with self-collision that holds stacks of cloth, and triangle meshes and signed distance fields as obstacles; see [[Collision]].
 
@@ -14,7 +14,7 @@ The **[[OpenCloth App]]** shows the core's methods in one window, where you can 
 
 ## Methods
 
-All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with. Each is a folder in `v0.1_demos/`, except the WebGL demos, which are in `web/`.
+All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two corners, with an ellipsoid and a floor to collide with. The table names the 0.1 demos, in the `v0.4` tag, and where each method is now (`demos/`, the apps); the WebGL demos are in `web/`.
 
 | Demo | Method |
 |---|---|

@@ -10,7 +10,6 @@ Each milestone has a [GitHub milestone](https://github.com/mmmovania/opencloth/m
 core/              simulation only, no OpenGL: math, cloth mesh, collision, solvers, tests
 app/               one showcase application (Dear ImGui + GLFW) hosting every method
 demos/             one readable main.cpp per method, built on core
-v0.1_demos/        the 0.1 demos, kept as they are
 web/               the WebGL demos and the app in the browser
 ```
 
@@ -58,7 +57,7 @@ Every 0.1 method on the core, in both apps and with a demo, checked against the 
 ### 0.45: New solvers
 Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3 contacts, so that they can be compared fairly.
 
-* the 0.1 demos leave the repository: `v0.1_demos/`, `opencloth_v0.1.sln` and their executables, since every method in them is on the core (they stay in the `v0.4` tag)
+* the 0.1 demos leave the repository: `v0.1_demos/`, `opencloth_v0.1.sln`, freeglut and their executables, since every method in them is on the core (they stay in the `v0.4` tag) (done)
 
 * XPBD, and small-steps XPBD (Macklin et al. 2016, 2019). A small step from PBD, so it is the first test of the shared layer.
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts

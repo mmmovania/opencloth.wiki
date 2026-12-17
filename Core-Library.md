@@ -1,4 +1,4 @@
-`core/` holds `opencloth_core`, the code the OpenCloth demos share. It has no OpenGL and needs nothing but a C++14 compiler, so it builds and runs its tests anywhere, also on a machine without a screen. The 0.1 demos in `v0.1_demos/` keep their cloth in it; the collision pipeline (0.3) is in it, and the methods planned in the [[Roadmap]] (XPBD, Vertex Block Descent, Projective Dynamics and the 0.1 FEM methods) will be written in it, so that they can be compared on the same footing.
+`core/` holds `opencloth_core`, the code the OpenCloth demos share. It has no OpenGL and needs nothing but a C++14 compiler, so it builds and runs its tests anywhere, also on a machine without a screen. Every method of the 0.1 demos is in it (since 0.4), with the collision pipeline (0.3); the methods planned in the [[Roadmap]] (XPBD, Vertex Block Descent, Projective Dynamics) will be written in it too, so that they can be compared on the same footing.
 
 The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/blob/master/core/README.md). This page gives the overview.
 
@@ -22,13 +22,11 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/stepping.h` | Fixed time steps of 1/60 s, at most 5 after a slow frame. See [[Units and Time Stepping]]. |
 | `opencloth/vec3.h` | `Vec3`, `Mat3` and `Mat4`, computed in the same order as GLM. |
 
-`v0.1_demos/common/cloth_glm.h`, outside the core, lets the 0.1 demos index the core's arrays as `glm::vec3`s (`X[i] += h * V.get(i)`), so their GLM code reads as before.
-
 ## Precision
 
 Every number in the core is an `opencloth::Real` (`opencloth/real.h`): `double` by default, `float` when `OPENCLOTH_FLOAT` is defined. Collision, the narrow phase and continuous collision detection in particular, needs double precision: the cubic solved for the time of impact is sensitive to rounding.
 
-CMake builds both: `opencloth_core` in double (float with `-DOPENCLOTH_DOUBLE=OFF`) for the [[OpenCloth App]] and `demos/`, and `opencloth_core_float` for the 0.1 demos, which read the core's arrays as `glm::vec3`s and copy them into float GPU buffers. In Visual Studio the 0.1 demos get `OPENCLOTH_FLOAT` from `visual_studio_project\opencloth_v0.1_common.props`. Every test runs in both precisions.
+CMake builds both: `opencloth_core` in double (float with `-DOPENCLOTH_DOUBLE=OFF`) for the [[OpenCloth App]] and `demos/`, and `opencloth_core_float`, with which every test runs a second time. The 0.1 demos (until 0.4) used the float build; in it the solvers give their results to the last bit.
 
 ## The same results as the demos
 
@@ -129,6 +127,6 @@ cmake --build build-core
 ctest --test-dir build-core
 ```
 
-In Visual Studio, `opencloth.sln` builds the core once as a static library (`visual_studio_project\opencloth_core.vcxproj`), which the app and `demos/` link; the 0.1 demos compile its sources through `opencloth_v0.1_common.props`.
+In Visual Studio, `opencloth.sln` builds the core once as a static library (`visual_studio_project\opencloth_core.vcxproj`), which the app and `demos/` link.
 
 _Last modified: 17 December 2026_
