@@ -23,7 +23,7 @@ Notes:
 * **Debug | x64** builds also go to `bin`, with a `_d` suffix (for example `OpenCloth_Verlet_d.exe`), so they do not overwrite the Release builds. They are excluded from git.
 * The projects stay next to their sources: the 0.1 demos' in `v0.1_demos\`, one folder per demo (each also with a solution of its own), the app's in `app\` and the demos on the core (`OpenCloth_Demo_*`) in `demos\`.
 * The CUDA demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) needs a **CUDA toolkit** with its Visual Studio integration; the project uses the newest one it finds (or the one in `CUDA_PATH`, if Visual Studio has it). Its OpenCL path uses `OpenCL.lib` from the same toolkit. Without CUDA the solution still loads and the other demos build.
-* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder, post-build copy, and the core library's sources, which every demo compiles) live next to the solutions, in `visual_studio_project\opencloth_v0.1_common.props` for the 0.1 demos and `visual_studio_project\opencloth_common.props` for the app and `demos\`.
+* The shared build settings (include and library folders for freeglut, GLEW and GLM, output folder and post-build copy) live next to the solutions, in `visual_studio_project\opencloth_v0.1_common.props` for the 0.1 demos and `visual_studio_project\opencloth_common.props` for the app and `demos\`. In `opencloth.sln` the core, GLFW and Dear ImGui with ImPlot are static library projects in the same folder (`opencloth_core`, `glfw`, `imgui`, under the solution's `libraries` folder), built once and linked, so each program's project lists only its own files. The 0.1 demos still compile the core's sources themselves.
 * The dependencies are in `dep\`: freeglut, GLEW and GLM.
 * The 0.1 demos still have Win32 configurations, which build to `visual_studio_project\Release` / `visual_studio_project\Debug`; they need the 32-bit DLLs from `dep\`. The app and `demos\` are x64 only.
 
@@ -125,4 +125,4 @@ See [`core/README.md`](https://github.com/mmmovania/opencloth/blob/master/core/R
 | , / . (Meshless FEM) | Decrease / increase Young's modulus |
 | [ / ] (Meshless FEM) | Decrease / increase Poisson's ratio |
 
-_Last modified: 15 December 2026_
+_Last modified: 17 December 2026_
