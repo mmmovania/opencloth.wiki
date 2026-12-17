@@ -44,7 +44,7 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * collision with triangle meshes and signed distance fields, not only analytic shapes (done: `mesh_collider.h`, and the "still shape" in both apps)
 * self-collision on the core: `demos/self_collision` with ten scenes, "PBD + self-collision" in both apps, all of it in the browser too (done)
 
-### 0.4: The 0.1 methods on the core
+### 0.4: The 0.1 methods on the core, released 17 December 2026
 Every 0.1 method on the core, in both apps and with a demo, checked against the 0.1 demo it comes from. Two of the 0.1 methods are not cloth but volumes (the corotated FEM demo is a tetrahedral soft body, the meshless FEM demo a block of points), so the core also gets volumetric bodies.
 
 * semi-implicit (symplectic) Euler, next to explicit Euler (done, see [[Semi-Implicit Euler]])
@@ -57,6 +57,8 @@ Every 0.1 method on the core, in both apps and with a demo, checked against the 
 
 ### 0.45: New solvers
 Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3 contacts, so that they can be compared fairly.
+
+* the 0.1 demos leave the repository: `v0.1_demos/`, `opencloth_v0.1.sln` and their executables, since every method in them is on the core (they stay in the `v0.4` tag)
 
 * XPBD, and small-steps XPBD (Macklin et al. 2016, 2019). A small step from PBD, so it is the first test of the shared layer.
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts

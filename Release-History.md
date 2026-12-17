@@ -1,3 +1,18 @@
+## 0.4 (17 December 2026)
+
+Tag [`v0.4`](https://github.com/mmmovania/opencloth/releases/tag/v0.4).
+
+The 0.1 methods on the core: every method of the 0.1 demos is now in the core library, in both [[OpenCloth App]]s and in a short demo in `demos/`, checked against the 0.1 demo it comes from. **This is the last release with the 0.1 demos** (`v0.1_demos/` and `opencloth_v0.1.sln`): from 0.45 they are removed from the repository and stay available in this tag.
+
+* **Semi-implicit Euler** (#53): the symplectic Euler step, the same steps as Verlet, with its region of stability next to explicit Euler's. `demos/semi_implicit_euler`. See [[Semi-Implicit Euler]].
+* **IMEX** (#54), after Desbrun, Schröder and Barr (1999): the forces filtered through M + h²L, factored once by a banded Cholesky factorization, and the rotation the filter adds taken out. `demos/imex`. See [[IMEX Integration]].
+* **A shared energy layer** (#55, `opencloth/energy.h`): springs, bending, StVK triangles and tetrahedra, each with energy, gradient, Hessian and constraint form, with references; implicit Euler and PBD use it with unchanged results. See [[Core Library]].
+* **Soft bodies** (#56, `opencloth/tet_mesh.h`): tetrahedral meshes with their surface, and a beam of 450 tetrahedra as the "soft body" in both apps, simulated by every CPU method.
+* **Corotated FEM** (#57): corotated linear elements for tetrahedra (the 0.1 soft body, with plasticity) and for cloth triangles as membranes, implicit Euler with preconditioned conjugate gradients, and a debug view of the elements (strain, stress, volume change, rotation). `demos/corotated_fem`. See [[Corotated FEM]].
+* **Meshless FEM** (#58), after Müller et al. (2004): phyxels, moving least squares deformation gradients and leapfrog steps; within 4 µm of the 0.1 demo with its neighbour lists, the volume force corrected (cof J, where the demo used its transpose), and a debug view of the phyxels. Solids only. `demos/meshless_fem`. See [[Meshless FEM]].
+* **Wind** (#59, `opencloth/wind.h`): a pressure drag and skin friction on every triangle from the air's relative velocity, with repeatable gusts, for every CPU method and the soft body, where the 0.1 demo pushed every particle alike. `demos/wind`. See [[Wind]].
+* **Visual Studio:** the core, GLFW and Dear ImGui are static libraries of their own in `opencloth.sln`, so the projects no longer list their sources.
+
 ## 0.3 (16 December 2026)
 
 Tag [`v0.3`](https://github.com/mmmovania/opencloth/releases/tag/v0.3).
