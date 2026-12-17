@@ -1,5 +1,3 @@
-# Collision
-
 How OpenCloth keeps cloth out of obstacles and out of itself, since 0.3. All solvers share one collision pipeline in the core library (`core/`), with the same code in JavaScript for the web (`web/app/collision.js`):
 
 ```
