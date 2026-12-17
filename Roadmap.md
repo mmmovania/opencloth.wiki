@@ -44,22 +44,23 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * collision with triangle meshes and signed distance fields, not only analytic shapes (done: `mesh_collider.h`, and the "still shape" in both apps)
 * self-collision on the core: `demos/self_collision` with ten scenes, "PBD + self-collision" in both apps, all of it in the browser too (done)
 
-### 0.4: Solvers
-Every 0.1 method on the core, and the current solvers next to them. Two of the 0.1 methods are not cloth but volumes (the corotated FEM demo is a tetrahedral soft body, the meshless FEM demo a block of points), so the core also gets volumetric bodies.
+### 0.4: The 0.1 methods on the core
+Every 0.1 method on the core, in both apps and with a demo, checked against the 0.1 demo it comes from. Two of the 0.1 methods are not cloth but volumes (the corotated FEM demo is a tetrahedral soft body, the meshless FEM demo a block of points), so the core also gets volumetric bodies.
 
-*The 0.1 methods on the core*
-* semi-implicit (symplectic) Euler, next to explicit Euler
-* IMEX (Desbrun, Schröder and Barr 1999): the precomputed implicit filter and the explicit rotation correction
-* volumetric bodies: a tetrahedral mesh, its surface for drawing and collision, a soft-body scene in the app
-* corotated linear FEM for tetrahedra (the 0.1 soft body) and for triangles (cloth, Etzmuss, Keckeisen and Strasser 2003), sharing the rotation extraction and the stiffness warping, solved with the implicit Euler of the core
-* meshless FEM (Müller et al. 2004): moving least squares shape functions on the 0.1 block of points
+* semi-implicit (symplectic) Euler, next to explicit Euler (done, see [[Semi-Implicit Euler]])
+* IMEX (Desbrun, Schröder and Barr 1999): the precomputed implicit filter and the explicit rotation correction (done, see [[IMEX Integration]])
+* a shared energy and constraint layer: springs, triangle and tetrahedron elements and bending, each with energy, gradient, Hessian and constraint form, so a material works with every solver and the solvers are compared on the same energies (done, see [[Core Library]])
+* volumetric bodies: a tetrahedral mesh, its surface for drawing and collision, a soft-body scene in the app (done)
+* corotated linear FEM for tetrahedra (the 0.1 soft body) and for triangles (cloth, Etzmuss, Keckeisen and Strasser 2003), sharing the rotation extraction and the stiffness warping, solved with the implicit Euler of the core (done, see [[Corotated FEM]])
+* meshless FEM (Müller et al. 2004): moving least squares shape functions on the 0.1 block of points (done, see [[Meshless FEM]])
+* wind: a per-triangle aerodynamic force in the core for every method (the 0.1 `ExplicitEuler_Wind` demo)
 
-*New*
-* a shared energy and constraint layer: springs, triangle and tetrahedron elements and bending, each with energy, gradient, Hessian and constraint form, so a material works with every solver and the solvers are compared on the same energies
+### 0.45: New solvers
+Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3 contacts, so that they can be compared fairly.
+
 * XPBD, and small-steps XPBD (Macklin et al. 2016, 2019). A small step from PBD, so it is the first test of the shared layer.
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts
 * Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core
-* wind: a per-triangle aerodynamic force in the core for every method (the 0.1 `ExplicitEuler_Wind` demo)
 * comparing the solvers: the same scenes and time budget for every method, a stretch error plot next to the timing and stability plots, and a results table in the wiki
 
 ### 0.5: Robust contact
