@@ -2,7 +2,7 @@
 
 Explicit methods are cheap but need tiny time steps with stiff springs. Implicit methods are stable at large steps but must solve a large linear system every step. IMEX sits in between: it treats the **linear** part of the spring forces implicitly, with a matrix that is computed once at start-up, and fixes the error this introduces with a cheap **corrector**.
 
-The first IMEX version in OpenCloth was fundamentally flawed (thanks to Saggita for spotting it), and it was later rewritten from the paper. The rewrite still had errors, so release 0.1 rewrote the method again. This page describes the current code.
+The first IMEX version in OpenCloth was fundamentally flawed (thanks to Saggita for spotting it), and it was later rewritten from the paper. The rewrite still had errors, so release 0.1 rewrote the method again with the help of Claude. This page describes the current code.
 
 ## The filter matrix W
 
@@ -92,4 +92,4 @@ IMEX stays stable with fewer substeps, but because it approximates the implicit 
 
 M. Desbrun, P. Schröder and A. Barr, [Interactive Animation of Structured Deformable Objects](http://www.multires.caltech.edu/pubs/GI99.pdf), Graphics Interface 1999.
 
-_Last modified: 11 December 2026_
+_Last modified: 17 December 2026_
