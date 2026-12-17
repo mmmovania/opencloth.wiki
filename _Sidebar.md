@@ -14,6 +14,7 @@
 * [[Verlet and PBD]]
 
 **Methods**
+* [[Semi-Implicit Euler]]
 * [[Verlet Integration on the GPU]]
 * [[Position-Based Cloth on the GPU]]
 * [[Implicit Euler on the GPU]]

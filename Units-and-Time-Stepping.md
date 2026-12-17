@@ -107,7 +107,7 @@ void StepPhysics(float dt) {
 | Demo | Substeps per 1/60 s |
 |---|---|
 | Explicit Euler (and the textured and wind variants) | 48 |
-| Semi-implicit Euler | 24 |
+| Semi-implicit Euler (see [[Semi-Implicit Euler]]) | 24 |
 | Verlet | 24 |
 | Verlet on the GPU (GLSL, CUDA, OpenCL and their CPU modes, 64×64 grid) | 48 |
 | IMEX | 8 (it is stable with fewer, but smaller steps give a smoother drape) |
@@ -119,4 +119,4 @@ Raising Ks, lowering the particle mass or making the grid finer shortens the sti
 
 The GPU demos use the same spring stiffness as the CPU demos, which for a square grid describes the same fabric at any resolution. Their particles are much lighter (0.8 g, 0.2 g at a corner), so their spring damping is lower (Kd = -0.05), since strong explicit damping on so little mass would need even smaller steps.
 
-_Last modified: 15 December 2026_
+_Last modified: 17 December 2026_

@@ -9,6 +9,7 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 | Method | Solver | Defaults |
 |---|---|---|
 | Explicit Euler | explicit Euler, midpoint or RK4, Provot strain limiting | 48 substeps (more if the cloth needs them, see *Stable steps*), ks 500/500/600 N/m, kd -1, air drag -1.25 /s |
+| Semi-implicit Euler | semi-implicit (symplectic) Euler, Provot strain limiting; the same steps as Verlet, see [[Semi-Implicit Euler]] | 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
 | Verlet | position Verlet, positions-only strain limiting | 24 substeps, kd -0.25, air drag -1.25 /s |
 | Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients | 2 substeps per 1/60 s (the demo: 1), kd -2, no air drag |
 | PBD | position based dynamics: distance and triangle bending constraints | 10 iterations, stretch 1, bending 0.5 |
@@ -97,4 +98,4 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 
-_Last modified: 16 December 2026_
+_Last modified: 17 December 2026_
