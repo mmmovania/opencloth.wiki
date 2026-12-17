@@ -12,6 +12,7 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 | Semi-implicit Euler | semi-implicit (symplectic) Euler, Provot strain limiting; the same steps as Verlet, see [[Semi-Implicit Euler]] | 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
 | Verlet | position Verlet, positions-only strain limiting | 24 substeps, kd -0.25, air drag -1.25 /s |
 | Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients | 2 substeps per 1/60 s (the demo: 1), kd -2, no air drag |
+| IMEX | implicit-explicit (Desbrun et al. 1999): the forces filtered through M + h²·L, factored once, then the rotation the filter added removed (a switch); see [[IMEX Integration]] | 8 substeps, kd -2, air drag -1.25 /s |
 | PBD | position based dynamics: distance and triangle bending constraints | 10 iterations, stretch 1, bending 0.5 |
 | GPU PBD (GLSL) | Jakobsen's position-based Verlet in GLSL fragment shaders, after Simon Green (GDC 2003): see [[Position-Based Cloth on the GPU]] | 4 substeps of 20 Jacobi passes, relaxation 1.5, damping 0.99 |
 | GPU Implicit Euler (GLSL) | backward Euler for the springs, conjugate gradients in fragment shaders after Rodriguez-Navarro and Susin (VRIPHYS 2006): see [[Implicit Euler on the GPU]] | as implicit Euler: 2 substeps of 50 iterations, kd -2 |

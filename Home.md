@@ -24,7 +24,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_SemiImplicit (`demos/semi_implicit_euler`) | Semi-implicit (symplectic) Euler; also in both apps — see [[Semi-Implicit Euler]] |
 | OpenCloth_Verlet | Verlet integration |
 | OpenCloth_ImplicitEuler | Implicit Euler (Baraff & Witkin) solved with conjugate gradients |
-| OpenCloth_IMEX | Implicit-explicit integration (Desbrun et al.) — see [[IMEX Integration]] |
+| OpenCloth_IMEX (`demos/imex`) | Implicit-explicit integration (Desbrun et al.); also in both apps — see [[IMEX Integration]] |
 | OpenCloth_PositionBasedDynamics | Position based dynamics (Müller et al.) — see [[Verlet and PBD]] |
 | OpenCloth_PBD_SelfCollision | Position based dynamics with self-collision and spatial hashing — see [[PBD Self-Collision]] |
 | OpenCloth_PBD_SelfCollision_CCD | Position based dynamics with self-collision by continuous collision detection; hanging cloth, ribbon around a turning cylinder, cloth on a rotating sphere and falling ribbon scenes — see [[PBD Self-Collision with CCD]] |

@@ -88,6 +88,24 @@ void StepPhysics(float dt) {
 
 IMEX stays stable with fewer substeps, but because it approximates the implicit step, large steps make the cloth crumple and look sluggish. Eight substeps per 1/60 s give a smooth drape.
 
+## On the core (since 0.4)
+
+IMEX is in the core as `opencloth::Imex` (`core/include/opencloth/imex.h`), in `demos/imex`, and in both [[OpenCloth App]]s as "IMEX", with the defaults of the 0.1 demo: 8 substeps, Kd = -2, air drag -1.25 /s and Provot's [[Strain Limiting]]. The predictor and the corrector are the ones above. One thing changed: how the filter is applied.
+
+**A banded factorization instead of the inverse.** The 0.1 demo inverts A = M + h²·L once and multiplies the forces by the dense inverse W every substep: N² multiply-adds per coordinate. The core keeps A and factors it once as L·Lᵀ (Cholesky), then solves A·x = F with two triangular solves. A grid cloth numbers its particles row by row, and every spring joins particles at most two rows apart (the bending springs), so A is zero further than b = 2·(nx + 1) from the diagonal, and so is its Cholesky factor. A solve then costs about 2·N·b instead of N²:
+
+| Cloth | N | b | dense W·F | banded solve | ratio |
+|---|---|---|---|---|---|
+| 20 × 20 quads | 441 | 42 | 194 481 | 37 044 | 5 |
+| 40 × 40 quads | 1 681 | 82 | 2 825 761 | 275 684 | 10 |
+| 60 × 60 quads | 3 721 | 122 | 13 845 841 | 907 924 | 15 |
+
+(per coordinate and substep; storage shrinks the same way). `opencloth::BandedCholesky` (`banded_cholesky.h`) does it, and Projective Dynamics will use it too. The filter is built again only when the substep, the cloth or the springs' stiffness changes.
+
+The result is the same up to rounding: after one second of the demos' scene the core is within 7 µm of the 0.1 demo in double precision and 2.5 µm in float (`test_solvers`).
+
+**The corrector, tested.** With the corrector the cloth's angular momentum changes by exactly h times the torque of the true forces. `test_solvers` checks it on a crumpled, stretched cloth: with the corrector the change is off by 3·10⁻¹⁵ (rounding), without it by 70 %. The app has the corrector as a switch, "angular momentum correction", and shows the rotation it removed in the last substep. The effect grows with the step. A stretched cloth spinning freely in space (no gravity, no pins, no air drag) keeps its angular momentum to 5·10⁻⁵ without the corrector at 8 substeps a frame, but gains 1.3 % in the first second at one step a frame. With the corrector it stays exact at both.
+
 ## Reference
 
 M. Desbrun, P. Schröder and A. Barr, [Interactive Animation of Structured Deformable Objects](http://www.multires.caltech.edu/pubs/GI99.pdf), Graphics Interface 1999.
