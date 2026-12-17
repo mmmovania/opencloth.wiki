@@ -53,7 +53,7 @@ Every 0.1 method on the core, in both apps and with a demo, checked against the 
 * volumetric bodies: a tetrahedral mesh, its surface for drawing and collision, a soft-body scene in the app (done)
 * corotated linear FEM for tetrahedra (the 0.1 soft body) and for triangles (cloth, Etzmuss, Keckeisen and Strasser 2003), sharing the rotation extraction and the stiffness warping, solved with the implicit Euler of the core (done, see [[Corotated FEM]])
 * meshless FEM (Müller et al. 2004): moving least squares shape functions on the 0.1 block of points (done, see [[Meshless FEM]])
-* wind: a per-triangle aerodynamic force in the core for every method (the 0.1 `ExplicitEuler_Wind` demo)
+* wind: a per-triangle aerodynamic force in the core for every method (the 0.1 `ExplicitEuler_Wind` demo) (done, see [[Wind]])
 
 ### 0.45: New solvers
 Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3 contacts, so that they can be compared fairly.

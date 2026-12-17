@@ -13,7 +13,7 @@ for (i = 0; i < total_points; i++) {
 
 Note the brackets: `gravity + wind * bWind * mass` would scale only the wind by the mass. Gravity would then be added as a force without the mass, and with 0.01 kg particles the cloth would fall 100 times too fast.
 
-A more physical model applies the wind per triangle, proportional to the triangle's area and to the component of the relative wind velocity along its normal. The simple version above is enough to show how external forces enter the simulation.
+A more physical model applies the wind per triangle, proportional to the triangle's area and to the component of the relative wind velocity along its normal. The simple version above is enough to show how external forces enter the simulation. Since 0.4 the core has that model, with gusts, for every method: see [[Wind]].
 
 ## Collision with an ellipsoid
 
@@ -58,4 +58,4 @@ The demos collide with an ellipsoid and the floor. Only `OpenCloth_PBD_SelfColli
 * X. Provot, [Collision and self-collision handling in cloth model dedicated to design garments](http://graphics.stanford.edu/courses/cs468-02-winter/Papers/Collisions_vetements.pdf)
 * Chapter 8 of *Cloth Modeling and Animation* (Eischen et al.), which the authors shared [online](http://legacy.mae.ncsu.edu/directories/faculty/eischen/AKPeters-Chap8.pdf)
 
-_Last modified: 15 December 2026_
+_Last modified: 17 December 2026_

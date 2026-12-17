@@ -32,6 +32,7 @@ The three GPU methods simulate the cloth in float textures and draw it straight 
     ![A soft body of tetrahedra sagging onto the ellipsoid, implicit Euler with springs on its edges](images/soft-body.jpg)
   * **Ellipsoid contact**: "slide" (the default) removes the part of a particle's velocity that goes into the ellipsoid and reduces the part along it by the **contact friction** (0.2). "Stop" sets the whole velocity to zero, as the 0.1 demos do; with 48 substeps a frame, that glues the explicit Euler cloth to the ellipsoid.
   * **Collision margin**: the particles keep this fraction of the radius (0.05) off the ellipsoid. Only the particles collide, so without a margin the triangles between them cut into the ellipsoid.
+* **Wind** (since 0.4): shared by the methods, without restarting them: speed, direction, gusts, the drag coefficients and an arrow for the air's velocity. Every CPU method takes it, for the cloth and the soft body; the GPU methods have none yet. `--wind S` / `?wind=S` start with it on. See [[Wind]].
 * **Display**: the cloth's surface, its edges and its particles.
 * **Solver**: the method's own parameters (substeps, stiffness, damping, iterations, the integrator, strain limiting, the mouse spring), applied while it runs.
 * **Timing**: a plot of the simulation time of each frame for the current method, and a bar chart of the mean time per 1/60 s step of every method that has run. Switch between methods to compare them.

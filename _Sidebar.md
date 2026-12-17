@@ -21,6 +21,7 @@
 * [[IMEX Integration]]
 * [[Corotated FEM]]
 * [[Meshless FEM]]
+* [[Wind]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]

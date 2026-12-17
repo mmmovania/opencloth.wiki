@@ -20,7 +20,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 |---|---|
 | OpenCloth_ExplicitEuler | Explicit (forward) Euler integration |
 | OpenCloth_ExplicitEuler_TextureMapped_Lit | Explicit Euler with texture mapping and lighting |
-| OpenCloth_ExplicitEuler_Wind | Explicit Euler with a wind force |
+| OpenCloth_ExplicitEuler_Wind (`demos/wind`) | Explicit Euler with a wind force; since 0.4 a force on every triangle, with gusts, for every method — see [[Wind]] |
 | OpenCloth_SemiImplicit (`demos/semi_implicit_euler`) | Semi-implicit (symplectic) Euler; also in both apps — see [[Semi-Implicit Euler]] |
 | OpenCloth_Verlet | Verlet integration |
 | OpenCloth_ImplicitEuler | Implicit Euler (Baraff & Witkin) solved with conjugate gradients |
