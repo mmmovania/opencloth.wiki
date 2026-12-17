@@ -22,6 +22,7 @@
 * [[Corotated FEM]]
 * [[Meshless FEM]]
 * [[Wind]]
+* [[XPBD]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]
