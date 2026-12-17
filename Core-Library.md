@@ -1,4 +1,4 @@
-`core/` holds `opencloth_core`, the code the OpenCloth demos share. It has no OpenGL and needs nothing but a C++14 compiler, so it builds and runs its tests anywhere, also on a machine without a screen. The 0.1 demos in `v0.1_demos/` keep their cloth in it; the methods planned in the [[Roadmap]] (XPBD, Vertex Block Descent, the collision pipeline) will be written in it, so that they can be compared on the same footing.
+`core/` holds `opencloth_core`, the code the OpenCloth demos share. It has no OpenGL and needs nothing but a C++14 compiler, so it builds and runs its tests anywhere, also on a machine without a screen. The 0.1 demos in `v0.1_demos/` keep their cloth in it; the collision pipeline (0.3) is in it, and the methods planned in the [[Roadmap]] (XPBD, Vertex Block Descent, Projective Dynamics and the 0.1 FEM methods) will be written in it, so that they can be compared on the same footing.
 
 The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/blob/master/core/README.md). This page gives the overview.
 

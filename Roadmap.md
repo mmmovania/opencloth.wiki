@@ -45,10 +45,22 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * self-collision on the core: `demos/self_collision` with ten scenes, "PBD + self-collision" in both apps, all of it in the browser too (done)
 
 ### 0.4: Solvers
-* XPBD, and small-steps XPBD. A small step from PBD, so it is the first test of the core design.
+Every 0.1 method on the core, and the current solvers next to them. Two of the 0.1 methods are not cloth but volumes (the corotated FEM demo is a tetrahedral soft body, the meshless FEM demo a block of points), so the core also gets volumetric bodies.
+
+*The 0.1 methods on the core*
+* semi-implicit (symplectic) Euler, next to explicit Euler
+* IMEX (Desbrun, Schröder and Barr 1999): the precomputed implicit filter and the explicit rotation correction
+* volumetric bodies: a tetrahedral mesh, its surface for drawing and collision, a soft-body scene in the app
+* corotated linear FEM for tetrahedra (the 0.1 soft body) and for triangles (cloth, Etzmuss, Keckeisen and Strasser 2003), sharing the rotation extraction and the stiffness warping, solved with the implicit Euler of the core
+* meshless FEM (Müller et al. 2004): moving least squares shape functions on the 0.1 block of points
+
+*New*
+* a shared energy and constraint layer: springs, triangle and tetrahedron elements and bending, each with energy, gradient, Hessian and constraint form, so a material works with every solver and the solvers are compared on the same energies
+* XPBD, and small-steps XPBD (Macklin et al. 2016, 2019). A small step from PBD, so it is the first test of the shared layer.
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts
-* optionally Projective Dynamics, which sits between PBD and implicit methods
-* corotated linear FEM for cloth (Etzmuss, Keckeisen and Strasser, 2003): triangle elements with their rotation taken out, solved with the implicit Euler of the core; then on the GPU, after Rodriguez-Navarro and Susin (VRIPHYS 2006)
+* Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core
+* wind: a per-triangle aerodynamic force in the core for every method (the 0.1 `ExplicitEuler_Wind` demo)
+* comparing the solvers: the same scenes and time budget for every method, a stretch error plot next to the timing and stability plots, and a results table in the wiki
 
 ### 0.5: Robust contact
 * predictive contacts
@@ -56,23 +68,47 @@ Every new method ships as three things: the code in core, a short demo, and a wi
 * rigid impact zones as the fail-safe for CCD
 * untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
 * friction for cloth–object and cloth–cloth contact (Coulomb position friction came in 0.3; still to do for the force-based solvers' cloth–cloth contact)
+* Augmented Vertex Block Descent (Giles et al. 2025): hard constraints and stiff contacts on top of VBD
 * standard benchmark scenes: drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel
 
 ### 0.6: GPU
-* GPU bounding volume hierarchy (linear BVH, Karras 2012)
-* CUDA XPBD and VBD
+GLSL first: it runs on every GPU and in the browser, and the existing GLSL methods (PBD, mass-spring Verlet, implicit Euler) already work that way. The fragment shaders only gather (each pixel writes its own result), so self-collision uses a sorted spatial hash, and the bounding volume hierarchy comes with CUDA.
+
+*GLSL (desktop and WebGL)*
+* collision with objects: analytic shapes, and meshes as a signed distance field baked into a 3D texture
+* self-collision: a spatial hash built by a bitonic sort, proximity contacts gathered per vertex, substeps and a displacement limit instead of full CCD, checked with `CountIntersections` on read-back
+* XPBD: per-colour passes, the multipliers in one texture per constraint direction, and a Jacobi option
+* Vertex Block Descent: one pass per colour, with the contacts of the self-collision as per-vertex terms
+* corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006)
+
+*CUDA and OpenCL*
+* the 0.1 Verlet demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) on the core: its CUDA and OpenCL halves (the GLSL half is `demos/spring_verlet_glsl`)
+* collision and self-collision: a linear BVH (Karras 2012) and CCD, checked against the CPU and GLSL results
+
+### 0.7: Materials and stretch control
+* nonlinear membrane FEM: StVK, then Neo-Hookean
+* bending models on the shared layer: the dihedral hinge of Discrete Shells (Grinspun et al. 2003) and isometric bending (Bergou et al. 2006)
+* strain limiting: Provot's edge limiting (1995), then principal strain limiting (Thomaszewski et al. 2009, Wang et al. 2010)
+* the fast projection method for inextensible cloth (Goldenthal et al. 2007)
+* strain based dynamics (Müller et al. 2014)
+* BDF2 time integration (Choi and Ko 2002)
+* texture mapping and lighting in the app (the 0.1 `ExplicitEuler_TextureMapped_Lit` demo)
+
+### 0.8: Larger and stiffer cloth
+* Newton and Newton–Krylov, and L-BFGS (Liu et al. 2017), on the shared energies
+* hierarchical position based dynamics (Müller 2008) and multigrid
+* ADMM projective dynamics (Overby et al. 2017)
 
 ### 1.0
 * stable core API and documentation
 * benchmark results for all methods in the wiki
 
 ## Later
-* hierarchical position based dynamics
-* Extended position based dynamics (XPBD)
-* Strain based dynamics (SBD)
-* Vertex Block Descent (VBD)
-* Augmented Vertex Block Descent (AVBD)
+* CUDA XPBD and Vertex Block Descent, once the GLSL versions have settled the per-colour design
+* GPU methods on any triangle mesh, not only on a grid (neighbour lists in textures)
 * more collision primitives (boxes, convex hulls)
-* soft bodies with tetrahedral and hexahedral FEM
+* soft bodies with hexahedral FEM
 
-_Last modified: 16 December 2026_
+Not planned for now: adaptive remeshing and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), multiresolution strain limiting, asynchronous and variational integrators, shell FEM after Green and Naghdi, yarn-level cloth, and SOCP-based PBD. They may come back once the methods above are in.
+
+_Last modified: 17 December 2026_

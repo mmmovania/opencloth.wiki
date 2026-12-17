@@ -130,7 +130,7 @@ The web tests (`web/app/test_collision.mjs`, `test_stability.mjs`) run the same 
 
 ## Not yet
 
-Planned for 0.5 (see the [[Roadmap]]): predictive contacts, intersection-free contact (ESIC), rigid impact zones instead of putting particles back, and untangling cloth that is already tangled. The GPU methods still collide with the ellipsoid only.
+Planned for 0.5 (see the [[Roadmap]]): predictive contacts, intersection-free contact (ESIC), rigid impact zones instead of putting particles back, and untangling cloth that is already tangled. The GPU methods still collide with the ellipsoid only; collision and self-collision in GLSL are planned for 0.6.
 
 ## References
 
@@ -140,4 +140,4 @@ Planned for 0.5 (see the [[Roadmap]]): predictive contacts, intersection-free co
 * C. Ericson, *Real-Time Collision Detection*, Morgan Kaufmann 2005.
 * T. Möller and B. Trumbore, "Fast, minimum storage ray-triangle intersection", Journal of Graphics Tools 1997.
 
-_Last modified: 16 December 2026_
+_Last modified: 17 December 2026_
