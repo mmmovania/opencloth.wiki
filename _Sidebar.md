@@ -19,6 +19,7 @@
 * [[Position-Based Cloth on the GPU]]
 * [[Implicit Euler on the GPU]]
 * [[IMEX Integration]]
+* [[Corotated FEM]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]

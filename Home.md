@@ -28,7 +28,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_PositionBasedDynamics | Position based dynamics (Müller et al.) — see [[Verlet and PBD]] |
 | OpenCloth_PBD_SelfCollision | Position based dynamics with self-collision and spatial hashing — see [[PBD Self-Collision]] |
 | OpenCloth_PBD_SelfCollision_CCD | Position based dynamics with self-collision by continuous collision detection; hanging cloth, ribbon around a turning cylinder, cloth on a rotating sphere and falling ribbon scenes — see [[PBD Self-Collision with CCD]] |
-| OpenCloth_CoRotated_Linear_FEM | Co-rotated linear FEM with plasticity |
+| OpenCloth_CoRotated_Linear_FEM (`demos/corotated_fem`) | Co-rotated linear FEM with plasticity; for cloth triangles too, and in both apps — see [[Corotated FEM]] |
 | OpenCloth_MeshlessFEM | Meshless FEM |
 | OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
