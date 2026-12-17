@@ -37,7 +37,7 @@ The solvers were ported from the 0.1 demos with every operation in the same orde
 
 Every solver needs the same few energies, but in a different form. A force-based solver needs the gradient (the force is minus it), implicit Euler and Newton steps need the Hessian, Vertex Block Descent needs the 3×3 Hessian block of one particle, and position based solvers need a constraint C(x) and its gradient. `opencloth/energy.h` (#55) writes each energy once with all of these, so a material added there works with every solver, and comparing two solvers compares the solvers rather than two versions of the same spring.
 
-**Distance energies.** A spring and PBD's triangle bending are the same energy on different combinations of points:
+**Distance energies.** A spring and PBD's triangle bending (Kelager et al. [4]) are the same energy on different combinations of points:
 
 ```
 E = k/2 (|u| - rest)²,   u = Σ αᵢ xᵢ
@@ -51,21 +51,34 @@ With n = u/|u| and C = |u| - rest, the gradient is dE/dxᵢ = αᵢ·k·C·n and
 K = k (n nᵀ + (1 - rest/|u|) (I - n nᵀ))
 ```
 
-When the spring is compressed (|u| < rest) the second term is negative, so K is not positive definite. The *clamped* Hessian drops that term, as implicit Euler always has, so that its matrix stays positive definite. The constraint form is C itself, with gradient αᵢ·n and compliance 1/k.
+K is the stiffness matrix of implicit cloth (Baraff and Witkin [1]; for springs, Choi and Ko [2]). When the spring is compressed (|u| < rest) the second term is negative, so K is not positive definite. The *clamped* Hessian drops that term, as Choi and Ko do and as implicit Euler always has, so that its matrix stays positive definite. The constraint form is C itself, the distance constraint of PBD (Müller et al. [3]), with gradient αᵢ·n and compliance 1/k.
 
-**Elements.** A triangle (a membrane) or a tetrahedron (a volume) stores its rest shape as Dm⁻¹, the inverse of its rest edge vectors in its own frame, and its rest area or volume A. The deformation gradient F = Ds·Dm⁻¹ maps the rest shape to the current one, and a material is an energy density Ψ(F), so E = A·Ψ(F). The first material is St. Venant-Kirchhoff, with the Green strain G = (FᵀF - I)/2:
+**Elements.** A triangle (a membrane) or a tetrahedron (a volume) stores its rest shape as Dm⁻¹, the inverse of its rest edge vectors in its own frame, and its rest area or volume A. The deformation gradient F = Ds·Dm⁻¹ maps the rest shape to the current one, and a material is an energy density Ψ(F), so E = A·Ψ(F). This is the discretization of Sifakis and Barbič [5]. The first material is St. Venant-Kirchhoff ([5], [6]), with the Green strain G = (FᵀF - I)/2:
 
 ```
 Ψ = μ G:G + λ/2 tr(G)²,    P = ∂Ψ/∂F = F (2μ G + λ tr(G) I)
 ```
 
-The gradient for vertices 1, 2 (3) is the columns of A·P·Dm⁻ᵀ, and for vertex 0 minus their sum. The Hessian is exact: for each vertex and axis, the change of F gives the change of P and so the change of the gradient. `LameFromYoung` and `MembraneLameFromYoung` turn Young's modulus and Poisson's ratio into μ and λ. For a membrane (plane stress), λ becomes E·ν/(1 - ν²) and Young's modulus is per unit width (times the thickness), in N/m. Corotated linear elements come with the FEM ports (#57), Neo-Hookean in 0.7.
+The gradient for vertices 1, 2 (3) is the columns of A·P·Dm⁻ᵀ, and for vertex 0 minus their sum ([5], section 4.2, where the forces are minus this). The Hessian is exact: for each vertex and axis, the change of F gives the change of P and so the change of the gradient (the force differentials of [5]). A triangle is measured in its own plane, as the StVK cloth membranes of Volino et al. [7]. `LameFromYoung` and `MembraneLameFromYoung` turn Young's modulus and Poisson's ratio into μ = E/(2(1 + ν)) and λ = E·ν/((1 + ν)(1 - 2ν)) [6]. For a membrane (plane stress, Timoshenko and Goodier [8]), λ becomes 2μλ/(λ + 2μ) = E·ν/(1 - ν²), and Young's modulus is per unit width (times the thickness), in N/m. Corotated linear elements come with the FEM ports (#57), Neo-Hookean in 0.7.
 
-**Any energy as a constraint.** `EnergyConstraint` turns an energy into a constraint C = √(2E) with gradient (dE/dx)/C, so that ½C² = E. That is how XPBD handles finite elements.
+**Any energy as a constraint.** `EnergyConstraint` turns an energy into a constraint C = √(2E) with gradient (dE/dx)/C, so that ½C² = E. XPBD writes an energy as U = ½·Cᵀ·α⁻¹·C with compliance α (Macklin et al. [9]), so any E ≥ 0 is the constraint √(2E) with α = 1. Servin et al. [10] wrote continuum elasticity as constraints in the same way.
 
 **What the layer replaces.** Implicit Euler's spring Jacobians are now minus the clamped spring Hessian, and PBD's distance constraint takes its C and n from the layer. Both give the same results as before to the last bit. Damping is not an energy, so each solver keeps its own (spring damping, air drag, PBD's velocity damping).
 
 **Tests.** `test_energy`, in both precisions, checks every gradient and Hessian against central differences: in double they agree to 10⁻⁹ or better. It also checks that each Hessian is symmetric, that the energy and gradient are zero at rest, and that a rigid rotation changes neither. Closed forms are checked too: a triangle stretched along an edge, and a uniformly scaled tetrahedron.
+
+**References** (also listed in `energy.h`):
+
+1. D. Baraff and A. Witkin, "Large Steps in Cloth Simulation", SIGGRAPH 1998, pp. 43–54.
+2. K.-J. Choi and H.-S. Ko, "Stable but Responsive Cloth", ACM Transactions on Graphics 21(3) (SIGGRAPH 2002), pp. 604–611.
+3. M. Müller, B. Heidelberger, M. Hennix and J. Ratcliff, "Position Based Dynamics", Journal of Visual Communication and Image Representation 18(2), 2007, pp. 109–118.
+4. M. Kelager, S. Niebe and K. Erleben, "A Triangle Bending Constraint Model for Position-Based Dynamics", VRIPHYS 2010, pp. 31–37.
+5. E. Sifakis and J. Barbič, "FEM Simulation of 3D Deformable Solids: A Practitioner's Guide to Theory, Discretization and Model Reduction", SIGGRAPH 2012 Course, part one ([course notes](http://www.femdefo.org/)).
+6. J. Bonet and R. D. Wood, *Nonlinear Continuum Mechanics for Finite Element Analysis*, 2nd edition, Cambridge University Press, 2008.
+7. P. Volino, N. Magnenat-Thalmann and F. Faure, "A Simple Approach to Nonlinear Tensile Stiffness for Accurate Cloth Simulation", ACM Transactions on Graphics 28(4), 2009, article 105.
+8. S. Timoshenko and J. N. Goodier, *Theory of Elasticity*, 3rd edition, McGraw-Hill, 1970.
+9. M. Macklin, M. Müller and N. Chentanez, "XPBD: Position-Based Simulation of Compliant Constrained Dynamics", Motion in Games (MIG) 2016.
+10. M. Servin, C. Lacoursière and N. Melin, "Interactive Simulation of Elastic Deformable Materials", SIGRAD 2006, pp. 22–32.
 
 ## A step, put together
 
