@@ -61,9 +61,30 @@ After settling, the beam sags 2.8 cm. An Euler–Bernoulli cantilever would sag 
 
 The GPU version, after Rodriguez-Navarro and Susin (VRIPHYS 2006), is planned for 0.6 (#52).
 
+## Seeing the elements
+
+The method's **Elements** section in both apps is a debug view of the finite elements. `CorotatedFem::ElementStates` gives the following for each element:
+
+* its rotation R;
+* the size of its corotated strain, |sym(Rᵀ F) - I|;
+* the von Mises stress of its linear stress λ tr(ε) I + 2μ ε (plane stress for the membranes);
+* its plastic strain;
+* its volume (area) over its rest volume;
+* the angle it has turned from its rest orientation.
+
+The view can show these in three ways:
+
+* **Colour by** strain, stress, volume change, plastic strain or rotation. The colours are viridis, from dark blue to yellow, over the 2nd to 98th percentile or a range you set, with a colour bar. A tetrahedron turned inside out is drawn magenta.
+* **Shrink** draws each element on its own, shrunk towards its centre, so the tetrahedra inside the beam show.
+* **Rotation frames** draws each element's R at its centre: x red, y green, z blue (a triangle's normal is blue).
+
+![The beam coloured by von Mises stress, shrunk, with rotation frames; the cloth's triangles coloured the same way](images/fem-elements.jpg)
+
+The beam's stress is largest at its held end, along its top and bottom, as a cantilever's should be. The cloth's is largest at the two pinned corners. The colours always show the corotated strain and stress, with each element's rotation taken out, even when stiffness warping is off. Colour by **rotation** to see how far the elements have turned: that is the part plain linear elasticity mistakes for deformation.
+
 ## In the code
 
-* `core/include/opencloth/corotated_fem.h`: `CorotatedFem` (`InitTets`, `InitTriangles`, `Step`, `ElasticForces`, `ElasticEnergy`)
+* `core/include/opencloth/corotated_fem.h`: `CorotatedFem` (`InitTets`, `InitTriangles`, `Step`, `ElasticForces`, `ElasticEnergy`, `ElementStates`)
 * `core/include/opencloth/energy.h`: `PolarRotation`, the Lamé parameters, the bending springs' Hessians
 * `demos/corotated_fem/main.cpp`: the demo's beam (key 1) and the cloth (key 2); Space toggles stiffness warping, P plasticity
 * `app/methods/corotated_fem_method.cpp`, `web/app/core.js` (`CorotatedFem`), `web/app/methods.js`
