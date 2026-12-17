@@ -69,15 +69,6 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [GPU Implicit Euler (GLSL)](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUImplicit.html): implicit Euler and conjugate gradients in fragment shaders (Rodriguez-Navarro and Susin, VRIPHYS 2006)
 * [PBD with self-collision](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html): the eight self-collision scenes; the cloth never passes through itself
 
-## Videos
-
-* [Explicit Euler integration](http://www.youtube.com/watch?v=5MuzlGmLngY)
-* [Manipulation](http://www.youtube.com/watch?v=2E7h38U5-as)
-
-## Understanding the code
-
-If something in the code does not make sense, the SIGGRAPH 2008 course notes [Realtime Physics](http://www.matthiasmueller.info/realtimephysics/) by Müller et al. cover most of the methods used here.
-
 ## Publications using OpenCloth
 
 * M. Vo, S. G. Narasimhan, and Y. Sheikh, [Texture Illumination Separation for Single-shot Structured Light Reconstruction](http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=7121014), IEEE Transactions on Pattern Analysis and Machine Intelligence (PAMI), June 2015.
@@ -87,4 +78,4 @@ If something in the code does not make sense, the SIGGRAPH 2008 course notes [Re
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 16 December 2026_
+_Last modified: 17 December 2026_
