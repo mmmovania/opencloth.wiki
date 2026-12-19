@@ -44,6 +44,8 @@ The same eight scenes in the browser ([live](https://raw.githack.com/mmmovania/o
 | **XPBD:** the springs as constraints with their real stiffness; see [[XPBD]] | **Strain based dynamics:** a soft weft stretches down to the ground, the warp holds; see [[Strain Based Dynamics]] |
 | ![VBD: each particle's colour, and StVK triangles on the torus](images/vbd.jpg) | ![PD: the cloth on the springs, and on strain constraints on the torus](images/pd.jpg) |
 | **Vertex block descent:** each particle in its colour, and a cloth of StVK triangles on the torus; see [[Vertex Block Descent]] | **Projective dynamics:** the cloth on the springs, and on strain constraints on the torus; see [[Projective Dynamics]] |
+| ![AVBD: an inextensible cloth on the ellipsoid and on the torus](images/avbd.jpg) | |
+| **Augmented vertex block descent:** an inextensible cloth, its springs hard constraints; see [[Augmented Vertex Block Descent]] | |
 
 ## In the browser
 

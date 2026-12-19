@@ -62,6 +62,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * XPBD, and small-steps XPBD (Macklin et al. 2016, 2019). A small step from PBD, so it is the first test of the shared layer. (done, see [[XPBD]])
 * strain based dynamics (Müller et al. 2014; #61), from the author's Game Engine Gems 3 chapter: PBD on the strain tensor, anisotropic (done, see [[Strain Based Dynamics]])
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts (done, see [[Vertex Block Descent]]; on the CPU, GLSL VBD comes in 0.6)
+* Augmented Vertex Block Descent (Giles et al. 2025; #62): hard constraints by an augmented Lagrangian, an inextensible cloth, hard contacts with Coulomb friction (done, see [[Augmented Vertex Block Descent]]; moved here from 0.5)
 * Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core (done, see [[Projective Dynamics]]; the grid's and the beam's matrices are banded, so the core's banded Cholesky factorization does it)
 * comparing the solvers: the same scenes and time budget for every method, a stretch error plot next to the timing and stability plots, and a results table in the wiki
 
@@ -71,7 +72,6 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * rigid impact zones as the fail-safe for CCD
 * untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
 * friction for cloth–object and cloth–cloth contact (Coulomb position friction came in 0.3; still to do for the force-based solvers' cloth–cloth contact)
-* Augmented Vertex Block Descent (Giles et al. 2025): hard constraints and stiff contacts on top of VBD
 * standard benchmark scenes: drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel
 
 ### 0.6: GPU
