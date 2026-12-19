@@ -36,10 +36,19 @@ The same eight scenes in the browser ([live](https://raw.githack.com/mmmovania/o
 | ![PBD cloth over the ellipsoid](images/demo-pbd.jpg) | ![Implicit Euler in GLSL fragment shaders, dragged over the ellipsoid](images/gpu-implicit-euler.png) |
 | **`demos/pbd`:** one method, a window and the solver's step, to read and learn from | **GPU Implicit Euler:** backward Euler and conjugate gradients in fragment shaders; see [[Implicit Euler on the GPU]] |
 
+## The solvers of 0.45
+
+| | |
+|:---:|:---:|
+| ![XPBD on the springs of the mass-spring methods, and the soft body](images/xpbd.jpg) | ![The same cloth with SBD, every mode stiff and the weft soft](images/sbd.jpg) |
+| **XPBD:** the springs as constraints with their real stiffness; see [[XPBD]] | **Strain based dynamics:** a soft weft stretches down to the ground, the warp holds; see [[Strain Based Dynamics]] |
+| ![VBD: each particle's colour, and StVK triangles on the torus](images/vbd.jpg) | |
+| **Vertex block descent:** each particle in its colour, and a cloth of StVK triangles on the torus; see [[Vertex Block Descent]] | |
+
 ## In the browser
 
 * [The OpenCloth app](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html)
 * [PBD with self-collision: the eight scenes](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html)
 * [GPU PBD](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPU.html), [GPU Mass Spring Verlet](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMassSpring.html), [GPU Implicit Euler](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUImplicit.html)
 
-_Last modified: 16 December 2026_
+_Last modified: 19 December 2026_

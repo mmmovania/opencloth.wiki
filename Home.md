@@ -37,6 +37,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | `demos/self_collision` | Position based dynamics with self-collision by CCD, on the core: falling ribbon, spinning sphere, ten sheets, cloth on cloth, twisting ribbon, ribbon between two cylinders, ribbon sling, a table (triangle mesh), a torus (distance field); also "PBD + self-collision" in both apps and `web/WebGLOpenClothSelfCollision.html` — see [[Collision]], [[PBD Self-Collision with CCD]] and the [[Gallery]] |
 | `demos/xpbd` | XPBD (Macklin et al. 2016, 2019): the springs as compliant constraints, also in both apps — see [[XPBD]] |
 | `demos/sbd` | Strain based dynamics (Müller et al. 2014; Game Engine Gems 3): the strain tensor's stretch, shear and area as PBD constraints, each with its own stiffness, also in both apps — see [[Strain Based Dynamics]] |
+| `demos/vbd` | Vertex block descent (Chen et al. 2024): implicit Euler's step as an energy minimum, a Newton step per particle, the particles coloured to be independent, on springs or StVK triangles; also in both apps — see [[Vertex Block Descent]] |
 | OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
 | WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet and GPU Implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
@@ -80,4 +81,4 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 17 December 2026_
+_Last modified: 19 December 2026_

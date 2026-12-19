@@ -1,6 +1,6 @@
 Implicit (backward) Euler for the mass-spring cloth, solved entirely in fragment shaders, after J. Rodriguez-Navarro and A. Susin, **"Non structured meshes for Cloth GPU simulation using FEM"** (Workshop on Virtual Reality Interaction and Physical Simulation, VRIPHYS 2006). The paper simulates corotational finite elements with implicit Euler and solves the linear system with conjugate gradients on the GPU. OpenCloth has their GPU solver, sections 4 and 4.1, with the springs of Baraff and Witkin that the [[OpenCloth App]]'s implicit Euler uses, so the two can be compared directly. Their finite elements may follow.
 
-* **In the browser,** on a page of its own: `web/WebGLOpenClothGPUImplicit.html` ([open it live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUImplicit.html)); and as the method **GPU Implicit Euler (GLSL)** of the web app ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=13)). Both use `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own: `web/WebGLOpenClothGPUImplicit.html` ([open it live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUImplicit.html)); and as the method **GPU Implicit Euler (GLSL)** of the web app ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=14)). Both use `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `demos/implicit_glsl`, the project `OpenCloth_ImplicitEuler_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_ImplicitEuler_GLSL_GPGPU` with CMake); and the method **GPU Implicit Euler (GLSL)** of the C++ app. Both use `demos/common/gpu_implicit.h` (OpenGL 3.3).
 
 `opencloth::GridImplicitEuler` (`core/include/opencloth/grid_implicit_euler.h`, and `GridImplicitEuler` in `web/app/core.js`) computes the same on the CPU, operation for operation. One step of it gives the velocities of the CPU implicit Euler, `opencloth::ImplicitEuler`, to 1e-14 (`core/tests/test_interaction.cpp`).
@@ -58,4 +58,4 @@ Later, the slide over the ellipsoid amplifies the rounding: on the CPU alone, mo
 
 Implicit Euler pays for its stability with the solver: about eight times the passes of GPU PBD at the defaults. Its passes, though, do not grow with the springs' stiffness or the grid's fineness the way the explicit substeps do, and the paper measures its FEM version on the GPU at about 9 times the speed of the CPU (171 against 19 frames a second on a 64×64 cloth, 2006 hardware).
 
-_Last modified: 17 December 2026_
+_Last modified: 19 December 2026_

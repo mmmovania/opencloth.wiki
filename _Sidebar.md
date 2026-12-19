@@ -24,6 +24,7 @@
 * [[Wind]]
 * [[XPBD]]
 * [[Strain Based Dynamics]]
+* [[Vertex Block Descent]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]

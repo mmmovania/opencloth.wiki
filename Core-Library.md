@@ -13,9 +13,10 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/corotated_fem.h` | Corotated linear finite elements for tetrahedra and triangles, implicit Euler with conjugate gradients (since 0.4). See [[Corotated FEM]]. |
 | `opencloth/meshless_fem.h` | Meshless finite elements (Müller et al. 2004): phyxels, their nearest neighbours, moving least squares deformation gradients, leapfrog steps (since 0.4). See [[Meshless FEM]]. |
 | `opencloth/wind.h` | The wind (since 0.4): a pressure drag and skin friction on every triangle from the air's relative velocity, and gusts; every solver takes the forces. See [[Wind]]. |
-| `opencloth/energy.h` | The elastic energies shared by the solvers (since 0.4): springs, triangle bending, StVK triangles and tetrahedra, each with gradient, Hessian and a constraint form. See *Energies and constraints* below. |
+| `opencloth/energy.h` | The elastic energies shared by the solvers (since 0.4): springs, triangle bending, StVK triangles and tetrahedra, each with gradient, Hessian (and one vertex's own block, for VBD) and a constraint form. See *Energies and constraints* below. |
 | `opencloth/xpbd.h` | XPBD (since 0.45): the springs as constraints with compliance 1/ks and Lagrange multipliers, optional triangle bending, the mouse as a limited zero-length spring. See [[XPBD]]. |
 | `opencloth/sbd.h` | Strain based dynamics (since 0.45): PBD on each triangle's or tetrahedron's strain tensor, a stiffness per stretch, shear and the area or volume. See [[Strain Based Dynamics]]. |
+| `opencloth/vbd.h` | Vertex block descent (since 0.45): implicit Euler's step as the minimum of the incremental potential, a Newton step per particle on its 3 × 3 block, greedy colouring, Chebyshev acceleration, contacts as penalty energies with friction; on springs or StVK triangles and tetrahedra. See [[Vertex Block Descent]]. |
 | `opencloth/pbd.h` | Position based dynamics: distance and triangle bending constraints, velocity and centre-of-mass damping, the mouse constraint. |
 | `opencloth/jacobi_verlet.h` | Jakobsen's position-based Verlet as fragment shaders compute it (Jacobi passes over the grid neighbours), after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003): the CPU version of the GPU method, see [[Position-Based Cloth on the GPU]]. |
 | `opencloth/interaction.h` | Picking the particle nearest to a point, the mouse spring, the PBD mouse constraint, dragging at a limited speed. |
@@ -131,4 +132,4 @@ ctest --test-dir build-core
 
 In Visual Studio, `opencloth.sln` builds the core once as a static library (`visual_studio_project\opencloth_core.vcxproj`), which the app and `demos/` link.
 
-_Last modified: 17 December 2026_
+_Last modified: 19 December 2026_
