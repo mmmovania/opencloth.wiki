@@ -38,6 +38,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | `demos/xpbd` | XPBD (Macklin et al. 2016, 2019): the springs as compliant constraints, also in both apps — see [[XPBD]] |
 | `demos/sbd` | Strain based dynamics (Müller et al. 2014; Game Engine Gems 3): the strain tensor's stretch, shear and area as PBD constraints, each with its own stiffness, also in both apps — see [[Strain Based Dynamics]] |
 | `demos/vbd` | Vertex block descent (Chen et al. 2024): implicit Euler's step as an energy minimum, a Newton step per particle, the particles coloured to be independent, on springs or StVK triangles; also in both apps — see [[Vertex Block Descent]] |
+| `demos/pd` | Projective dynamics (Liu et al. 2013, Bouaziz et al. 2014): local projections and a global solve with one prefactored matrix, on springs or strain constraints; also in both apps — see [[Projective Dynamics]] |
 | OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
 | WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet and GPU Implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 

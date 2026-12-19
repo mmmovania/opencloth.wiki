@@ -62,7 +62,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * XPBD, and small-steps XPBD (Macklin et al. 2016, 2019). A small step from PBD, so it is the first test of the shared layer. (done, see [[XPBD]])
 * strain based dynamics (Müller et al. 2014; #61), from the author's Game Engine Gems 3 chapter: PBD on the strain tensor, anisotropic (done, see [[Strain Based Dynamics]])
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts (done, see [[Vertex Block Descent]]; on the CPU, GLSL VBD comes in 0.6)
-* Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core
+* Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core (done, see [[Projective Dynamics]]; the grid's and the beam's matrices are banded, so the core's banded Cholesky factorization does it)
 * comparing the solvers: the same scenes and time budget for every method, a stretch error plot next to the timing and stability plots, and a results table in the wiki
 
 ### 0.5: Robust contact
