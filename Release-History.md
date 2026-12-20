@@ -1,3 +1,19 @@
+## 0.45 (20 December 2026)
+
+Tag [`v0.45`](https://github.com/mmmovania/opencloth/releases/tag/v0.45).
+
+New solvers: six methods from the last twenty years of cloth simulation, each in the core library, in both [[OpenCloth App]]s and in a short demo in `demos/`, with its own tests and wiki page, and every CPU method compared on the same scenes. **The 0.1 demos are no longer in the repository**: every method in them is in the core, the apps and `demos/`, and the demos themselves are in the [`v0.4` tag](https://github.com/mmmovania/opencloth/tree/v0.4/v0.1_demos).
+
+* **XPBD** (#31), after Macklin, Müller and Chentanez (2016) and Macklin et al. (2019, small steps): the mass-spring springs as compliant constraints with their real stiffness, so the cloth stretches as its springs say whatever the iterations; self-collision as PBD's. `demos/xpbd`. See [[XPBD]].
+* **Strain based dynamics** (#61), after Müller, Chentanez, Kim and Macklin (2014) and the author's Game Engine Gems 3 chapter: position-based constraints on each triangle's or tetrahedron's strain tensor, so the warp, the weft and the shear each have a stiffness, and area or volume can be kept. `demos/sbd`. See [[Strain Based Dynamics]].
+* **Vertex block descent** (#32), after Chen et al. (2024): implicit Euler's step as the minimum of the incremental potential, one particle at a time by a Newton step on its 3 × 3 block, the particles coloured so that each colour is independent. On springs or StVK triangles and tetrahedra, with Rayleigh damping of the relative motion, and contacts as penalty energies with friction. `demos/vbd`. See [[Vertex Block Descent]].
+* **Augmented vertex block descent** (#62), after Giles, Diaz and Yuksel (2025): VBD with an augmented Lagrangian: hard springs for an inextensible cloth that still folds, stiffness that ramps up to a stiff spring's own, and hard contacts with the Coulomb friction cone. `demos/avbd`. See [[Augmented Vertex Block Descent]].
+* **Projective dynamics** (#33), after Liu et al. (2013) and Bouaziz et al. (2014): a local step that projects each spring to its rest length and each element to its nearest rotation, and a global step with one matrix, factored once; Chebyshev acceleration. A converged step is VBD's to 1e-14 m. `demos/pd`. See [[Projective Dynamics]].
+* **Inextensible cloth by fast projection** (#63), after Goldenthal, Harmon, Fattal, Bercovier and Grinspun (2007): the warp and weft edges as constraints, held within 0.1 % by Newton steps of one banded Cholesky solve each, with the paper's halving and a line search for taut rows; the constraint forces under Display. `demos/esic`. See [[Efficient Simulation of Inextensible Cloth]].
+* **The solvers compared** (#60): `bench_solvers` runs every CPU method on fixed scenes: the apps' defaults, the same springs against an RK4 reference (error against cost), stretch against cost for the inextensible methods, and cost against resolution; `tools/plot_solver_comparison.py` plots them. The Timing window of both apps has a Stretch tab next to the time per frame. See [[Solver Comparison]].
+* **Tests:** `test_stability` gives a sliding cloth still moving at 10 s up to 10 s more to settle, since when a folded, lightly damped cloth slips off the ellipsoid is chaotic (it failed on Windows only by chance).
+* **Documentation:** pages for [[Explicit Euler]] and [[Implicit Euler]], which had none; the README's methods name the leapfrog integrator and Provot's strain limiting.
+
 ## 0.4 (17 December 2026)
 
 Tag [`v0.4`](https://github.com/mmmovania/opencloth/releases/tag/v0.4).
@@ -99,4 +115,4 @@ Before moving to GitHub, the project was hosted on Google Code, where an IMEX im
 
 See the [[Roadmap]].
 
-_Last modified: 16 December 2026_
+_Last modified: 20 December 2026_
