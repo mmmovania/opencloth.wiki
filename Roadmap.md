@@ -64,6 +64,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts (done, see [[Vertex Block Descent]]; on the CPU, GLSL VBD comes in 0.6)
 * Augmented Vertex Block Descent (Giles et al. 2025; #62): hard constraints by an augmented Lagrangian, an inextensible cloth, hard contacts with Coulomb friction (done, see [[Augmented Vertex Block Descent]]; moved here from 0.5)
 * Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core (done, see [[Projective Dynamics]]; the grid's and the beam's matrices are banded, so the core's banded Cholesky factorization does it)
+* Efficient Simulation of Inextensible Cloth (Goldenthal et al. 2007): the warp and weft as constraints, enforced by fast projection, a velocity filter of Newton steps with one sparse solve each (done, see [[Efficient Simulation of Inextensible Cloth]]; added before the comparison)
 * comparing the solvers: the same scenes and time budget for every method, a stretch error plot next to the timing and stability plots, and a results table in the wiki
 
 ### 0.5: Robust contact
@@ -114,4 +115,4 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 
 Not planned for now: adaptive remeshing and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), multiresolution strain limiting, asynchronous and variational integrators, shell FEM after Green and Naghdi, yarn-level cloth, and SOCP-based PBD. They may come back once the methods above are in.
 
-_Last modified: 19 December 2026_
+_Last modified: 20 December 2026_

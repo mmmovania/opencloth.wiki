@@ -44,8 +44,8 @@ The same eight scenes in the browser ([live](https://raw.githack.com/mmmovania/o
 | **XPBD:** the springs as constraints with their real stiffness; see [[XPBD]] | **Strain based dynamics:** a soft weft stretches down to the ground, the warp holds; see [[Strain Based Dynamics]] |
 | ![VBD: each particle's colour, and StVK triangles on the torus](images/vbd.jpg) | ![PD: the cloth on the springs, and on strain constraints on the torus](images/pd.jpg) |
 | **Vertex block descent:** each particle in its colour, and a cloth of StVK triangles on the torus; see [[Vertex Block Descent]] | **Projective dynamics:** the cloth on the springs, and on strain constraints on the torus; see [[Projective Dynamics]] |
-| ![AVBD: an inextensible cloth on the ellipsoid and on the torus](images/avbd.jpg) | |
-| **Augmented vertex block descent:** an inextensible cloth, its springs hard constraints; see [[Augmented Vertex Block Descent]] | |
+| ![AVBD: an inextensible cloth on the ellipsoid and on the torus](images/avbd.jpg) | ![ESIC: the cloth within 0.1 % strain, and its warp and weft coloured by force](images/esic.jpg) |
+| **Augmented vertex block descent:** an inextensible cloth, its springs hard constraints; see [[Augmented Vertex Block Descent]] | **Inextensible cloth by fast projection:** the warp and weft within 0.1 %, and the forces that hold them; see [[Efficient Simulation of Inextensible Cloth]] |
 
 ## In the browser
 
@@ -53,4 +53,4 @@ The same eight scenes in the browser ([live](https://raw.githack.com/mmmovania/o
 * [PBD with self-collision: the eight scenes](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html)
 * [GPU PBD](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPU.html), [GPU Mass Spring Verlet](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMassSpring.html), [GPU Implicit Euler](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUImplicit.html)
 
-_Last modified: 19 December 2026_
+_Last modified: 20 December 2026_

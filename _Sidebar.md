@@ -14,7 +14,9 @@
 * [[Verlet and PBD]]
 
 **Methods**
+* [[Explicit Euler]]
 * [[Semi-Implicit Euler]]
+* [[Implicit Euler]]
 * [[Verlet Integration on the GPU]]
 * [[Position-Based Cloth on the GPU]]
 * [[Implicit Euler on the GPU]]
@@ -27,6 +29,7 @@
 * [[Vertex Block Descent]]
 * [[Augmented Vertex Block Descent]]
 * [[Projective Dynamics]]
+* [[Efficient Simulation of Inextensible Cloth]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]

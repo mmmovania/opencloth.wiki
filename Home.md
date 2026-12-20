@@ -18,12 +18,12 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 | Demo | Method |
 |---|---|
-| OpenCloth_ExplicitEuler | Explicit (forward) Euler integration |
+| OpenCloth_ExplicitEuler (`demos/explicit_euler`) | Explicit (forward) Euler integration, with the midpoint and RK4 options in both apps — see [[Explicit Euler]] |
 | OpenCloth_ExplicitEuler_TextureMapped_Lit | Explicit Euler with texture mapping and lighting |
 | OpenCloth_ExplicitEuler_Wind (`demos/wind`) | Explicit Euler with a wind force; since 0.4 a force on every triangle, with gusts, for every method — see [[Wind]] |
 | OpenCloth_SemiImplicit (`demos/semi_implicit_euler`) | Semi-implicit (symplectic) Euler; also in both apps — see [[Semi-Implicit Euler]] |
 | OpenCloth_Verlet | Verlet integration |
-| OpenCloth_ImplicitEuler | Implicit Euler (Baraff & Witkin) solved with conjugate gradients |
+| OpenCloth_ImplicitEuler (`demos/implicit_euler`) | Implicit Euler (Baraff & Witkin) solved with conjugate gradients; also in both apps — see [[Implicit Euler]] |
 | OpenCloth_IMEX (`demos/imex`) | Implicit-explicit integration (Desbrun et al.); also in both apps — see [[IMEX Integration]] |
 | OpenCloth_PositionBasedDynamics | Position based dynamics (Müller et al.) — see [[Verlet and PBD]] |
 | OpenCloth_PBD_SelfCollision | Position based dynamics with self-collision and spatial hashing — see [[PBD Self-Collision]] |
@@ -40,6 +40,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | `demos/vbd` | Vertex block descent (Chen et al. 2024): implicit Euler's step as an energy minimum, a Newton step per particle, the particles coloured to be independent, on springs or StVK triangles; also in both apps — see [[Vertex Block Descent]] |
 | `demos/avbd` | Augmented vertex block descent (Giles et al. 2025): hard constraints by an augmented Lagrangian, an inextensible cloth, hard contacts with Coulomb friction; also in both apps — see [[Augmented Vertex Block Descent]] |
 | `demos/pd` | Projective dynamics (Liu et al. 2013, Bouaziz et al. 2014): local projections and a global solve with one prefactored matrix, on springs or strain constraints; also in both apps — see [[Projective Dynamics]] |
+| `demos/esic` | Efficient simulation of inextensible cloth (Goldenthal et al. 2007): the warp and weft as constraints, held within 0.1 % by fast projection; also in both apps — see [[Efficient Simulation of Inextensible Cloth]] |
 | OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
 | WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet and GPU Implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
@@ -83,4 +84,4 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 19 December 2026_
+_Last modified: 20 December 2026_

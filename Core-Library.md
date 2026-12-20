@@ -7,7 +7,7 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | Header | Contents |
 |---|---|
 | `opencloth/cloth.h` | `ParticleData`: positions, velocities, masses and inverse masses as a structure of arrays (one array per component). `Cloth`: the particles with edges (structural and shear), triangles, bending triples and pinned particles. `MakeGrid()` builds the rectangular cloth of the demos. |
-| `opencloth/mass_spring.h` | The mass-spring cloth: springs, forces (gravity, air drag, damped springs, the mouse spring), explicit Euler with the midpoint and RK4 options, semi-implicit Euler, Verlet, implicit Euler (Baraff and Witkin, conjugate gradients) and Provot's strain limiting. See [[Semi-Implicit Euler]]. |
+| `opencloth/mass_spring.h` | The mass-spring cloth: springs, forces (gravity, air drag, damped springs, the mouse spring), explicit Euler with the midpoint and RK4 options, semi-implicit Euler, Verlet, implicit Euler (Baraff and Witkin, conjugate gradients) and Provot's strain limiting. See [[Explicit Euler]], [[Semi-Implicit Euler]], [[Implicit Euler]] and [[Strain Limiting]]. |
 | `opencloth/imex.h`, `banded_cholesky.h` | Implicit-explicit integration (Desbrun et al. 1999) with its filter factored once by a banded Cholesky factorization. See [[IMEX Integration]]. |
 | `opencloth/tet_mesh.h` | Volumetric (soft) bodies (since 0.4): a `Cloth` with tetrahedra (`Cloth::tets`), its surface in `triangles` (facing out) and the tetrahedra's edges in `edges`, so collision, picking, drawing, springs and constraints work on it as on a cloth. `MakeTetBlock()` builds a box of cubes, five tetrahedra each, in the order of the 0.1 corotated FEM demo. |
 | `opencloth/corotated_fem.h` | Corotated linear finite elements for tetrahedra and triangles, implicit Euler with conjugate gradients (since 0.4). See [[Corotated FEM]]. |
@@ -18,6 +18,7 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/sbd.h` | Strain based dynamics (since 0.45): PBD on each triangle's or tetrahedron's strain tensor, a stiffness per stretch, shear and the area or volume. See [[Strain Based Dynamics]]. |
 | `opencloth/vbd.h` | Vertex block descent (since 0.45): implicit Euler's step as the minimum of the incremental potential, a Newton step per particle on its 3 × 3 block, greedy colouring, Chebyshev acceleration, contacts as penalty energies with friction; on springs or StVK triangles and tetrahedra. See [[Vertex Block Descent]]; with `augmented`, AVBD (hard springs, ramped stiffness, hard contacts with a friction cone), see [[Augmented Vertex Block Descent]]. |
 | `opencloth/pd.h` | Projective dynamics (since 0.45): local projections (springs to their rest length, triangles and tetrahedra to their nearest rotation) and a global solve with one matrix, factored once by the banded Cholesky factorization; Chebyshev acceleration. See [[Projective Dynamics]]. |
+| `opencloth/fast_projection.h` | Inextensible cloth by fast projection (since 0.45, Goldenthal et al. 2007): the structural edges as constraints, Newton steps of one banded Cholesky solve until every edge is within the permissible strain, with halving and a line search; shear and bending springs implicit or explicit. See [[Efficient Simulation of Inextensible Cloth]]. |
 | `opencloth/pbd.h` | Position based dynamics: distance and triangle bending constraints, velocity and centre-of-mass damping, the mouse constraint. |
 | `opencloth/jacobi_verlet.h` | Jakobsen's position-based Verlet as fragment shaders compute it (Jacobi passes over the grid neighbours), after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003): the CPU version of the GPU method, see [[Position-Based Cloth on the GPU]]. |
 | `opencloth/interaction.h` | Picking the particle nearest to a point, the mouse spring, the PBD mouse constraint, dragging at a limited speed. |
@@ -133,4 +134,4 @@ ctest --test-dir build-core
 
 In Visual Studio, `opencloth.sln` builds the core once as a static library (`visual_studio_project\opencloth_core.vcxproj`), which the app and `demos/` link.
 
-_Last modified: 19 December 2026_
+_Last modified: 20 December 2026_

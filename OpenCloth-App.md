@@ -8,10 +8,10 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 
 | Method | Solver | Defaults |
 |---|---|---|
-| Explicit Euler | explicit Euler, midpoint or RK4, Provot strain limiting | 48 substeps (more if the cloth needs them, see *Stable steps*), ks 500/500/600 N/m, kd -1, air drag -1.25 /s |
+| Explicit Euler | explicit Euler, midpoint or RK4, Provot strain limiting; see [[Explicit Euler]] | 48 substeps (more if the cloth needs them, see *Stable steps*), ks 500/500/600 N/m, kd -1, air drag -1.25 /s |
 | Semi-implicit Euler | semi-implicit (symplectic) Euler, Provot strain limiting; the same steps as Verlet, see [[Semi-Implicit Euler]] | 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
 | Verlet | position Verlet, positions-only strain limiting | 24 substeps, kd -0.25, air drag -1.25 /s |
-| Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients | 2 substeps per 1/60 s (the demo: 1), kd -2, no air drag |
+| Implicit Euler | backward Euler (Baraff and Witkin), conjugate gradients; see [[Implicit Euler]] | 2 substeps per 1/60 s (the demo: 1), kd -2, no air drag |
 | IMEX | implicit-explicit (Desbrun et al. 1999): the forces filtered through M + h²·L, factored once, then the rotation the filter added removed (a switch); see [[IMEX Integration]] | 8 substeps, kd -2, air drag -1.25 /s |
 | Corotated FEM | corotated linear finite elements: the soft body's tetrahedra as an elastic (optionally plastic) solid, or the cloth's triangles as membranes with bending springs; stiffness warping as a switch; see [[Corotated FEM]] | soft body: 1 step, 30 kPa; cloth: 4 substeps, 1000 N/m |
 | Meshless FEM | meshless finite elements (Müller et al. 2004): the soft body's particles as phyxels, each one's deformation fitted to its ten nearest neighbours by moving least squares; leapfrog steps. Solids only; see [[Meshless FEM]] | 16 substeps, 30 kPa, 10 neighbours |
@@ -21,6 +21,7 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 | VBD | vertex block descent (Chen et al. 2024): implicit Euler's step as the minimum of the incremental potential, one particle at a time by a Newton step on its 3 × 3 block, the particles coloured to be independent; the springs or StVK triangles (tetrahedra for the soft body), Chebyshev acceleration, contacts as penalty energies with friction, self-collision as an option; see [[Vertex Block Descent]] | 10 substeps of 2 iterations, ks 500/500/600 N/m |
 | AVBD | augmented vertex block descent (Giles et al. 2025): VBD with an augmented Lagrangian; the structural and shear springs hard (an inextensible cloth), the bending springs ramped, the contacts hard with the friction cone; see [[Augmented Vertex Block Descent]] | 20 substeps of 2 iterations, inextensible |
 | PD | projective dynamics (Liu et al. 2013, Bouaziz et al. 2014): implicit Euler's step by local projections (each spring to its rest length, each element to its nearest rotation) and a global solve with one matrix, factored once; the springs or strain constraints with the bending springs; contacts and self-collision as XPBD's; see [[Projective Dynamics]] | 10 substeps of 2 iterations, ks 500/500/600 N/m |
+| ESIC | efficient simulation of inextensible cloth (Goldenthal et al. 2007): the warp and weft edges as constraints, kept within the permissible strain by fast projection (Newton steps of one sparse solve), shear and bending springs implicit or explicit, contacts and self-collision last; the constraint forces under Display; the cloth only; see [[Efficient Simulation of Inextensible Cloth]] | 10 substeps, permissible strain 0.1 %, shear 500 and bending 600 N/m, implicit |
 | GPU PBD (GLSL) | Jakobsen's position-based Verlet in GLSL fragment shaders, after Simon Green (GDC 2003): see [[Position-Based Cloth on the GPU]] | 4 substeps of 20 Jacobi passes, relaxation 1.5, damping 0.99 |
 | GPU Implicit Euler (GLSL) | backward Euler for the springs, conjugate gradients in fragment shaders after Rodriguez-Navarro and Susin (VRIPHYS 2006): see [[Implicit Euler on the GPU]] | as implicit Euler: 2 substeps of 50 iterations, kd -2 |
 | GPU Mass Spring Verlet (GLSL) | mass-spring forces and position Verlet in GLSL fragment shaders, after the 0.1 demo `OpenCloth_Verlet_GLSL(GPGPU)`: see [[Verlet Integration on the GPU]] | as Verlet: 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
@@ -110,4 +111,4 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 
-_Last modified: 19 December 2026_
+_Last modified: 20 December 2026_
