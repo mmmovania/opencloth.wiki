@@ -49,6 +49,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[Gallery]]: pictures of the app, the self-collision scenes and the GPU methods
 * [[Building and Running]]: download, build with Visual Studio or CMake, controls
 * [[OpenCloth App]]: every core method in one window, with parameter sliders and timing plots
+* [[Solver Comparison]]: every CPU method on the same scenes: cost, accuracy against a reference, stretch and resolution
 * [[Core Library]]: the shared code without OpenGL, its solvers and its tests
 * [[Units and Time Stepping]]: the physical units, the fixed time step and why explicit methods need substeps
 * [[Strain Limiting]]: Provot's dynamic inverse on the CPU and on the GPU

@@ -30,6 +30,7 @@
 * [[Augmented Vertex Block Descent]]
 * [[Projective Dynamics]]
 * [[Efficient Simulation of Inextensible Cloth]]
+* [[Solver Comparison]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]

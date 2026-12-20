@@ -65,7 +65,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * Augmented Vertex Block Descent (Giles et al. 2025; #62): hard constraints by an augmented Lagrangian, an inextensible cloth, hard contacts with Coulomb friction (done, see [[Augmented Vertex Block Descent]]; moved here from 0.5)
 * Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core (done, see [[Projective Dynamics]]; the grid's and the beam's matrices are banded, so the core's banded Cholesky factorization does it)
 * Efficient Simulation of Inextensible Cloth (Goldenthal et al. 2007): the warp and weft as constraints, enforced by fast projection, a velocity filter of Newton steps with one sparse solve each (done, see [[Efficient Simulation of Inextensible Cloth]]; added before the comparison)
-* comparing the solvers: the same scenes and time budget for every method, a stretch error plot next to the timing and stability plots, and a results table in the wiki
+* comparing the solvers (#60): the same scenes for every method, the error a time budget buys on the same springs, stretch against cost, resolution, a stretch plot next to the timing plots in both apps, and the results in the wiki (done, see [[Solver Comparison]])
 
 ### 0.5: Robust contact
 * predictive contacts
