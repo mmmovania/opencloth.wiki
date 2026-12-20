@@ -17,19 +17,23 @@
 * [[Explicit Euler]]
 * [[Semi-Implicit Euler]]
 * [[Implicit Euler]]
-* [[Verlet Integration on the GPU]]
-* [[Position-Based Cloth on the GPU]]
-* [[Implicit Euler on the GPU]]
 * [[IMEX Integration]]
 * [[Corotated FEM]]
 * [[Meshless FEM]]
-* [[Wind]]
 * [[XPBD]]
 * [[Strain Based Dynamics]]
 * [[Vertex Block Descent]]
 * [[Augmented Vertex Block Descent]]
 * [[Projective Dynamics]]
 * [[Efficient Simulation of Inextensible Cloth]]
+
+**GPU Implementations
+* [[Verlet Integration on the GPU]]
+* [[Position-Based Cloth on the GPU]]
+* [[Implicit Euler on the GPU]]
+
+**Addon Features**
+* [[Wind]]
 * [[Adding Wind and Collision]]
 * [[PBD Self-Collision]]
 * [[PBD Self-Collision with CCD]]
