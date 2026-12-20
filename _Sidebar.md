@@ -27,7 +27,7 @@
 * [[Projective Dynamics]]
 * [[Efficient Simulation of Inextensible Cloth]]
 
-**GPU Implementations
+**GPU Implementations**
 * [[Verlet Integration on the GPU]]
 * [[Position-Based Cloth on the GPU]]
 * [[Implicit Euler on the GPU]]
