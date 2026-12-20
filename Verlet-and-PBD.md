@@ -26,12 +26,13 @@ So Verlet is an integration scheme, while PBD is an algorithm that can use Verle
 
 In OpenCloth:
 
-* `OpenCloth_Verlet` and the GPU Verlet demos use Verlet integration of a mass-spring model, with [[Strain Limiting]] correcting X only.
-* `OpenCloth_PositionBasedDynamics` uses distance constraints and, by default, Kelager's triangle bending constraint (`USE_TRIANGLE_BENDING_CONSTRAINT`), including the case where the triangle has folded over.
+* **Verlet** is in the core as `IntegrateVerlet()` with `VerletVelocities()` (`opencloth/mass_spring.h`), followed by Provot's [[Strain Limiting]] on the positions only (`LimitStrainPositions()`); it is `demos/verlet` and the method "Verlet" of both [[OpenCloth App]]s, after the 0.1 demo `OpenCloth_Verlet`. Its GPU versions are on [[Verlet Integration on the GPU]] and [[Position-Based Cloth on the GPU]] (Jakobsen's Verlet with constraints, as Simon Green ran it in fragment shaders).
+* **PBD** is in the core as `PbdSolver` (`opencloth/pbd.h`): distance constraints and, by default, Kelager's triangle bending constraint, including the case where the triangle has folded over; velocity and centre-of-mass damping; the mouse as a constraint. It is `demos/pbd` and the method "PBD" of both apps, after the 0.1 demo `OpenCloth_PositionBasedDynamics`, and with self-collision "PBD + self-collision" (see [[PBD Self-Collision with CCD]]).
+* Its successors in OpenCloth: [[XPBD]] (the stiffness no longer depends on the iterations), [[Strain Based Dynamics]] (constraints on the strain tensor) and, for an inextensible cloth, [[Efficient Simulation of Inextensible Cloth]] (the same distance constraints solved together by Newton's method instead of one at a time).
 
 Further reading:
 
 * T. Jakobsen, [Advanced Character Physics](http://www.gamasutra.com/resource_guide/20030121/jacobson_01.shtml), GDC 2001
 * M. Müller et al., [Position Based Dynamics](http://www.matthiasmueller.info/publications/posBasedDyn.pdf)
 
-_Last modified: 11 December 2026_
+_Last modified: 20 December 2026_

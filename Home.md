@@ -22,10 +22,10 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_ExplicitEuler_TextureMapped_Lit | Explicit Euler with texture mapping and lighting |
 | OpenCloth_ExplicitEuler_Wind (`demos/wind`) | Explicit Euler with a wind force; since 0.4 a force on every triangle, with gusts, for every method — see [[Wind]] |
 | OpenCloth_SemiImplicit (`demos/semi_implicit_euler`) | Semi-implicit (symplectic) Euler; also in both apps — see [[Semi-Implicit Euler]] |
-| OpenCloth_Verlet | Verlet integration |
+| OpenCloth_Verlet (`demos/verlet`) | Position Verlet integration with positions-only strain limiting; also in both apps — see [[Verlet and PBD]] |
 | OpenCloth_ImplicitEuler (`demos/implicit_euler`) | Implicit Euler (Baraff & Witkin) solved with conjugate gradients; also in both apps — see [[Implicit Euler]] |
 | OpenCloth_IMEX (`demos/imex`) | Implicit-explicit integration (Desbrun et al.); also in both apps — see [[IMEX Integration]] |
-| OpenCloth_PositionBasedDynamics | Position based dynamics (Müller et al.) — see [[Verlet and PBD]] |
+| OpenCloth_PositionBasedDynamics (`demos/pbd`) | Position based dynamics (Müller et al.); also in both apps — see [[Verlet and PBD]] |
 | OpenCloth_PBD_SelfCollision | Position based dynamics with self-collision and spatial hashing — see [[PBD Self-Collision]] |
 | OpenCloth_PBD_SelfCollision_CCD | Position based dynamics with self-collision by continuous collision detection; hanging cloth, ribbon around a turning cylinder, cloth on a rotating sphere and falling ribbon scenes — see [[PBD Self-Collision with CCD]] |
 | OpenCloth_CoRotated_Linear_FEM (`demos/corotated_fem`) | Co-rotated linear FEM with plasticity; for cloth triangles too, and in both apps — see [[Corotated FEM]] |

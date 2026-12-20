@@ -69,7 +69,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 
 ### 0.5: Robust contact
 * predictive contacts
-* ESIC and other intersection-free contact methods
+* intersection-free contact methods, such as incremental potential contact (Li et al. 2020)
 * rigid impact zones as the fail-safe for CCD
 * untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
 * friction for cloth–object and cloth–cloth contact (Coulomb position friction came in 0.3; still to do for the force-based solvers' cloth–cloth contact)
@@ -92,9 +92,8 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 ### 0.7: Materials and stretch control
 * nonlinear membrane FEM: StVK, then Neo-Hookean
 * bending models on the shared layer: the dihedral hinge of Discrete Shells (Grinspun et al. 2003) and isometric bending (Bergou et al. 2006)
-* strain limiting: Provot's edge limiting (1995), then principal strain limiting (Thomaszewski et al. 2009, Wang et al. 2010)
-* the fast projection method for inextensible cloth (Goldenthal et al. 2007)
-* strain based dynamics (Müller et al. 2014)
+* strain limiting: principal strain limiting (Thomaszewski et al. 2009, Wang et al. 2010), after Provot's edge limiting (1995, in the core since 0.2, see [[Strain Limiting]])
+* (the fast projection method for inextensible cloth, Goldenthal et al. 2007, and strain based dynamics, Müller et al. 2014, were planned here and came in 0.45: see [[Efficient Simulation of Inextensible Cloth]] and [[Strain Based Dynamics]])
 * BDF2 time integration (Choi and Ko 2002)
 * texture mapping and lighting in the app (the 0.1 `ExplicitEuler_TextureMapped_Lit` demo)
 
