@@ -69,7 +69,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 
 ### 0.5: Robust contact
 * predictive contacts
-* intersection-free contact methods, such as incremental potential contact (Li et al. 2020)
+* intersection-free contact methods: incremental potential contact (Li et al. 2020) and its codimensional form for cloth and shells (C-IPC, Li et al. 2021)
 * rigid impact zones as the fail-safe for CCD
 * untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
 * friction for cloth–object and cloth–cloth contact (Coulomb position friction came in 0.3; still to do for the force-based solvers' cloth–cloth contact)
@@ -84,6 +84,7 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 * XPBD: per-colour passes, the multipliers in one texture per constraint direction, and a Jacobi option
 * Vertex Block Descent: one pass per colour, with the contacts of the self-collision as per-vertex terms
 * corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006)
+* descent methods on the GPU: Jacobi with Chebyshev acceleration for the elastic energies (Wang and Yang 2016)
 
 *CUDA and OpenCL*
 * the 0.1 Verlet demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) on the core: its CUDA and OpenCL halves (the GLSL half is `demos/spring_verlet_glsl`)
@@ -91,16 +92,19 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 
 ### 0.7: Materials and stretch control
 * nonlinear membrane FEM: StVK, then Neo-Hookean
+* Stable Neo-Hookean (Smith, de Goes and Kim 2018) for the soft body's tetrahedra, on the shared energy layer, so that every energy-based solver takes it
 * bending models on the shared layer: the dihedral hinge of Discrete Shells (Grinspun et al. 2003) and isometric bending (Bergou et al. 2006)
-* strain limiting: principal strain limiting (Thomaszewski et al. 2009, Wang et al. 2010), after Provot's edge limiting (1995, in the core since 0.2, see [[Strain Limiting]])
+* strain limiting: continuum strain limiting (Thomaszewski et al. 2009) and multiresolution isotropic strain limiting (Wang et al. 2010), after Provot's edge limiting (1995, in the core since 0.2, see [[Strain Limiting]])
+* long range attachments (Kim, Chentanez and Müller 2012): a cheap limit on how far each particle can hang from the pinned ones, for the position-based methods
+* measured cloth materials: parameters fitted to real fabrics (Wang, O'Brien and Ramamoorthi 2011; Miguel et al. 2012)
 * (the fast projection method for inextensible cloth, Goldenthal et al. 2007, and strain based dynamics, Müller et al. 2014, were planned here and came in 0.45: see [[Efficient Simulation of Inextensible Cloth]] and [[Strain Based Dynamics]])
 * BDF2 time integration (Choi and Ko 2002)
 * texture mapping and lighting in the app (the 0.1 `ExplicitEuler_TextureMapped_Lit` demo)
 
 ### 0.8: Larger and stiffer cloth
 * Newton and Newton–Krylov, and L-BFGS (Liu et al. 2017), on the shared energies
-* hierarchical position based dynamics (Müller 2008) and multigrid
-* ADMM projective dynamics (Overby et al. 2017)
+* hierarchical position based dynamics (Müller 2008), and smoothed aggregation multigrid for cloth (Tamstorf, Jones and McCormick 2015)
+* ADMM projective dynamics (Narain, Overby and Brown 2016; Overby et al. 2017)
 
 ### 1.0
 * stable core API and documentation
@@ -112,6 +116,6 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 * more collision primitives (boxes, convex hulls)
 * soft bodies with hexahedral FEM
 
-Not planned for now: adaptive remeshing and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), multiresolution strain limiting, asynchronous and variational integrators, shell FEM after Green and Naghdi, yarn-level cloth, and SOCP-based PBD. They may come back once the methods above are in.
+Not planned for now: adaptive remeshing (ARCSim, Narain, Samii and O'Brien 2012) and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), asynchronous contact mechanics (Harmon et al. 2009), variational integrators beyond those OpenCloth has (Verlet and semi-implicit Euler are variational; Kharevych et al. 2006), shell FEM after Green and Naghdi, yarn-level cloth (Kaldor, James and Marschner 2008; Cirio et al. 2014), and SOCP-based PBD. They may come back once the methods above are in.
 
 _Last modified: 20 December 2026_
