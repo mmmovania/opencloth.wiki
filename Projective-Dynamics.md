@@ -6,15 +6,15 @@ Projective dynamics (PD) solves implicit Euler's step with one matrix that never
 
 As for [[Vertex Block Descent]], a step of implicit Euler is the minimum of
 
-```
-G(x) = Σᵢ mᵢ / (2h²) |xᵢ − yᵢ|² + E(x),   y = xₜ + h vₜ + h² a_ext
-```
+$G(x) = \sum_i m_i / (2h^2) |xᵢ − yᵢ|² + E(x), $   
+
+$y = xₜ + h vₜ + h^2 a_ext$
+
 
 PD asks every energy to be a weighted squared distance to a set (a constraint):
 
-```
-E_c = w_c/2 |A_c x − p_c|²,   p_c = the point of the set nearest to A_c x
-```
+$E_c = w_c/2 |A_c x − p_c|²,   p_c = the point of the set nearest to A_c x$
+
 
 | Constraint | A x | The set | Weight | The energy at the projection |
 |---|---|---|---|---|
