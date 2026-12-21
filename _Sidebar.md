@@ -41,6 +41,7 @@
 
 **Comparison of Methods**
 * [[Solver Comparison]]
+* [[Contact Benchmarks]]
 
 **Project**
 * [[Release History]]

@@ -50,6 +50,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[Building and Running]]: download, build with Visual Studio or CMake, controls
 * [[OpenCloth App]]: every core method in one window, with parameter sliders and timing plots
 * [[Solver Comparison]]: every CPU method on the same scenes: cost, accuracy against a reference, stretch and resolution
+* [[Contact Benchmarks]]: four standard contact scenes (drape, rotating sphere, twist, funnel) for every method: crossings, cost, friction
 * [[Core Library]]: the shared code without OpenGL, its solvers and its tests
 * [[Units and Time Stepping]]: the physical units, the fixed time step and why explicit methods need substeps
 * [[Strain Limiting]]: Provot's dynamic inverse on the CPU and on the GPU
@@ -85,4 +86,4 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 20 December 2026_
+_Last modified: 21 December 2026_

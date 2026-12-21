@@ -68,12 +68,12 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * comparing the solvers (#60): the same scenes for every method, the error a time budget buys on the same springs, stretch against cost, resolution, a stretch plot next to the timing plots in both apps, and the results in the wiki (done, see [[Solver Comparison]])
 
 ### 0.5: Robust contact
-* predictive contacts
-* intersection-free contact methods: incremental potential contact (Li et al. 2020) and its codimensional form for cloth and shells (C-IPC, Li et al. 2021)
-* rigid impact zones as the fail-safe for CCD
-* untangling an already tangled cloth (Baraff et al. 2003, Volino et al. 2006)
-* friction for cloth–object and cloth–cloth contact (Coulomb position friction came in 0.3; still to do for the force-based solvers' cloth–cloth contact)
-* standard benchmark scenes: drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel
+* standard benchmark scenes (#64): drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel, for every method, in the core, the app and the browser; the "before" numbers for the rest of 0.5 (done, see [[Contact Benchmarks]])
+* rigid impact zones as the fail-safe for CCD (#36)
+* predictive contacts (#34)
+* untangling an already tangled cloth (#37; Baraff et al. 2003, Volino et al. 2006)
+* friction for cloth–object and cloth–cloth contact (#38): Coulomb position friction came in 0.3; still to do for the force-based solvers' cloth–cloth contact, and for the ground of PBD, XPBD and SBD, which has none (the benchmark's rotating sphere shows it)
+* intersection-free contact methods (#66): incremental potential contact (Li et al. 2020) and its codimensional form for cloth and shells (C-IPC, Li et al. 2021)
 
 ### 0.6: GPU
 GLSL first: it runs on every GPU and in the browser, and the existing GLSL methods (PBD, mass-spring Verlet, implicit Euler) already work that way. The fragment shaders only gather (each pixel writes its own result), so self-collision uses a sorted spatial hash, and the bounding volume hierarchy comes with CUDA.
@@ -118,4 +118,4 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 
 Not planned for now: adaptive remeshing (ARCSim, Narain, Samii and O'Brien 2012) and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), asynchronous contact mechanics (Harmon et al. 2009), variational integrators beyond those OpenCloth has (Verlet and semi-implicit Euler are variational; Kharevych et al. 2006), shell FEM after Green and Naghdi, yarn-level cloth (Kaldor, James and Marschner 2008; Cirio et al. 2014), and SOCP-based PBD. They may come back once the methods above are in.
 
-_Last modified: 20 December 2026_
+_Last modified: 21 December 2026_

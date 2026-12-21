@@ -33,6 +33,7 @@ The three GPU methods simulate the cloth in float textures and draw it straight 
 * **Method**: the selector at the top. Switching restarts the simulation.
 * **Pause, Step, Reset**: buttons, or Space, S (when paused) and R.
 * **Scene**: quads per side and fabric weight (both restart the simulation), and the ellipsoid on or off. All methods share the scene, so they can be compared.
+  * **scene** (C++ app, since 0.5): the 0.1 demos' scene, or one of the four contact benchmark scenes (#64): drape on a sphere, cloth on a rotating sphere, twisted cloth and cloth through a funnel, each with its own obstacles, friction and camera. The methods with optional self-collision turn it on there; the GPU methods and Meshless FEM run the 0.1 scene only. `--scene N` starts with scene N. In the browser the four scenes are scenes 11 to 14 of the self-collision page. See [[Contact Benchmarks]].
   * **body** (since 0.4): the cloth, or a **soft body**, a beam of 10 × 3 × 3 cubes of 20 cm cut into 450 tetrahedra, held at one end over the ellipsoid, with its density (15 kg/m³ by default, about expanded polystyrene). The mass-spring methods put springs on the tetrahedra's edges and PBD distance constraints, so the beam sags and wobbles as a spring network does. "Corotated FEM" simulates it as an elastic solid (see [[Corotated FEM]]), "Meshless FEM" as a cloud of phyxels (see [[Meshless FEM]]). The GPU methods simulate the cloth only, Meshless FEM the soft body only. `--body 1` in the C++ app, `?body=1` in the web app.
 
     ![A soft body of tetrahedra sagging onto the ellipsoid, implicit Euler with springs on its edges](images/soft-body.jpg)
@@ -111,4 +112,4 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 
-_Last modified: 20 December 2026_
+_Last modified: 21 December 2026_
