@@ -61,9 +61,26 @@ So the demo's neighbour lists are recorded with its positions in `core/tests/ref
 Meshless FEM simulates the scene's soft body, the foam beam of 10 × 3 × 3 cubes of 20 cm (see [[Corotated FEM]]). Its 176 particles are the phyxels; the tetrahedra are not used except to draw the surface. Meshless FEM is for solids only: a cloth's points lie in a plane, where the moving least squares fit cannot recover a 3D deformation (Aᵢ is singular). With the cloth scene selected it shows the soft body.
 
 * **Material**: the same as Corotated FEM's beam (E = 30 kPa, ν = 0.33, 15 kg/m³), with the masses scaled to the beam's weight. With ten neighbours the phyxels are stiffer than the tetrahedra: the beam sags about 9 cm, where Corotated FEM's sags 30.
-* **Substeps**: 16 a frame. Leapfrog needs them for this stiffness; with 8 the beam blows up. The step costs about half a millisecond in the C++ app.
+* **Substeps**: 16 a frame. Leapfrog is explicit: too few for the material and the beam blows up. **Auto substeps** (on by default) raises them to what the material needs, found again whenever Young's modulus, Poisson's ratio, the volume stiffness or the mass damping change. The step costs about half a millisecond in the C++ app at 16 substeps.
 * **Damping**: mass damping (1/s) instead of the demo's 500 N s/m on every phyxel, which for the beam's light phyxels would itself need tiny steps.
 * **Volume stiffness kᵥ**, Young's modulus and Poisson's ratio apply at once. **Neighbours** changes k and restarts.
+
+## The stable step
+
+An explicit step of h is stable while h ω ≤ 2 for the body's stiffest mode ω (and the damping is not too strong for h), the same limit as [[Semi-Implicit Euler]]'s. The mass-spring methods find ω from their springs; the phyxels have no explicit stiffness matrix, so `MeshlessFem::Rates()` finds the largest eigenvalue ω² of M⁻¹K by power iteration, 40 products K v, each from a forward difference of the elastic and volume forces, (f(x) − f(x + ε v)) / ε, with ε a millionth of the phyxel spacing. `SemiImplicitStableStep()` turns ω² and the damping rate into the stable step.
+
+| Material | Stable from (substeps) | The apps take |
+|---|---|---|
+| E = 5 kPa, ν = 0.33 (the slider's lowest) | 4 | 6 |
+| E = 30 kPa, ν = 0.33 (the default) | 10 | 14 (16 by default) |
+| E = 100 kPa, ν = 0.33 | 17 | 25 |
+| E = 1 MPa, ν = 0.33 | 54 | 77 |
+| E = 30 kPa, ν = 0.49 | 35 | 51 |
+| E = 1 MPa, ν = 0.49 | 202 | 290 |
+
+Nearly incompressible material is the expensive case: as ν approaches 0.5 the stiffness against changes of volume grows without bound. The estimate is tight in both directions: `test_meshless_fem` (and the web app's tests) run the beam at the substeps it asks for, stable for 2 s, and at two thirds of them, where it blows up. The apps keep h within two thirds of the stable step, where the mass-spring methods keep 5 % inside theirs. The stable step is the free body's, but the contacts move phyxels within a step: a stiff beam whipping into the ellipsoid after a jump in Young's modulus blew up with a 5 % margin, and runs clean with 33 %.
+
+**Young's modulus starts at 5 kPa.** Softer, the beam cannot hold its own weight: at 1 kPa its phyxels turn inside out (det J falls to −0.5). The Green strain has no force that turns an inverted phyxel back, so the body stays inverted, and a stiffer material afterwards blows up whatever the step. From 2 kPa the beam stays right side out; 5 kPa leaves a margin (det J above 0.93).
 
 ## Seeing the phyxels
 
@@ -89,4 +106,4 @@ The view can show these in three ways:
 2. M. Gross and H. Pfister (eds.), *Point-Based Graphics*, Morgan Kaufmann 2007, chapter 7.
 3. M. Müller, D. Charypar and M. Gross, "Particle-Based Fluid Simulation for Interactive Applications", Symposium on Computer Animation 2003 (the poly6 kernel).
 
-_Last modified: 17 December 2026_
+_Last modified: 21 December 2026_
