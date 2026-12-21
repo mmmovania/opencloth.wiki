@@ -13,7 +13,8 @@ $y = xₜ + h vₜ + h^2 a_ext$
 
 PD asks every energy to be a weighted squared distance to a set (a constraint):
 
-$E_c = w_c/2 |A_c x − p_c|²,   p_c = the point of the set nearest to A_c x$
+$E_c = w_c/2 |A_c x − p_c|²,$   
+$p_c =$ the point of the set nearest to $A_c x$
 
 
 | Constraint | A x | The set | Weight | The energy at the projection |
