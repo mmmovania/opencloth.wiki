@@ -6,9 +6,7 @@ Most woven fabrics do not stretch noticeably under their own weight, but a mass-
 
 A woven fabric is two sets of yarns at right angles, the warp and the weft. The yarns hardly stretch, but the weave lets them turn against each other, so the fabric shears easily. On a grid cloth, the yarns are the structural edges, between neighbours along a row or a column. ESIC makes each of them a constraint (eq. 1 and 2 of the paper):
 
-```
 $C(x_a, x_b) = |x_b − x_a|² / l − l = 0,     ∂C/∂x_b = 2 (x_b − x_a) / l = −∂C/∂x_a$
-```
 
 The shear (both diagonals of each quad) and the bending stay ordinary soft springs.
 
