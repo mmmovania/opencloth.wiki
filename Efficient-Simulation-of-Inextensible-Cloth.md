@@ -31,16 +31,14 @@ The constraint forces act along the constraint gradients. The question is where 
 * **ESIC** takes them at the end of the step (*implicit constraint direction*). The paper shows that this step is the same as the closest point on the constraint manifold to x₀, distance weighted by mass ("step and project", their Theorem 1).
 * **Fast projection** does not insist on the closest point, only a close one. From x₀ it takes a sequence of shortest steps, each onto the constraints linearised at the current point x_j (eq. 5 and 7):
 
-```
-(∇C W ∇Cᵀ) y = C(x_j),          W = M⁻¹, ∇C at x_j,  y = h² δλ
-x_{j+1} = x_j − W ∇Cᵀ y
-```
+$(∇C W ∇Cᵀ) y = C(x_j),          W = M⁻¹, ∇C at x_j,  y = h² δλ$
+$x_{j+1} = x_j − W ∇Cᵀ y$
 
-It repeats while some edge's strain |len − l| / l is over the *permissible strain* (Algorithm 1). Each step is Newton's method on C = 0, so it converges quadratically. In `test_fast_projection`, the largest strain falls 0.11, 0.01, 4·10⁻⁴, 3·10⁻⁷, 5·10⁻¹⁴ from one step to the next. With the app's 10 substeps, the cloth needs about 1.2 steps per substep to stay within 0.1 %.
+It repeats while some edge's strain $|len − l| / l$ is over the *permissible strain* (Algorithm 1). Each step is Newton's method on C = 0, so it converges quadratically. In `test_fast_projection`, the largest strain falls 0.11, 0.01, 4·10⁻⁴, 3·10⁻⁷, 5·10⁻¹⁴ from one step to the next. With the app's 10 substeps, the cloth needs about 1.2 steps per substep to stay within 0.1 %.
 
 The matrix has one row per edge. Two edges that share a particle k give an off-diagonal entry, w_k ± g_e · g_f. The core numbers the edges by their lower particle, so on a grid the matrix is banded (bandwidth 41 for the 20 × 20 cloth's 840 edges). The core's banded Cholesky factorization, the one IMEX and [[Projective Dynamics]] use, factors it at every projection step. The paper used PARDISO, a sparse direct solver; the banded factorization is the same idea for the grid.
 
-Fast projection only approximates the closest point, but the paper shows its error is O(h²), the same order as a single Newton step of implicit Euler (their Figure 3). For one constraint it is exact: every correction is along the rod, so a pendulum's bob lands on the line from the pivot through x₀, the closest point of its circle.
+Fast projection only approximates the closest point, but the paper shows its error is O(h²), the same order as a single Newton step of implicit Euler (their Figure 3). For one constraint it is exact: every correction is along the rod, so a pendulum's bob lands on the line from the pivot through $x₀$, the closest point of its circle.
 
 ## In OpenCloth
 
@@ -52,9 +50,9 @@ Fast projection only approximates the closest point, but the paper shows its err
 
 The fast projection step solves the linearised constraints, so |C|² always falls along it at first. The solver halves the step until |C|² falls, and stops if it cannot. With this line search, the energy the C++ cloth gains after the drag fell from 1.1 % to 0.07 % of the initial energy, and the web cloth's from 161 J to 0.1 %.
 
-**The permissible strain** is Algorithm 1's threshold, not a target length. An edge strained more than the tolerance is projected almost all the way back, since one Newton step takes 10 % to about 1 %. So a cloth at 10 % does not hang 10 % lower: its edges creep up to 10 % and snap back. Compression counts too, as |len − l| / l.
+**The permissible strain** is Algorithm 1's threshold, not a target length. An edge strained more than the tolerance is projected almost all the way back, since one Newton step takes 10 % to about 1%. So a cloth at 10 % does not hang 10 % lower: its edges creep up to 10 % and snap back. Compression counts too, as $|len − l| / l$.
 
-**The constraint forces.** The multipliers summed over a projection, λ = Σy / h², give the force that held each edge, |∇Cᵀ λ|. `ConstraintForce()` returns it, and the app can colour the warp and the weft by it (Display > Constraint forces). The edges from the pinned corners and down the sides carry the weight, and the inside of a fold goes slack. A chain hanging at rest holds exactly the weight below each link, to g h² / l.
+**The constraint forces.** The multipliers summed over a projection, $λ = Σy / h^2$, give the force that held each edge, $|∇Cᵀ λ|$. `ConstraintForce()` returns it, and the app can colour the warp and the weft by it (Display > Constraint forces). The edges from the pinned corners and down the sides carry the weight, and the inside of a fold goes slack. A chain hanging at rest holds exactly the weight below each link, to $g h^2 / l$.
 
 **The cloth only.** A tetrahedral mesh constrained on every edge would be rigid, so ESIC simulates the cloth whatever the scene's body.
 
