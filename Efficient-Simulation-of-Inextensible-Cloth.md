@@ -31,11 +31,13 @@ The constraint forces act along the constraint gradients. The question is where 
 * **ESIC** takes them at the end of the step (*implicit constraint direction*). The paper shows that this step is the same as the closest point on the constraint manifold to x₀, distance weighted by mass ("step and project", their Theorem 1).
 * **Fast projection** does not insist on the closest point, only a close one. From x₀ it takes a sequence of shortest steps, each onto the constraints linearised at the current point x_j (eq. 5 and 7):
 
-$(∇C W ∇Cᵀ) y = C(x_j),$
+$(∇C W ∇Cᵀ) y = C(x_j), $
           
-$W = M^{-1}, ∇C at x_j,  y = h^2 δλ $
+$W = M^{-1}, ∇C at x_j, $  
 
-$x_{j+1} = x_j − W ∇Cᵀ y$
+$y = h^2 δλ $
+
+$x_{j+1} = x_j − W ∇Cᵀ y $
 
 It repeats while some edge's strain $|len − l| / l$ is over the *permissible strain* (Algorithm 1). Each step is Newton's method on C = 0, so it converges quadratically. In `test_fast_projection`, the largest strain falls 0.11, 0.01, 4·10⁻⁴, 3·10⁻⁷, 5·10⁻¹⁴ from one step to the next. With the app's 10 substeps, the cloth needs about 1.2 steps per substep to stay within 0.1 %.
 
