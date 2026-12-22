@@ -1,9 +1,10 @@
-The contact benchmark scenes (#64) are five standard scenes from the cloth collision literature, the same for every method, so that their contact handling can be compared while 0.5 changes it. They are in the core (`opencloth/contact_scenes.h`), in the C++ app's **scene** menu for every CPU method (the GPU methods and meshless FEM run the 0.1 scene only), and in the browser as scenes 11 to 15 of the [self-collision page](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html?scene=11), stepped there by its PBD with self-collision. `bench_solvers` runs them all as its part E:
+The contact benchmark scenes (#64) are five standard scenes from the cloth collision literature, the same for every method, so that their contact handling can be compared while 0.5 changes it. They are in the core (`opencloth/contact_scenes.h`), in the **scene** menu of both apps for every CPU method (the GPU methods and meshless FEM run the 0.1 scene only; [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?scene=3&method=14) `web/app/contact_scenes.js`), and as scenes 11 to 15 of the [self-collision page](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html?scene=11), stepped there by its PBD. `bench_solvers` runs them all as its part E:
 
 ```
 cmake -S core -B build-core -DOPENCLOTH_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-core --config Release --target bench_solvers
 build-core/bench_solvers --part E --csv out           # about two hours, 20 minutes of it ESIC's twist
+build-core/bench_solvers --part E --skip-scene 5      # without the layers: about 75 minutes
 build-core/bench_solvers --part E --scene 3 --method VBD   # one scene, the methods named VBD...
 OpenCloth_App --scene 2 --method 8                     # scene 2 with XPBD in the app
 ```
@@ -24,88 +25,111 @@ OpenCloth_App --scene 2 --method 8                     # scene 2 with XPBD in th
 
 The cloth is 200 g/m², 20 quads per side (the apps' default), and keeps 2 cm off the sphere and the funnel. It is softer than the 0.1 demos' cloth: every method's bending is scaled by 0.001 and its shear springs by 0.01 (`ContactScene::Soften`; the app's sliders keep their values); with the demos' stiffness it stood like a rubber sheet. In the app the layers are drawn red, blue and yellow, so that one through another shows.
 
-Every method runs as the app runs it, with the app's defaults and its [[Collision]] pass on, as the scenes turn it on: self-collision (thickness 1 cm, at most a fifth of the cloth's spacing; friction 0.3 between layers) and CCD (2 resolve passes, then rigid impact zones, then the fail-safe). The position-based methods (PBD, XPBD, SBD, VBD, AVBD, PD, ESIC) run it in every substep on their end positions; PBD and SBD take ten substeps here (one a frame in the 0.1 scene). The force-based ones (explicit, midpoint, RK4, semi-implicit, Verlet, implicit, IMEX, corotated FEM) keep their layers apart with impulses on the velocities in every substep (Bridson et al. 2002) and run the CCD once a frame on the frame's motion. The held particles of the ribbon are moved within each substep (`ContactScene::HoldAt`), so that the collision detection sees their motion.
+Every method runs as the app runs it, with the app's defaults and its [[Collision]] pass on, as the scenes turn it on: self-collision (thickness 1 cm, at most a fifth of the cloth's spacing; friction 0.3 between layers) and CCD (2 resolve passes, then rigid impact zones, then the fail-safe).
 
-The numbers below are from one run on a 2-core cloud machine (double precision, GCC, Release).
+* The **position-based** methods (PBD, XPBD, SBD, VBD, AVBD, PD, ESIC) run it in every substep on their end positions; PBD, XPBD and SBD with predictive contacts (#34), kept inside their iterations. PBD and SBD take ten substeps here (one a frame in the 0.1 scene), and PBD runs on XPBD's springs, as soft as XPBD's cloth.
+* The **force-based** ones (explicit, midpoint, RK4, semi-implicit, Verlet, implicit, IMEX, corotated FEM) keep their layers apart with impulses on the velocities in every substep (Bridson et al. 2002), the close pairs gathered again every 8 substeps, and run the CCD once a frame on the frame's motion. Implicit Euler and corotated FEM take 16 substeps here (their contacts are outside their solves); IMEX filters the springs' damping too and has no angular momentum correction here ([[IMEX Integration]]).
+* **IPC** ([[Incremental Potential Contact]]) has no collision pass: its barrier and line search keep the cloth apart, 2 substeps.
+
+The held particles of the ribbon are moved within each substep (`ContactScene::HoldAt`), so that the collision detection sees their motion.
+
+The numbers below are from one run on 22 December 2026 on a 2-core cloud machine (double precision, GCC, Release), with `--skip-scene 5`: the layers were not run again, see *Layers* below.
 
 ## Crossings and impact zones
 
-**No method's cloth passes through itself, at any frame of any scene**: the edge–triangle pairs that cross (`CountIntersections`) are 0 at every frame for every method that did not blow up, and the last fail-safe put no particle back anywhere. Where the resolve passes left pairs crossing, rigid impact zones (#36) took them: the particles moved in zones, summed over every substep of the run:
+**No method's cloth passes through itself, at any frame of any scene, and none blows up**: the edge–triangle pairs that cross (`CountIntersections`) are 0 at every frame for every method, and the last fail-safe put no particle back anywhere. Where the resolve passes left pairs crossing, rigid impact zones (#36) took them: the particles moved in zones, summed over every substep of the run:
 
-| Method | Drape | Rotating sphere | Twist | Funnel | Layers |
-|---|---|---|---|---|---|
-| explicit Euler | 0 | 0 | blew up | 0 | 0 |
-| midpoint (RK2), RK4, semi-implicit Euler, Verlet | 0 | 0 | 0 | 0 | 0 |
-| implicit Euler | 0 | 0 | 372 | 0 | 0 |
-| IMEX | 0 | 0 | blew up | 8 | 0 |
-| corotated FEM | 0 | 0 | 26 | 31 | 52 |
-| PBD, XPBD, SBD, VBD, AVBD, PD, ESIC | 0 | 0 | 0 | 0 | 0 |
-| VBD (StVK) | 0 | 0 | 98 | 162 | 0 |
-| PD (strain) | 0 | 0 | 15 | 0 | 0 |
+| Method | Drape | Rotating sphere | Twist | Funnel |
+|---|---|---|---|---|
+| explicit Euler | 0 | 0 | 0 | 0 |
+| midpoint (RK2) | 0 | 0 | 0 | 0 |
+| Runge-Kutta (RK4) | 0 | 0 | 0 | 0 |
+| semi-implicit Euler | 0 | 0 | 0 | 0 |
+| Verlet | 0 | 0 | 0 | 0 |
+| implicit Euler | 0 | 0 | 0 | 0 |
+| IMEX | 0 | 0 | 3367 | 0 |
+| corotated FEM | 0 | 0 | 0 | 0 |
+| PBD | 0 | 0 | 0 | 0 |
+| XPBD | 0 | 0 | 0 | 0 |
+| SBD | 0 | 0 | 0 | 0 |
+| VBD | 0 | 0 | 0 | 0 |
+| VBD (StVK) | 0 | 0 | 98 | 162 |
+| AVBD | 0 | 0 | 0 | 0 |
+| PD | 0 | 0 | 0 | 0 |
+| PD (strain) | 0 | 0 | 15 | 0 |
+| ESIC | 0 | 0 | 0 | 0 |
+| IPC | 0 | 0 | 0 | 0 |
 
-Before the collision pass, the eight force-based methods and SBD had no self-collision in these scenes, and their cloth passed through itself in every scene: up to 3138 crossings on the rotating sphere, 5805 in the layers, 39011 for SBD in the funnel. The fail-safe put back up to 8778 particles over a run (PBD's twist).
+Before the collision pass, the eight force-based methods and SBD had no self-collision in these scenes, and their cloth passed through itself in every scene: up to 3138 crossings on the rotating sphere, 5805 in the layers, 39011 for SBD in the funnel. Before the force-based methods gathered their close pairs again within the frame, implicit Euler's twist needed 372 particles in zones and corotated FEM's 26; now none do. IMEX is the one that still leans on the zones, in the twist (see below).
 
 ## Time and stretch
 
 The time per 1/60 s frame and the largest stretch of a warp or weft edge at the end.
 
-| Method | Drape | Rotating sphere | Twist | Funnel | Layers |
-|---|---|---|---|---|---|
-| explicit Euler | 4.7 ms, 1.6 % | 4.8 ms, 2.5 % | blew up | 56.6 ms, 2.4 % | 109 ms, 10.2 % |
-| midpoint (RK2) | 5.6 ms, 1.4 % | 5.8 ms, 1.5 % | 91.9 ms, 9.1 % | 35.3 ms, 0.7 % | 112 ms, 8.0 % |
-| Runge-Kutta (RK4) | 8.1 ms, 1.5 % | 8.3 ms, 1.5 % | 118 ms, 9.5 % | 39.2 ms, 1.1 % | 120 ms, 7.6 % |
-| semi-implicit Euler | 3.8 ms, 1.6 % | 4.1 ms, 1.3 % | 26.8 ms, 7.8 % | 17.4 ms, 0.8 % | 83.7 ms, 3.6 % |
-| Verlet | 3.8 ms, 1.6 % | 4.0 ms, 1.3 % | 25.9 ms, 9.1 % | 17.2 ms, 1.5 % | 79.8 ms, 5.0 % |
-| implicit Euler | 4.6 ms, 4.6 % | 5.1 ms, 4.8 % | 8.3 ms, 68.6 % | 17.7 ms, 13.3 % | 68.4 ms, 25.2 % |
-| IMEX | 4.1 ms, 2.7 % | 4.1 ms, 2.8 % | blew up | 29.8 ms, 14.5 % | 77.5 ms, 17.6 % |
-| corotated FEM | 8.9 ms, 4.7 % | 7.0 ms, 2.4 % | 12.7 ms, 74.2 % | 11.8 ms, 1.2 % | 70.6 ms, 18.6 % |
-| PBD | 35.9 ms, 0.0 % | 48.3 ms, 0.0 % | 56.1 ms, 17.8 % | 81.9 ms, 0.0 % | 371 ms, 0.1 % |
-| XPBD | 27.6 ms, 1.3 % | 29.2 ms, 1.0 % | 41.2 ms, 14.2 % | 49.8 ms, 0.1 % | 425 ms, 0.1 % |
-| SBD | 72.6 ms, 1.2 % | 120 ms, 1.4 % | 75.7 ms, 8.8 % | 89.7 ms, 0.1 % | 457 ms, 7.4 % |
-| VBD | 31.8 ms, 1.1 % | 32.5 ms, 1.1 % | 51.4 ms, 8.6 % | 81.7 ms, 0.8 % | 396 ms, 2.1 % |
-| VBD (StVK) | 63.9 ms, 1.4 % | 61.9 ms, 1.8 % | 88.7 ms, 88.9 % | 207 ms, 0.7 % | 527 ms, 4.9 % |
-| AVBD | 64.9 ms, 0.2 % | 64.9 ms, 0.1 % | 94.7 ms, 13.9 % | 100 ms, 0.0 % | 601 ms, 0.1 % |
-| PD | 29.4 ms, 1.2 % | 27.8 ms, 0.8 % | 53.2 ms, 14.2 % | 41.5 ms, 0.0 % | 458 ms, 1.7 % |
-| PD (strain) | 34.5 ms, 2.9 % | 55.6 ms, 1.9 % | 57.1 ms, 79.0 % | 68.7 ms, 0.3 % | 552 ms, 4.0 % |
-| ESIC | 32.6 ms, 0.1 % | 33.5 ms, 0.2 % | 2560 ms, 25.5 % | 46.9 ms, 0.0 % | 401 ms, 0.0 % |
+| Method | Drape | Rotating sphere | Twist | Funnel |
+|---|---|---|---|---|
+| explicit Euler | 11.9 ms, 1.6 % | 12.4 ms, 2.5 % | 159 ms, 7.6 % | 93.5 ms, 0.8 % |
+| midpoint (RK2) | 12.9 ms, 1.4 % | 13.4 ms, 1.5 % | 167 ms, 7.4 % | 89.6 ms, 0.7 % |
+| Runge-Kutta (RK4) | 15.2 ms, 1.5 % | 15.9 ms, 1.5 % | 220 ms, 7.5 % | 87.6 ms, 0.9 % |
+| semi-implicit Euler | 11.3 ms, 1.5 % | 11.7 ms, 1.3 % | 49.1 ms, 7.7 % | 39.3 ms, 0.6 % |
+| Verlet | 11.2 ms, 1.6 % | 11.2 ms, 1.3 % | 50.7 ms, 8.1 % | 39.5 ms, 0.5 % |
+| implicit Euler | 15.6 ms, 1.8 % | 15.0 ms, 2.0 % | 29.6 ms, 13.4 % | 49.4 ms, 3.9 % |
+| IMEX | 12.2 ms, 4.4 % | 12.4 ms, 4.9 % | 24.9 ms, 14.0 % | 17.5 ms, 5.2 % |
+| corotated FEM | 21.4 ms, 3.4 % | 19.7 ms, 1.9 % | 29.5 ms, 13.1 % | 50.6 ms, 5.2 % |
+| PBD | 29.8 ms, 1.7 % | 38.2 ms, 0.6 % | 43.3 ms, 11.7 % | 70.2 ms, 0.3 % |
+| XPBD | 26.9 ms, 1.2 % | 26.1 ms, 1.3 % | 40.6 ms, 14.2 % | 47.3 ms, 0.0 % |
+| SBD | 46.8 ms, 0.1 % | 76.0 ms, 0.1 % | 77.2 ms, 5.6 % | 114 ms, 0.1 % |
+| VBD | 31.3 ms, 1.1 % | 30.5 ms, 1.1 % | 51.4 ms, 8.6 % | 85.0 ms, 0.8 % |
+| VBD (StVK) | 62.5 ms, 1.4 % | 59.0 ms, 1.8 % | 89.3 ms, 88.9 % | 221 ms, 0.7 % |
+| AVBD | 64.1 ms, 0.2 % | 61.4 ms, 0.1 % | 93.0 ms, 13.9 % | 105 ms, 0.0 % |
+| PD | 28.2 ms, 1.2 % | 27.3 ms, 0.8 % | 52.2 ms, 14.2 % | 42.2 ms, 0.0 % |
+| PD (strain) | 33.0 ms, 2.9 % | 53.3 ms, 1.9 % | 56.0 ms, 79.0 % | 70.9 ms, 0.3 % |
+| ESIC | 32.5 ms, 0.1 % | 32.0 ms, 0.2 % | 2642 ms, 25.5 % | 48.4 ms, 0.0 % |
+| IPC | 16.9 ms, 1.1 % | 67.7 ms, 3.0 % | 40.9 ms, 7.1 % | 24.5 ms, 0.0 % |
 
-* **The collision pass costs more than the solvers.** Semi-implicit Euler takes 4 ms a frame on the drape with it, XPBD 28 ms (0.95 ms on the solver comparison's scene without it, [[Solver Comparison]]). The layers, three cloths piled on the sphere with thousands of close pairs between them, take 370 to 600 ms a frame for the position-based methods, which run the pass in each of their substeps, and 68 to 120 ms for the force-based ones.
-* **The twisted ribbon tore the force-based methods with position pushes.** Pushing close pairs apart once a frame, after a frame of many small substeps, stretched it 404 % (implicit Euler) to 1184 % (semi-implicit Euler), or blew it up. With the impulses on the velocities in each substep it stays within 8 to 10 % for semi-implicit Euler, Verlet, midpoint and RK4. Implicit Euler, with its 2 substeps, ends 69 % stretched.
-* **A rigid impact zone can stretch the cloth round it.** The zone moves as one body and its neighbours outside it do not follow: corotated FEM, VBD (StVK) and PD (strain), whose zones took the twist's crossings, end it 74 to 89 % stretched. Before the zones, the fail-safe froze those particles where they started: implicit Euler then ended the twist 125 % stretched, and 69 % with the zones.
-* **Explicit Euler and IMEX blow up on the twisted ribbon.** IMEX blows up there without any collision handling: its particles weigh 0.125 g, 64 times less than the 0.1 scene's, and it takes the springs' damping explicitly. Explicit Euler runs the ribbon without collision handling, but its springs go unstable after the contacts' sudden corrections.
+* **The twisted ribbon stays a twisted rope.** Every force-based method now keeps it within 8 % (explicit, midpoint, RK4, semi-implicit, Verlet) or 13 to 14 % (implicit Euler, corotated FEM, IMEX); in the last run implicit Euler ended it 69 % stretched, corotated FEM 74 %, and explicit Euler and IMEX blew up. What changed: the close pairs gathered again every 8 substeps (once a frame they went stale over a hundred-odd substeps, and the tightening twist crumpled), 16 substeps for implicit Euler and corotated FEM, and IMEX's two fixes ([[IMEX Integration]]). IPC, with no collision pass at all, ends it at 7.1 %, at 41 ms a frame.
+* **IPC costs about what the force-based methods do with the collision pass**: 17 ms on the drape (they take 11 to 21), 24 ms on the funnel (only IMEX is cheaper there), but 68 ms on the rotating sphere, second only to SBD: its friction contacts with the spinning sphere take more Newton iterations.
+* **The collision pass costs more than the solvers.** Semi-implicit Euler takes 11 ms a frame on the drape with it, XPBD 27 ms (about 1 ms on the solver comparison's scene without it, [[Solver Comparison]]).
+* **A rigid impact zone can stretch the cloth round it.** The zone moves as one body and its neighbours outside it do not follow: VBD (StVK) and PD (strain), whose zones took the twist's crossings, end it 89 % and 79 % stretched.
 * **ESIC takes 2.6 s a frame on the twisted ribbon.** Its warp and weft edges cannot stretch, and with the ends turned half a turn apart where they are, an edge from corner to corner would need 3 % more length (√(1 + 0.25²) m): its projection does not converge, so it takes its steps again in halves. This is the one scene that asks the impossible of an inextensible cloth.
 
 ## Obstacles, friction and getting through
 
-The deepest any particle went into the ground, a sphere or the funnel (and in which scenes, from 0.3 cm), how far the cloth's corners turned with the spinning sphere (in the layers, every layer's corners), and how much of the cloth got below the funnel's neck.
+The deepest any particle went into the ground, a sphere or the funnel (and in which scenes, from 0.3 cm), how far the cloth's corners turned with the spinning sphere, and how much of the cloth got below the funnel's neck.
 
-| Method | Deepest into an obstacle | Corners turned with the sphere (of 1031°) | Corners turned, layers (of 1031°) | Cloth below the funnel's neck |
-|---|---|---|---|---|
-| explicit Euler | 0.1 cm | 1010° | 969° | 100 % |
-| midpoint (RK2) | 0.1 cm | 1014° | 973° | 100 % |
-| Runge-Kutta (RK4) | 0.0 cm | 1015° | 975° | 100 % |
-| semi-implicit Euler | 0.1 cm | 1004° | 946° | 100 % |
-| Verlet | 0.1 cm | 1002° | 918° | 100 % |
-| implicit Euler | 0.4 cm (funnel, layers) | 966° | 827° | 100 % |
-| IMEX | 2.5 cm (layers) | 1024° | 884° | 100 % |
-| corotated FEM | 1.4 cm (layers) | 956° | 557° | 100 % |
-| PBD | 0.2 cm | 28° | 28° | 100 % |
-| XPBD | 0.1 cm | 1032° | -18° | 100 % |
-| SBD | 0.2 cm | 2° | 1° | 100 % |
-| VBD | 0.1 cm | 1029° | 713° | 100 % |
-| VBD (StVK) | 1.8 cm (funnel) | 1026° | 1001° | 100 % |
-| AVBD | 0.0 cm | 1027° | 563° | 100 % |
-| PD | 0.2 cm | 1030° | -14° | 100 % |
-| PD (strain) | 0.7 cm (layers) | 27° | 2° | 100 % |
-| ESIC | 0.2 cm | 1030° | -30° | 100 % |
+| Method | Deepest into an obstacle | Corners turned with the sphere (of 1031°) | Cloth below the funnel's neck |
+|---|---|---|---|
+| explicit Euler | 0.0 cm | 1010° | 100 % |
+| midpoint (RK2) | 0.0 cm | 1014° | 100 % |
+| Runge-Kutta (RK4) | 0.0 cm | 1015° | 100 % |
+| semi-implicit Euler | 0.0 cm | 1004° | 100 % |
+| Verlet | 0.0 cm | 1002° | 100 % |
+| implicit Euler | 0.1 cm | 1028° | 100 % |
+| IMEX | 0.0 cm | 1021° | 0 % |
+| corotated FEM | 0.1 cm | 1003° | 100 % |
+| PBD | 0.0 cm | 285° | 100 % |
+| XPBD | 0.1 cm | 944° | 100 % |
+| SBD | 0.0 cm | 252° | 100 % |
+| VBD | 0.0 cm | 1029° | 100 % |
+| VBD (StVK) | 1.8 cm (funnel) | 1026° | 100 % |
+| AVBD | 0.0 cm | 1027° | 100 % |
+| PD | 0.1 cm | 1030° | 100 % |
+| PD (strain) | 0.1 cm | 27° | 100 % |
+| ESIC | 0.2 cm | 1030° | 100 % |
+| IPC | 0.0 cm | 1031° | 100 % |
 
-* **The cloth stays out of the obstacles.** The collision pass finds the obstacles' contacts again after its self-collision pushes, so that they cannot press a fold into the ground or a sphere: most methods' cloth goes at most 0.2 cm in (PBD's went up to 3.9 cm before). The exceptions are where layers or a crumpled cloth press hardest: IMEX's 2.5 cm and corotated FEM's 1.4 cm in the layers, PD (strain)'s 0.7 cm there, and VBD (StVK)'s 1.8 cm in the funnel.
-* **The spinning sphere winds the cloth round it** for every method but PBD, SBD and PD (strain): their corners turn 2° to 28° of the sphere's 1031°, the others' 956° to 1032°. The ground has Coulomb friction for every method now, through the collision pass (PBD's, XPBD's and SBD's had none before). PBD and SBD apply the obstacles' friction once a substep, after their constraint iterations, and the next substep's iterations undo it: their cloth slides off the sphere onto the ground. Friction inside their iterations is for #38.
-* **The layers mostly slide off one another.** With three layers, only the force-based methods, VBD (StVK) and VBD wind them round the sphere together (713° to 1001°); the bottom layer of XPBD, PD and ESIC stays on the sphere while the upper ones slide off it, and their corners hardly move.
-* **All the cloth gets through the funnel**, with every method, now that nothing holds it.
+
+* **The cloth stays out of the obstacles**: at most 0.2 cm in, but VBD (StVK)'s 1.8 cm in the funnel.
+* **The spinning sphere winds the cloth round it** for every method but PBD, SBD and PD (strain): IPC's corners turn with it all the way (1031°), the others' 944° to 1030°. PBD's and SBD's now turn 285° and 252° (28° and 2° in the last run): predictive contacts keep their obstacles' contacts inside the iterations, and the damping is per 1/60 s, so ten substeps no longer damp ten times as much. Their friction is still applied after the iterations; inside them it held the hem as if glued (reverted), and real friction there needs the contacts' normal forces, which PBD does not have.
+* **IMEX does not get through the funnel**: none of its cloth reaches the neck in 7 s (all of it did in the last run). Its filter now includes the springs' damping, and the filter is the rest shape's, the same in every direction, so it damps the cloth's sliding and folding as well as its stretching: the light cloth (0.5 g particles) crumples slowly and stays in the cone. The same limit that crumples its twist; see [[IMEX Integration]].
+* **All the other methods' cloth gets through the funnel.**
+
+## Layers
+
+Scene 5 (three layers, about 45 minutes of the run) was not run again (`--skip-scene 5`). In the last run, before predictive contacts, the regathering and IMEX's fixes, no method's cloth crossed itself there either; the force-based methods, VBD (StVK) and VBD wound the layers round the sphere together (713° to 1001°), while the bottom layer of XPBD, PD and ESIC stayed on the sphere and the upper ones slid off it.
 
 ## What comes next
 
-The rest of 0.5 ([[Roadmap]]): predictive contacts (#34), untangling (#37), friction inside the solvers' iterations for PBD and SBD (#38) and incremental potential contact (#66); the browser's methods get the collision pass and the impact zones after the C++ app.
+0.5 has its pieces in both apps ([[Roadmap]]): rigid impact zones (#36), predictive contacts (#34), untangling (#37), the regathered velocity-level self-collision and incremental potential contact (#66). Left: PBD's friction on the spinning sphere (#38), IMEX in the funnel, and the layers to run again.
 
 _Last modified: 22 December 2026_

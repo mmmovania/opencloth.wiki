@@ -41,6 +41,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | `demos/avbd` | Augmented vertex block descent (Giles et al. 2025): hard constraints by an augmented Lagrangian, an inextensible cloth, hard contacts with Coulomb friction; also in both apps — see [[Augmented Vertex Block Descent]] |
 | `demos/pd` | Projective dynamics (Liu et al. 2013, Bouaziz et al. 2014): local projections and a global solve with one prefactored matrix, on springs or strain constraints; also in both apps — see [[Projective Dynamics]] |
 | `demos/esic` | Efficient simulation of inextensible cloth (Goldenthal et al. 2007): the warp and weft as constraints, held within 0.1 % by fast projection; also in both apps — see [[Efficient Simulation of Inextensible Cloth]] |
+| IPC in both apps (`opencloth/ipc.h`) | Incremental potential contact (Li et al. 2020; C-IPC 2021): a barrier on every contact and a line search that never lets the cloth pass through itself, with friction — see [[Incremental Potential Contact]] |
 | OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
 | WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet and GPU Implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
@@ -61,7 +62,8 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 * [[IMEX Integration]]: the Desbrun et al. method as implemented here
 * [[Adding Wind and Collision]]: external forces and the ellipsoid collision
 * [[PBD Self-Collision]]: keeping the cloth from passing through itself, and the tangling limitation
-* [[Collision]]: the collision pipeline of the core: contacts, broad phase, CCD, self-collision and stacking, meshes and distance fields
+* [[Collision]]: the collision pipeline of the core: contacts, broad phase, CCD, self-collision and stacking, rigid impact zones, predictive contacts, untangling, meshes and distance fields
+* [[Incremental Potential Contact]]: IPC and C-IPC, contact without intersections by construction, the reference for the contact benchmarks
 * [[PBD Self-Collision with CCD]]: continuous collision detection, so the cloth can never pass through itself
   * [[CCD Code Walkthrough]]: the CCD code explained step by step, with links to the source lines
 * [[Release History]]: what changed in each release
@@ -86,4 +88,4 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 21 December 2026_
+_Last modified: 22 December 2026_

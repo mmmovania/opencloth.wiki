@@ -24,6 +24,9 @@ The full reference is [`core/README.md`](https://github.com/mmmovania/opencloth/
 | `opencloth/interaction.h` | Picking the particle nearest to a point, the mouse spring, the PBD mouse constraint, dragging at a limited speed. |
 | `opencloth/colliders.h` | The ground (with friction) and the ellipsoid. |
 | `opencloth/contact.h`, `proximity.h`, `broad_phase.h`, `ccd.h`, `mesh_collider.h` | Collision (0.3): one contact representation for every solver, the narrow phase, a refitted BVH and a spatial hash, continuous collision detection and the self-collision step, triangle-mesh and signed-distance-field colliders. See [[Collision]]. |
+| `opencloth/collision_pass.h` | One collision pass for any integrator (0.5): the obstacles with friction, self-collision with friction between layers, CCD with rigid impact zones; predictive contacts for PBD, XPBD and SBD, velocity-level self-collision for the force-based methods, untangling. See [[Collision]]. |
+| `opencloth/contact_scenes.h` | The five contact benchmark scenes (0.5). See [[Contact Benchmarks]]. |
+| `opencloth/ipc.h` | Incremental potential contact (0.5): a barrier on every contact, Newton's method and a line search that never lets the cloth pass through itself; lagged friction, obstacles, the thickness. See [[Incremental Potential Contact]]. |
 | `opencloth/stepping.h` | Fixed time steps of 1/60 s, at most 5 after a slow frame. See [[Units and Time Stepping]]. |
 | `opencloth/vec3.h` | `Vec3`, `Mat3` and `Mat4`, computed in the same order as GLM. |
 
@@ -134,4 +137,4 @@ ctest --test-dir build-core
 
 In Visual Studio, `opencloth.sln` builds the core once as a static library (`visual_studio_project\opencloth_core.vcxproj`), which the app and `demos/` link.
 
-_Last modified: 20 December 2026_
+_Last modified: 22 December 2026_

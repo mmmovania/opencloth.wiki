@@ -69,11 +69,13 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 
 ### 0.5: Robust contact
 * standard benchmark scenes (#64): drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel, layers on a rotating sphere, for every method, in the core, the app and the browser; the "before" numbers for the rest of 0.5 (done, see [[Contact Benchmarks]])
-* rigid impact zones as the fail-safe for CCD (#36) (done in the C++ app, see [[Collision]]; the browser follows)
-* predictive contacts (#34)
-* untangling an already tangled cloth (#37; Baraff et al. 2003, Volino et al. 2006)
-* friction for cloth–object and cloth–cloth contact (#38): Coulomb position friction came in 0.3; the ground of every method and the force-based methods' cloth–cloth contact have it since the collision pass; still to do: friction inside PBD's and SBD's iterations, whose cloth slides off the benchmark's spinning sphere
-* intersection-free contact methods (#66): incremental potential contact (Li et al. 2020) and its codimensional form for cloth and shells (C-IPC, Li et al. 2021)
+* rigid impact zones as the fail-safe for CCD (#36) (done, see [[Collision]])
+* predictive contacts (#34): the obstacles' contacts and the close pairs found after the prediction and kept inside PBD's, XPBD's and SBD's iterations (done, see [[Collision]])
+* untangling an already tangled cloth (#37; Baraff, Witkin and Kass 2003) (done, see [[Collision]])
+* the force-based methods' self-collision on the velocities (Bridson et al. 2002), the close pairs gathered again every few substeps, so that a tightening twist stays clean (done)
+* the collision pass, the contact scenes and IPC in the browser (done)
+* friction for cloth–object and cloth–cloth contact (#38): Coulomb position friction came in 0.3; the ground of every method and the force-based methods' cloth–cloth contact have it since the collision pass; inside PBD's and SBD's iterations it was tried and reverted (it held the hem as if glued); PBD's cloth still slides off the benchmark's spinning sphere, which needs the contacts' normal forces (XPBD's multipliers) that PBD does not have
+* intersection-free contact methods (#66): incremental potential contact (Li et al. 2020) and its codimensional form for cloth and shells (C-IPC, Li et al. 2021) (done, see [[Incremental Potential Contact]]: lagged friction, spinning spheres, ellipsoids and meshes, the cloth's thickness)
 
 ### 0.6: GPU
 GLSL first: it runs on every GPU and in the browser, and the existing GLSL methods (PBD, mass-spring Verlet, implicit Euler) already work that way. The fragment shaders only gather (each pixel writes its own result), so self-collision uses a sorted spatial hash, and the bounding volume hierarchy comes with CUDA.

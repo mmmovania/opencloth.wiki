@@ -106,8 +106,18 @@ The result is the same up to rounding: after one second of the demos' scene the 
 
 **The corrector, tested.** With the corrector the cloth's angular momentum changes by exactly h times the torque of the true forces. `test_solvers` checks it on a crumpled, stretched cloth: with the corrector the change is off by 3·10⁻¹⁵ (rounding), without it by 70 %. The app has the corrector as a switch, "angular momentum correction", and shows the rotation it removed in the last substep. The effect grows with the step. A stretched cloth spinning freely in space (no gravity, no pins, no air drag) keeps its angular momentum to 5·10⁻⁵ without the corrector at 8 substeps a frame, but gains 1.3 % in the first second at one step a frame. With the corrector it stays exact at both.
 
+## Contact and large deformation (0.5)
+
+The [[Contact Benchmarks]]' twisted ribbon found two flaws, fixed in the core and both apps, and a limit of the method itself.
+
+* **Pinned particles in the filter.** The 0.1 demo builds A from every spring, so a pinned particle was free in the filter: part of each filtered force went to particles that cannot move, and their neighbours were held only about half as firmly as they should be. Now a pinned particle has no off-diagonal entry and its springs sit on the free particle's diagonal in full; the filter is built again when the pinned set changes.
+* **The springs' damping in the filter.** The demo filters the stiffness only and takes the damping explicitly. That is stable while kd·h/m is small; the ribbon's particles weigh 0.06 to 0.25 g, and with kd = 2 the damping blew up within a frame. `filter_damping` (on; "damping in the filter" in the apps) filters A = M + h²·L + h·D. Off, IMEX reproduces the 0.1 demo (`test_solvers`).
+* **The corrector assumes a free cloth.** Its angular momentum is conserved only without pins and obstacles; in the contact scenes the held ends drive a rotation, and the corrector removed it (the ribbon ballooned at one end). The apps turn it off in the contact scenes and on in the 0.1 scene.
+
+With both fixes the ribbon no longer blows up (without collision handling it runs 10 s at under 0.15 m/s), but it still crumples where implicit Euler and [[Incremental Potential Contact]] keep a clean twisted rope. That is the method: L is the rest shape's Laplacian, factored once and the same in every direction, while a spring pulls only along itself. Once the ribbon has turned, the filter smooths the forces the wrong way. Building the matrix from the current spring directions each step is implicit Euler. IMEX is fast and stable, not accurate under large deformation.
+
 ## Reference
 
 M. Desbrun, P. Schröder and A. Barr, [Interactive Animation of Structured Deformable Objects](http://www.multires.caltech.edu/pubs/GI99.pdf), Graphics Interface 1999.
 
-_Last modified: 17 December 2026_
+_Last modified: 22 December 2026_

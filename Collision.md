@@ -81,7 +81,7 @@ The cloth can therefore never pass through itself. The stability tests check thi
 
 ## One collision pass for every method
 
-`CollisionPass` (`opencloth/collision_pass.h`) puts the obstacles, self-collision and CCD into one pass that any integrator can run between where the particles were at a step's start (`x0`) and where it put them (`x`). The C++ app's **Collision** panel turns it on for every CPU method with two checkboxes, **self-collision** and **CCD**; the contact scenes ([[Contact Benchmarks]]) turn both on. It replaces "PBD + self-collision" and the methods' own self-collision checkboxes.
+`CollisionPass` (`opencloth/collision_pass.h`) puts the obstacles, self-collision and CCD into one pass that any integrator can run between where the particles were at a step's start (`x0`) and where it put them (`x`). The **Collision** panel of both apps (`web/app/collision.js` in the browser) turns it on for every CPU method but IPC with two checkboxes, **self-collision** and **CCD**; the contact scenes ([[Contact Benchmarks]]) turn both on. It replaces "PBD + self-collision" and the methods' own self-collision checkboxes.
 
 1. **The obstacles**: the caller's contacts (the ground, the ellipsoid or a sphere, a still shape, a funnel), with Coulomb friction on how far a particle slid along them since `x0`.
 2. **Self-collision**: the pairs of the cloth closer than the thickness (`SelfCollision::Gather`) pushed apart a few times, the obstacles' contacts applied again after each time, so that a stack does not push its bottom layer into the ground, then Coulomb friction between the layers (`ApplyGatheredFriction`). The pushes and that friction can move a particle that was clear of an obstacle into it, so the obstacles' contacts are found again afterwards.
@@ -91,7 +91,7 @@ The **position-based** methods (PBD, XPBD, SBD, VBD, AVBD, PD, ESIC) run it in e
 
 The **force-based** methods (explicit and semi-implicit Euler, the Runge-Kutta methods, Verlet, implicit Euler, IMEX, corotated FEM) take many small substeps for stability, up to 156 a frame, and pushing positions apart once a frame after them tore a twisted ribbon (404 % to 1184 % stretch). Their self-collision is on the velocities instead, as Bridson, Fedkiw and Anderson (2002) made it for force-based integrators:
 
-1. At the step's start, `CollisionPass::GatherAhead` gathers the pairs that may come within the thickness over the step, on the straight paths that the velocities and gravity give.
+1. At the step's start, `CollisionPass::GatherAhead` gathers the pairs that may come within the thickness over the step, on the straight paths that the velocities and gravity give, and again every **gather every** substeps (8, and at least eight times a 1/60 s frame), on the paths over twice that. Gathered once a step, the pairs went stale over a hundred-odd substeps: the twisted ribbon's folds tightened into pairs nobody watched, and it crumpled. Gathered again, every force-based method keeps the ribbon a clean twisted rope; implicit Euler and corotated FEM also take 16 substeps in the contact scenes, as their contacts are outside their solves.
 2. After every substep, `ApplyVelocities` finds each gathered pair's closest points and normal again and stops its approach at the thickness: an inelastic impulse on its relative normal velocity (a pair already inside comes out over 20 ms, not over a number of substeps, which for an explicit method would be a kick of metres a second), Coulomb friction on its sliding, and its positions moved to match. The pairs are swept Jacobi-style, a particle in several pairs taking their average: one pair after another, two sheets meeting pushed each other's particles on and parted faster than they met.
 3. At the step's end, the pass without its self-collision stage runs the CCD on the step's motion as the fail-safe, and its correction goes into the velocities (Verlet: into its last positions).
 
@@ -105,6 +105,18 @@ Applied only after the solver, the passes cannot hold a stack of cloth. A layer 
 * **Friction between layers** (`ApplyGatheredFriction`): Coulomb's, with the depth of each pair as its normal force, applied in a few sweeps that share each pair's budget. Without it the top sheets slide off a stack; with too little sweeping the friction is too weak to hold them.
 
 The particles put back in the ten-sheet scene dropped to none. `demos/self_collision` steps this way: predict, gather, ten iterations of constraints + ground + obstacles + gathered pairs, friction, `Resolve()`, finish.
+
+### Predictive contacts (#34)
+
+PBD, XPBD and SBD project their constraints in iterations, and contacts applied only after them are undone by the next substep's iterations, or push the result apart afterwards. `CollisionPass::Predict(x0, x1)`, after the solver predicts x1, finds the obstacles' contacts and the cloth's pairs within twice the thickness; `Constrain()`, called from the solvers' `after_iteration` hook, keeps them in every iteration, one-sided (an obstacle's contact as the plane through its target: putting the particle at the target pinned it there for the step). `Apply()` afterwards pushes the pairs once more, applies the friction (the obstacles' with the depth the prediction had: the iterations kept the particles out, so the end positions have no depth left) and runs the CCD. A sheet falling at 1 m/s onto another comes to rest the thickness above it with nothing left for the CCD (`test_collision_pass`). The panel's **predictive** turns it off.
+
+### Untangling (#37)
+
+The CCD keeps a clean cloth clean, but a cloth already through itself (dragged through, a method that tore it, self-collision turned on late) stays tangled: the CCD needs a start free of intersections, and the self-collision's normals point the wrong way where it is not. `Untangle()` (`ccd.h`) is the global intersection analysis of Baraff, Witkin and Kass ("Untangling cloth", SIGGRAPH 2003): the edges that cross a triangle (`FindIntersections`) cut the cloth, the particles are flood-filled into regions that do not cross a cut edge, and in each piece every region but the largest has gone through. A crossing edge's end in such a region is moved back through the triangle to its other end's side, the thickness beyond it; where the intersection curve runs off the cloth's border, no region is enclosed and the shallower end goes back, the shorter way. One round a step; the cloth's constraints carry the rest of a region along. The collision pass untangles a step that starts tangled instead of running the self-collision and the CCD, until the cloth is free. A patch of a sheet pushed 3 cm through another (48 crossings) is free after 2 rounds; the border row pushed through (32 crossings) after 1.
+
+### Seeing it
+
+The Collision panel's **show** row draws what the pass does: the close pairs (yellow lines between each pair's closest points), each rigid impact zone of the last step that had one in its colour (its particles and edges), the untangling (the cut edges red, the regions that went through orange, the particles moved back white), the last two held a second, and one level of the BVH.
 
 ### Speed
 
@@ -141,18 +153,26 @@ In both apps, "still shape" in the Scene panel puts the table or the torus under
 | broad phase | `broad_phase.h` | `Bvh`, `BvhBroadPhase`, `HashBroadPhase` | `test_broad_phase`, `bench_broad_phase` |
 | CCD, self-collision | `ccd.h` | `vertexTriangleCcd`, `edgeEdgeCcd`, `SelfCollision` | `test_ccd`, `test_stability` |
 | meshes and fields | `mesh_collider.h` | `MeshCollider`, `SdfCollider` | `test_mesh_collider` |
+| impact zones, untangling | `ccd.h` | `SelfCollision.resolve`, `findIntersections`, `untangle` | `test_ccd`, `test_collision_pass` (`test_collision_pass.mjs`) |
+| the collision pass | `collision_pass.h` | `CollisionPass` | `test_collision_pass` |
+| contact scenes | `contact_scenes.h` | `contact_scenes.js` | `test_contact_scenes` |
 
 The web tests (`web/app/test_collision.mjs`, `test_stability.mjs`) run the same checks on the JavaScript. To see it all:
 
 * `demos/self_collision`: ten scenes (falling ribbon, spinning sphere, ten sheets, cloth on cloth, twisting ribbon, ribbon between two cylinders, ribbon sling, the ellipsoid, a table, a torus), also [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html); see the [[Gallery]]
 * the Collision panel and "still shape" in the [[OpenCloth App]], in C++ and [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html)
 
+## Intersection-free by construction
+
+The collision pass repairs what a step did. [[Incremental Potential Contact]] (IPC, #66) makes contact part of the step: a barrier on every contact in the energy that implicit Euler minimises, and a line search that never lets two pieces of cloth meet. It has no collision pass and is the reference the [[Contact Benchmarks]] compare against.
+
 ## Not yet
 
-Planned for 0.5 (see the [[Roadmap]]): predictive contacts, intersection-free contact (ESIC), rigid impact zones instead of putting particles back, and untangling cloth that is already tangled. The GPU methods still collide with the ellipsoid only; collision and self-collision in GLSL are planned for 0.6.
+PBD's cloth still slides off the benchmark's spinning sphere: friction inside its iterations needs the contacts' normal forces, which PBD does not have (XPBD's multipliers). The GPU methods still collide with the ellipsoid only; collision and self-collision in GLSL are planned for 0.6 (see the [[Roadmap]]).
 
 ## References
 
+* D. Baraff, A. Witkin and M. Kass, "Untangling cloth", SIGGRAPH 2003.
 * R. Bridson, R. Fedkiw and J. Anderson, "Robust treatment of collisions, contact and friction for cloth animation", SIGGRAPH 2002.
 * X. Provot, "Collision and self-collision handling in cloth model dedicated to design garments", Graphics Interface 1997.
 * M. Teschner et al., "Optimized spatial hashing for collision detection of deformable objects", VMV 2003; and "Collision detection for deformable objects", Eurographics STAR 2004.

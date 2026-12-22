@@ -1,4 +1,4 @@
-OpenCloth has seventeen CPU cloth methods and variants on one core, so they can be compared on the same scenes, with the same collision code and the same measurements. `bench_solvers` (`core/tests/bench_solvers.cpp`, #60) runs four comparisons and prints them as tables; `tools/plot_solver_comparison.py` draws two of them. In both apps the Timing window also has a **Stretch** tab next to the time per frame: the largest stretch of a warp or weft edge after every frame, and every method's mean side by side.
+OpenCloth has eighteen CPU cloth methods and variants on one core, so they can be compared on the same scenes, with the same collision code and the same measurements. `bench_solvers` (`core/tests/bench_solvers.cpp`, #60) runs four comparisons and prints them as tables; `tools/plot_solver_comparison.py` draws two of them. In both apps the Timing window also has a **Stretch** tab next to the time per frame: the largest stretch of a warp or weft edge after every frame, and every method's mean side by side.
 
 ```
 cmake -S core -B build-core -DOPENCLOTH_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
@@ -7,7 +7,7 @@ build-core/bench_solvers --csv out          # about 3 minutes; --quick for a sho
 python3 tools/plot_solver_comparison.py out   # out/comparison-accuracy.png, out/comparison-stretch.png
 ```
 
-The numbers below are from one run on a 2-core cloud machine (double precision, GCC, Release). Absolute times will differ on yours, but the ratios between methods hold.
+The numbers below are from one run on a 2-core cloud machine (double precision, GCC, Release). Absolute times will differ on yours, but the ratios between methods hold. Parts A and D were run again on 22 December 2026, for IPC (#66) and IMEX's filter, which now includes the springs' damping ([[IMEX Integration]]); that machine was about 30 % slower than the one of B, C and the plots, which are from the 0.45 run and have no IPC.
 
 ## A. The apps' defaults
 
@@ -15,28 +15,30 @@ Every CPU cloth method as the apps start it, on their scene: the 4 m cloth of 20
 
 | Method | ms per frame | Largest warp/weft stretch at the end | Kinetic energy at the end (J) |
 |---|---|---|---|
-| explicit Euler | 1.03 | 4.83 % | 0.000 |
-| midpoint (RK2) | 1.80 | 4.81 % | 0.000 |
-| Runge-Kutta (RK4) | 3.55 | 4.81 % | 0.000 |
-| semi-implicit Euler | 0.50 | 4.78 % | 0.000 |
-| Verlet | 0.53 | 4.54 % | 0.000 |
-| implicit Euler | 0.99 | 4.75 % | 0.059 |
-| IMEX | 0.66 | 4.81 % | 0.035 |
-| corotated FEM | 1.68 | 5.14 % | 0.001 |
-| PBD | 0.35 | 19.33 % | 0.000 |
-| XPBD | 0.95 | 4.86 % | 0.016 |
-| SBD | 1.22 | 31.55 % | 0.000 |
-| VBD | 3.54 | 4.66 % | 0.032 |
-| VBD (StVK) | 18.73 | 4.79 % | 0.010 |
-| AVBD | 5.36 | 0.40 % | 0.033 |
-| PD | 1.40 | 4.51 % | 0.019 |
-| PD (strain) | 2.83 | 6.07 % | 0.022 |
-| ESIC | 5.43 | 0.17 % | 0.060 |
+| explicit Euler | 1.33 | 4.83 % | 0.000 |
+| midpoint (RK2) | 2.53 | 4.81 % | 0.000 |
+| Runge-Kutta (RK4) | 4.70 | 4.81 % | 0.000 |
+| semi-implicit Euler | 0.67 | 4.78 % | 0.000 |
+| Verlet | 0.70 | 4.54 % | 0.000 |
+| implicit Euler | 1.25 | 4.75 % | 0.059 |
+| IMEX | 0.87 | 4.98 % | 0.013 |
+| corotated FEM | 1.91 | 5.14 % | 0.001 |
+| PBD | 0.48 | 19.33 % | 0.000 |
+| XPBD | 1.35 | 4.86 % | 0.016 |
+| SBD | 1.68 | 31.55 % | 0.000 |
+| VBD | 4.78 | 4.66 % | 0.032 |
+| VBD (StVK) | 26.99 | 4.79 % | 0.010 |
+| AVBD | 8.39 | 0.40 % | 0.033 |
+| PD | 2.03 | 4.51 % | 0.019 |
+| PD (strain) | 4.25 | 6.07 % | 0.022 |
+| ESIC | 7.94 | 0.17 % | 0.060 |
+| IPC | 13.78 | 4.92 % | 0.103 |
 
 * Every method settles (the cloth's initial energy is 157 J).
 * The methods on the mass-spring springs (ks 500/500/600 N/m) agree on the stretch, about 4.5 to 5 %: the springs set it, not the solver.
 * PBD and SBD at their default 10 iterations stretch the cloth 19 % and 32 %: position-based constraints are as stiff as their iterations make them (see C).
-* AVBD and ESIC hold the cloth inextensible, 0.4 % and 0.17 %, at about 5 ms a frame.
+* AVBD and ESIC hold the cloth inextensible, 0.4 % and 0.17 %, at about 8 ms a frame.
+* IPC ([[Incremental Potential Contact]]), on the same springs, stretches as they do (4.9 %) at 14 ms a frame, the price of its barrier on the ellipsoid and the ground and of its Newton iterations; it is built for contact, where the [[Contact Benchmarks]] compare it.
 
 ## B. Same springs, same equation
 
@@ -92,31 +94,33 @@ The hanging cloth at 10, 20 and 40 quads per side, the same 4 m and 200 g/m² (s
 
 | Method | 10 × 10 | 20 × 20 | 40 × 40 | 10 → 40 |
 |---|---|---|---|---|
-| explicit Euler | 0.23 | 0.90 | 4.76 | × 21 |
-| midpoint (RK2) | 0.41 | 1.64 | 8.73 | × 21 |
-| Runge-Kutta (RK4) | 0.88 | 3.37 | 17.9 | × 20 |
-| semi-implicit Euler | 0.12 | 0.51 | 2.28 | × 19 |
-| Verlet | 0.12 | 0.48 | 2.31 | × 19 |
-| implicit Euler | 0.15 | 0.95 | 8.19 | × 55 |
-| IMEX | 0.13 | 0.63 | 4.17 | × 32 |
-| corotated FEM | 0.27 | 1.34 | 8.20 | × 30 |
-| PBD | 0.08 | 0.38 | 1.51 | × 19 |
-| XPBD | 0.23 | 0.93 | 3.76 | × 16 |
-| SBD | 0.30 | 1.22 | 4.87 | × 16 |
-| VBD | 0.82 | 3.42 | 13.8 | × 17 |
-| VBD (StVK) | 4.69 | 18.5 | 73.8 | × 16 |
-| AVBD | 1.20 | 5.10 | 20.4 | × 17 |
-| PD | 0.28 | 1.41 | 9.70 | × 35 |
-| PD (strain) | 0.65 | 2.82 | 15.7 | × 24 |
-| ESIC | 0.57 | 5.50 | 207 | × 360 |
+| explicit Euler | 0.32 | 1.36 | 6.42 | × 20 |
+| midpoint (RK2) | 0.52 | 2.22 | 11.6 | × 22 |
+| Runge-Kutta (RK4) | 1.24 | 4.57 | 23.8 | × 19 |
+| semi-implicit Euler | 0.16 | 0.61 | 3.11 | × 19 |
+| Verlet | 0.17 | 0.67 | 3.18 | × 19 |
+| implicit Euler | 0.20 | 1.24 | 8.99 | × 45 |
+| IMEX | 0.19 | 0.89 | 6.20 | × 33 |
+| corotated FEM | 0.42 | 2.06 | 11.3 | × 27 |
+| PBD | 0.11 | 0.55 | 2.06 | × 19 |
+| XPBD | 0.32 | 1.30 | 5.67 | × 18 |
+| SBD | 0.41 | 1.67 | 7.03 | × 17 |
+| VBD | 1.13 | 4.86 | 18.8 | × 17 |
+| VBD (StVK) | 6.49 | 25.8 | 102 | × 16 |
+| AVBD | 1.72 | 7.29 | 28.7 | × 17 |
+| PD | 0.39 | 1.86 | 12.2 | × 31 |
+| PD (strain) | 0.87 | 3.83 | 20.1 | × 23 |
+| ESIC | 0.77 | 6.96 | 273 | × 354 |
+| IPC | 1.79 | 12.9 | 100.0 | × 56 |
 
 The 40 × 40 cloth has 16 times the particles of the 10 × 10 one.
 
-* **Linear in the particles:** PBD, XPBD, SBD, VBD and AVBD, whose iterations each touch every constraint once (about × 16).
+* **Linear in the particles:** PBD, XPBD, SBD, VBD and AVBD, whose iterations each touch every constraint once (× 17 to × 19).
 * **Explicit methods:** slightly worse (× 20), as the lighter particles need more substeps.
-* **Implicit Euler:** its conjugate gradients take more iterations on a finer cloth (× 55).
-* **The banded factorizations:** the bandwidth grows with the grid's side, so factoring costs rows × bandwidth² and a solve rows × bandwidth. PD and IMEX factor once and then pay for the solves (× 35 and × 32).
-* **ESIC** factors its matrix at every projection step (× 360). It is the cheapest inextensible cloth at 20 × 20 and the most expensive method at 40 × 40. A sparse factorization with a fill-reducing order, or conjugate gradients on its positive definite system, would scale better.
+* **Implicit Euler:** its conjugate gradients take more iterations on a finer cloth (× 45).
+* **The banded factorizations:** the bandwidth grows with the grid's side, so factoring costs rows × bandwidth² and a solve rows × bandwidth. PD and IMEX factor once and then pay for the solves (× 31 and × 33).
+* **IPC:** its conjugate gradients and its contact pairs both grow, and its Newton steps per frame with them (× 56).
+* **ESIC** factors its matrix at every projection step (× 354). It is the cheapest inextensible cloth at 20 × 20 and the most expensive method at 40 × 40. A sparse factorization with a fill-reducing order, or conjugate gradients on its positive definite system, would scale better.
 
 ## Choosing a method
 
@@ -131,4 +135,4 @@ The 40 × 40 cloth has 16 times the particles of the 10 × 10 one.
 
 The pages of each method explain why: [[Explicit Euler]], [[Semi-Implicit Euler]], [[Implicit Euler]], [[IMEX Integration]], [[Corotated FEM]], [[Verlet and PBD]], [[XPBD]], [[Strain Based Dynamics]], [[Vertex Block Descent]], [[Augmented Vertex Block Descent]], [[Projective Dynamics]] and [[Efficient Simulation of Inextensible Cloth]].
 
-_Last modified: 20 December 2026_
+_Last modified: 22 December 2026_

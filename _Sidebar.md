@@ -26,6 +26,7 @@
 * [[Augmented Vertex Block Descent]]
 * [[Projective Dynamics]]
 * [[Efficient Simulation of Inextensible Cloth]]
+* [[Incremental Potential Contact]]
 
 **GPU Implementations**
 * [[Verlet Integration on the GPU]]

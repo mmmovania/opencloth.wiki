@@ -6,7 +6,7 @@ What OpenCloth does, in pictures. Every picture is a program in the repository y
 
 ![The OpenCloth app: PBD with self-collision, with its panel and the timing plots](images/app-self-collision.jpg)
 
-The [[OpenCloth App]] (`app/`): every core method in one window. Here "PBD + self-collision", with its panel (thickness, resolve passes, broad phase, the BVH) and the timing plots that compare the methods.
+The [[OpenCloth App]] (`app/`): every core method in one window. Here "PBD + self-collision" (since 0.5: PBD with the Collision panel), with its panel (thickness, resolve passes, broad phase, the BVH) and the timing plots that compare the methods.
 
 ![The OpenCloth app in WebGL, with the BVH over the triangles shown](images/web-app.jpg)
 
