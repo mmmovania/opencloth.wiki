@@ -74,9 +74,28 @@ The contact's normal always points to the side the pair started on, which is fre
 `SelfCollision` (`opencloth/ccd.h`), on positions `x0` (the start of a step, free of intersections) and `x1` (where the solver put the particles):
 
 1. **Resolve passes.** Detect every pair meeting on the way or ending closer than the thickness, then apply the contacts a few times (`sweeps`, forwards then backwards, so that their order does not push the cloth one way). The broad phase runs once for all the passes.
-2. **The fail-safe.** Whatever still crosses goes back to its start, which is free of intersections, and again until nothing crosses. `frozen` says which particles went back.
+2. **Rigid impact zones** (#36, since 0.5; Provot 1997, Bridson, Fedkiw and Anderson 2002). The particles of each pair that still crosses are merged into a zone (union-find), and each zone moves over the step as one rigid body, from its start positions, with its particles' mean motion and the rotation of their angular momentum: a rigid zone cannot cross itself, and the momentum is kept. Zones that still cross another merge with it and move again, at most `zone_iterations` (20) times. A zone holding a pinned or held particle stays where it started. `impact_zones` turns them off.
+3. **The fail-safe.** Whatever still crosses goes back to its start, which is free of intersections, and again until nothing crosses. `frozen` says which particles went back. In the [[Contact Benchmarks]] the zones leave it nothing to do.
 
-The cloth can therefore never pass through itself. The stability tests check this after every step with `CountIntersections` (#48), and "PBD + self-collision" must have none.
+The cloth can therefore never pass through itself. The stability tests check this after every step with `CountIntersections` (#48), and PBD and XPBD with self-collision must have none.
+
+## One collision pass for every method
+
+`CollisionPass` (`opencloth/collision_pass.h`) puts the obstacles, self-collision and CCD into one pass that any integrator can run between where the particles were at a step's start (`x0`) and where it put them (`x`). The C++ app's **Collision** panel turns it on for every CPU method with two checkboxes, **self-collision** and **CCD**; the contact scenes ([[Contact Benchmarks]]) turn both on. It replaces "PBD + self-collision" and the methods' own self-collision checkboxes.
+
+1. **The obstacles**: the caller's contacts (the ground, the ellipsoid or a sphere, a still shape, a funnel), with Coulomb friction on how far a particle slid along them since `x0`.
+2. **Self-collision**: the pairs of the cloth closer than the thickness (`SelfCollision::Gather`) pushed apart a few times, the obstacles' contacts applied again after each time, so that a stack does not push its bottom layer into the ground, then Coulomb friction between the layers (`ApplyGatheredFriction`). The pushes and that friction can move a particle that was clear of an obstacle into it, so the obstacles' contacts are found again afterwards.
+3. **CCD**: the resolve passes, the impact zones and the fail-safe above on the motion from `x0` to `x`; the obstacles' contacts are also found along the paths (a mesh's triangle crossed in a step). If its pushes moved a particle into an obstacle, it goes back onto it and the motion is checked once more.
+
+The **position-based** methods (PBD, XPBD, SBD, VBD, AVBD, PD, ESIC) run it in every substep on the solver's end positions, before the velocities come from the positions (VBD without the obstacles' friction: its solve has its own). PBD, XPBD and SBD leave the ground to it, so that the ground has its friction: their own projections put a particle back on the ground without any. PBD and SBD take ten substeps in the contact scenes, so that the pass sees their motion in small steps.
+
+The **force-based** methods (explicit and semi-implicit Euler, the Runge-Kutta methods, Verlet, implicit Euler, IMEX, corotated FEM) take many small substeps for stability, up to 156 a frame, and pushing positions apart once a frame after them tore a twisted ribbon (404 % to 1184 % stretch). Their self-collision is on the velocities instead, as Bridson, Fedkiw and Anderson (2002) made it for force-based integrators:
+
+1. At the step's start, `CollisionPass::GatherAhead` gathers the pairs that may come within the thickness over the step, on the straight paths that the velocities and gravity give.
+2. After every substep, `ApplyVelocities` finds each gathered pair's closest points and normal again and stops its approach at the thickness: an inelastic impulse on its relative normal velocity (a pair already inside comes out over 20 ms, not over a number of substeps, which for an explicit method would be a kick of metres a second), Coulomb friction on its sliding, and its positions moved to match. The pairs are swept Jacobi-style, a particle in several pairs taking their average: one pair after another, two sheets meeting pushed each other's particles on and parted faster than they met.
+3. At the step's end, the pass without its self-collision stage runs the CCD on the step's motion as the fail-safe, and its correction goes into the velocities (Verlet: into its last positions).
+
+Their held particles (the twisted ribbon's ends) move in every substep too. In every method the thickness is at most a fifth of the cloth's spacing: on a ribbon of 2.5 cm quads, 1 cm made the flat cloth's neighbours count as close pairs.
 
 ### Stacking: contacts inside the iterations
 
@@ -126,7 +145,7 @@ In both apps, "still shape" in the Scene panel puts the table or the torus under
 The web tests (`web/app/test_collision.mjs`, `test_stability.mjs`) run the same checks on the JavaScript. To see it all:
 
 * `demos/self_collision`: ten scenes (falling ribbon, spinning sphere, ten sheets, cloth on cloth, twisting ribbon, ribbon between two cylinders, ribbon sling, the ellipsoid, a table, a torus), also [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html); see the [[Gallery]]
-* "PBD + self-collision" and "still shape" in the [[OpenCloth App]], in C++ and [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html)
+* the Collision panel and "still shape" in the [[OpenCloth App]], in C++ and [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html)
 
 ## Not yet
 
@@ -140,4 +159,4 @@ Planned for 0.5 (see the [[Roadmap]]): predictive contacts, intersection-free co
 * C. Ericson, *Real-Time Collision Detection*, Morgan Kaufmann 2005.
 * T. Möller and B. Trumbore, "Fast, minimum storage ray-triangle intersection", Journal of Graphics Tools 1997.
 
-_Last modified: 17 December 2026_
+_Last modified: 22 December 2026_

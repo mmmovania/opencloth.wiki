@@ -29,7 +29,7 @@ The constraints come from the shared energy layer (`opencloth/energy.h`):
 * **Springs.** `Init()` turns every spring of `MakeSprings()` into a distance constraint C = |xₐ − x_b| − rest (`EvalDistance`), with compliance 1/ks and damping −kd/ks. These are the same springs as the mass-spring methods use, edges and bending springs, so XPBD and they can be compared on the same material.
 * **Triangle bending** (optional, `AddTriangleBending()`): PBD's bending constraint (Kelager et al. 2010, `EvalBendingConstraint`) with a stiffness of its own, instead of the bending springs.
 * **The mouse**: a zero-length spring of the mouse's stiffness whose force is limited to its maximum, |λ|/h² ≤ max_force.
-* **The ground**, every iteration. The ellipsoid and the still shapes are handled on the predicted positions after the iterations, with Coulomb position friction (the scene's contact friction). **Self-collision**, if on, comes after them, as in PBD + self-collision (see [[PBD Self-Collision with CCD]]).
+* **The ground, the ellipsoid and the still shapes** on the predicted positions after the iterations, with Coulomb position friction, then self-collision and CCD if they are on: the collision pass every CPU method has ([[Collision]]). (Until 0.5 the ground was one of the iterations' constraints, which put a particle back on it without friction.)
 
 A step:
 
@@ -74,4 +74,4 @@ It runs on the cloth and on the soft body (the springs on the tetrahedra's edges
 3. M. Müller, B. Heidelberger, M. Hennix and J. Ratcliff, "Position Based Dynamics", J. of Visual Communication and Image Representation 18(2), 2007.
 4. J. Kelager, S. Niebe and K. Erleben, "A Triangle Bending Constraint Model for Position-Based Dynamics", VRIPHYS 2010.
 
-_Last modified: 17 December 2026_
+_Last modified: 22 December 2026_
