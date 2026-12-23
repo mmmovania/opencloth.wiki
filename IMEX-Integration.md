@@ -10,8 +10,8 @@ Linearising the spring forces gives a matrix H (the paper calls it the Hessian).
 
 $$
 \begin{array}{l@{\qquad\qquad}l}
-H[a][a] \mathrel{\text{-=}} k & H[b][b] \mathrel{\text{-=}} k \\[4pt]
-H[a][b] \mathrel{\text{+=}} k & H[b][a] \mathrel{\text{+=}} k
+H[a][a] \mathrel{{-}{=}} k & H[b][b] \mathrel{{-}{=}} k \cr
+H[a][b] \mathrel{{+}{=}} k & H[b][a] \mathrel{{+}{=}} k
 \end{array}
 $$
 
