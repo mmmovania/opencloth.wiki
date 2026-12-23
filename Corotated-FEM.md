@@ -70,8 +70,8 @@ The GPU version, after Rodriguez-Navarro and Susin (VRIPHYS 2006), is planned fo
 **Display > Elements** in both apps, shown when Corotated FEM is the method, is a debug view of the finite elements. `CorotatedFem::ElementStates` gives the following for each element:
 
 * its rotation $R$;
-* the size of its corotated strain, $\lambda \operatorname{tr}(\varepsilon) I + 2\mu \varepsilon$;
-* the von Mises stress of its linear stress $\lambda \operatorname{tr}(\boldsymbol{\varepsilon})\mathbf{I} + 2\mu\boldsymbol{\varepsilon}$ (plane stress for the membranes);
+* the size of its corotated strain, $\lambda \,\mathrm{tr}(\varepsilon) I + 2\mu \varepsilon$;
+* the von Mises stress of its linear stress $\lambda \,\mathrm{tr}(\boldsymbol{\varepsilon})\mathbf{I} + 2\mu\boldsymbol{\varepsilon}$ (plane stress for the membranes);
 * its plastic strain;
 * its volume (area) over its rest volume;
 * the angle it has turned from its rest orientation.
