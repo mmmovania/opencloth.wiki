@@ -77,20 +77,43 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * friction for cloth–object and cloth–cloth contact (#38): Coulomb position friction came in 0.3; the ground of every method and the force-based methods' cloth–cloth contact have it since the collision pass. PBD's cloth slid off the benchmark's spinning sphere not for want of friction but because of its velocity damping (the 0.1 demo's 0.98 a frame), which the contact scenes now leave out (done: 939° of the sphere's 1031°, as XPBD's). The position-based methods' layers on the spinning sphere slid off it as their friction counted no weight from the layers above; their friction now goes with the whole push of the constraints (done: XPBD, SBD, PD, ESIC 729° to 987°; PBD 239° to 743° with its iterations)
 * intersection-free contact methods (#66): incremental potential contact (Li et al. 2020) and its codimensional form for cloth and shells (C-IPC, Li et al. 2021) (done, see [[Incremental Potential Contact]]: lagged friction, spinning spheres, ellipsoids and meshes, the cloth's thickness)
 
-### 0.6: GPU
-GLSL first: it runs on every GPU and in the browser, and the existing GLSL methods (PBD, mass-spring Verlet, implicit Euler) already work that way. The fragment shaders only gather (each pixel writes its own result), so self-collision uses a sorted spatial hash, and the bounding volume hierarchy comes with CUDA.
+### 0.6: Every method on the GPU in GLSL
+GLSL first, for the widest reach: OpenGL 3.3 runs on Windows, Linux and macOS, and WebGL2 in every browser, and the GPU methods of 0.3 (PBD, mass-spring Verlet, implicit Euler) already work that way. Fragment shaders only gather: each pixel computes one particle and writes only its own result, with no atomics or shared memory. A method that needs to push its neighbours either has each particle gather what acts on it, or adds its pushes up by drawing them as points with additive blending into a float texture. Every GPU method is checked against a CPU twin on the core, as the 0.3 ones are, on the software renderer, and runs the contact scenes of 0.5.
 
-*GLSL (desktop and WebGL)*
-* collision with objects: analytic shapes, and meshes as a signed distance field baked into a 3D texture
-* self-collision: a spatial hash built by a bitonic sort, proximity contacts gathered per vertex, substeps and a displacement limit instead of full CCD, checked with `CountIntersections` on read-back
-* XPBD: per-colour passes, the multipliers in one texture per constraint direction, and a Jacobi option
-* Vertex Block Descent: one pass per colour, with the contacts of the self-collision as per-vertex terms
-* corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006)
-* descent methods on the GPU: Jacobi with Chebyshev acceleration for the elastic energies (Wang and Yang 2016)
+A feasibility study (23 December 2026) found every method through VBD and AVBD feasible in GLSL, and fast projection (ESIC), incremental potential contact, rigid impact zones and untangling feasible only at high risk: many passes, single precision, and contact sets that change every iteration. Those go to 0.65.
+
+*The building blocks (a spike before the rest; #74)*
+* scatter-add by additive blending into float textures, and what to do without `EXT_float_blend` in WebGL2
+* a bitonic sort on the GPU, the base of the spatial hash
+* signed distance fields in 3D textures, interpolated by hand in WebGL2, against the core's `SdfCollider`
+
+*Collision*
+* one GLSL obstacle module for every GPU method: the ground, the ellipsoid, capsules, the spinning sphere (with its surface's velocity), meshes as a signed distance field in a 3D texture; Coulomb friction on the whole push of the iterations, as the CPU methods' since 0.5; the held particles moved every substep (#75)
+* `OpenCloth_App --gpu-bench`: a GPU method through a contact scene, read back every frame, with `bench_solvers --part E`'s measures and the GPU timer (#75)
+* self-collision: a spatial hash built by a bitonic sort, vertex–triangle and edge–edge proximity gathered per particle (or added up by blending), friction between layers, substeps and a displacement limit in place of full CCD, checked with `CountIntersections` on read-back (#76)
+
+*Solvers (each with a CPU twin)*
+* explicit Euler, semi-implicit Euler and IMEX (its fixed filter by conjugate gradients) (#77)
+* XPBD (per-colour passes on the grid's nine colours, the multipliers in textures, a Jacobi option) and strain based dynamics (corrections per triangle, gathered per particle) (#78)
+* Vertex Block Descent and its augmented form: one pass per colour, a 3 x 3 Newton step per particle, the self-collision's contacts as per-particle terms (#79)
+* projective dynamics: the global step by Jacobi with Chebyshev acceleration (Wang 2015; Wang and Yang 2016), in place of the prefactored matrix (#80)
+* corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006) (#52)
+* meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81)
+* the contact scenes' rows for every GPU method in [[Contact Benchmarks]], with times from a desktop GPU
+
+### 0.65: GPU compute
+What GLSL cannot do well, with compute shaders: scatter writes, atomics and shared memory.
+
+*WebGPU (WGSL, native through Dawn or wgpu, and in the browser; #82)*
+* inextensible cloth by fast projection (ESIC) on the GPU
+* incremental potential contact on the GPU
+* CCD with rigid impact zones and untangling on the GPU (#83)
+* a linear BVH (Karras 2012) for collision and self-collision (#40)
 
 *CUDA and OpenCL*
 * the 0.1 Verlet demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) on the core: its CUDA and OpenCL halves (the GLSL half is `demos/spring_verlet_glsl`)
-* collision and self-collision: a linear BVH (Karras 2012) and CCD, checked against the CPU and GLSL results
+* CUDA XPBD and Vertex Block Descent, after the GLSL versions have settled the per-colour design (#41)
+* each checked against the CPU and GLSL results
 
 ### 0.7: Materials and stretch control
 * nonlinear membrane FEM: StVK, then Neo-Hookean
@@ -113,7 +136,6 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 * benchmark results for all methods in the wiki
 
 ## Later
-* CUDA XPBD and Vertex Block Descent, once the GLSL versions have settled the per-colour design
 * GPU methods on any triangle mesh, not only on a grid (neighbour lists in textures)
 * more collision primitives (boxes, convex hulls)
 * soft bodies with hexahedral FEM
