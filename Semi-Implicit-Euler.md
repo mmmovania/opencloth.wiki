@@ -1,10 +1,12 @@
 Semi-implicit Euler (also called symplectic Euler) is explicit Euler with one change: it updates the velocity first and moves the particles with the new velocity.
 
-```
-explicit Euler                 semi-implicit Euler
-x(t+h) = x(t) + h·v(t)         v(t+h) = v(t) + h·a(t)
-v(t+h) = v(t) + h·a(t)         x(t+h) = x(t) + h·v(t+h)
-```
+$$
+\begin{alignedat}{2}
+&\textbf{Explicit Euler} &\qquad\qquad &\textbf{Semi-implicit Euler} \\
+&x(t+h) = x(t) + h \cdot v(t) & &v(t+h) = v(t) + h \cdot a(t) \\
+&v(t+h) = v(t) + h \cdot a(t) & &x(t+h) = x(t) + h \cdot v(t+h)
+\end{alignedat}
+$$
 
 The cost is the same, but the behaviour is very different. Explicit Euler adds a little energy every step and needs damping to stay stable. Semi-implicit Euler keeps an undamped oscillation on a closed curve, so it needs no damping and takes far larger steps.
 
