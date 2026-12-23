@@ -11,7 +11,7 @@ x_{n+1} &= x_n + h. v_{n+1}
 \end{aligned}
 $$
 
-That is a nonlinear system. Baraff and Witkin linearise the forces once about the start of the step, with $K = \frac{\partial f}{\partial x}$ and $D =  \frac{\partial f}{\partial v}:
+That is a nonlinear system. Baraff and Witkin linearise the forces once about the start of the step, with $K = \frac{\partial f}{\partial x}$ and $D =  \frac{\partial f}{\partial v}$:
 
 $$
 (M - h D - h^2 K) v_{n+1} = M v_n + h f - h D v_n
