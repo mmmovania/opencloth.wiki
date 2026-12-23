@@ -61,7 +61,7 @@ xpbd.Finish(p, h);                  // v = (predicted - x) / h, x = predicted
 * **bending**: the bending springs, or PBD's triangle bending with its own k and β.
 * **The mouse**: ks and max force.
 * **The largest stretch** of the springs now.
-* **self-collision**: thickness and passes.
+* The **Collision** panel's self-collision, CCD and predictive contacts, shared by every CPU method ([[Collision]]).
 
 It runs on the cloth and on the soft body (the springs on the tetrahedra's edges), and takes the [[Wind]].
 
@@ -74,4 +74,4 @@ It runs on the cloth and on the soft body (the springs on the tetrahedra's edges
 3. M. Müller, B. Heidelberger, M. Hennix and J. Ratcliff, "Position Based Dynamics", J. of Visual Communication and Image Representation 18(2), 2007.
 4. J. Kelager, S. Niebe and K. Erleben, "A Triangle Bending Constraint Model for Position-Based Dynamics", VRIPHYS 2010.
 
-_Last modified: 22 December 2026_
+_Last modified: 23 December 2026_

@@ -93,7 +93,7 @@ vbd.Finish(p, h);                  // v = (positions − x) / h, x = positions
 * **substeps** (10) and **iterations** per substep (2).
 * **Chebyshev ρ** (0: off), the **initial guess** (adaptive), and whether the blocks are made **positive semidefinite**.
 * **contact stiffness** (10⁴ N/m) and the friction's **ε_v** (0.01 m/s).
-* **gravity**, the **mouse** (a zero-length spring limited to its max force) and **self-collision**.
+* **gravity** and the **mouse** (a zero-length spring limited to its max force); self-collision and CCD are the **Collision** panel's, shared by every CPU method ([[Collision]]). In the contact scenes the obstacles' contacts are its penalty energies, with friction relative to a spinning sphere's surface.
 * The panel shows the number of colours and the largest stretch. Display > Vertex colours (VBD) shows the colours.
 
 It takes the [[Wind]]. With the same substeps and iterations, a VBD step costs about three times an XPBD step: each particle gathers all its energies and solves a 3 × 3 system, where XPBD visits each constraint once.
@@ -107,4 +107,4 @@ It takes the [[Wind]]. With the same substeps and iterations, a VBD step costs a
 3. E. Sifakis and J. Barbič, "FEM Simulation of 3D Deformable Solids", SIGGRAPH 2012 course notes.
 4. M. Macklin, M. Müller and N. Chentanez, "XPBD: Position-Based Simulation of Compliant Constrained Dynamics", Motion in Games 2016.
 
-_Last modified: 19 December 2026_
+_Last modified: 23 December 2026_

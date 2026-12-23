@@ -168,7 +168,7 @@ The collision pass repairs what a step did. [[Incremental Potential Contact]] (I
 
 ## Not yet
 
-PBD's cloth still slides off the benchmark's spinning sphere: friction inside its iterations needs the contacts' normal forces, which PBD does not have (XPBD's multipliers). The GPU methods still collide with the ellipsoid only; collision and self-collision in GLSL are planned for 0.6 (see the [[Roadmap]]).
+The position-based methods' three layers slide off the benchmark's spinning sphere, where the force-based methods' wind round it (see [[Contact Benchmarks]]). The GPU methods still collide with the ellipsoid only; collision and self-collision in GLSL are planned for 0.6 (see the [[Roadmap]]).
 
 ## References
 

@@ -79,7 +79,7 @@ On the same springs, the two converge to the same step: `test_pd` checks it to 1
 * **material**: the mass-spring springs (ks), or strain constraints: the cloth's triangles (Young's modulus × thickness 1000 N/m, Poisson's ratio 0.3, μ from them) with the bending springs, or the soft body's tetrahedra (30 kPa, 0.33).
 * **substeps** (10) and **iterations** per substep (2), as XPBD and VBD.
 * **Chebyshev ρ** (0: off; with 2 iterations a step it never starts).
-* **gravity**, the **mouse** and **self-collision**.
+* **gravity** and the **mouse**; self-collision and CCD in the **Collision** panel ([[Collision]]).
 * The panel shows the matrix's size and bandwidth, how often it was factored, and the largest stretch.
 
 It takes the [[Wind]]. `demos/pd` is the cloth on the springs. M switches to strain constraints, Up and Down change the iterations, and C turns the Chebyshev acceleration on and off.
@@ -91,4 +91,4 @@ It takes the [[Wind]]. `demos/pd` is the cloth on the springs. M switches to str
 3. H. Wang, "A Chebyshev Semi-Iterative Approach for Accelerating Projective and Position-based Dynamics", ACM Transactions on Graphics 34(6), SIGGRAPH Asia 2015.
 4. A. H. Chen, Z. Liu, Y. Yang and C. Yuksel, "Vertex Block Descent", ACM Transactions on Graphics 43(4), SIGGRAPH 2024, article 116.
 
-_Last modified: 19 December 2026_
+_Last modified: 23 December 2026_

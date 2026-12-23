@@ -65,7 +65,7 @@ Defaults: α 0.9, β 10, γ 0.99, k_start 1 (× m/h²), k_max 10⁹. With α 0.5
 * **material**: the springs (with **inextensible**: the structural and shear springs hard), or StVK triangles and tetrahedra (as VBD's, with the contacts hard).
 * **substeps** (20) and **iterations** (2): a hard cloth needs its constraints met within the step, and small steps do that best. With 10 substeps of 2 iterations the inextensible cloth stretches about 1.5 %, with 20 about 0.6 %.
 * **α**, **β**, **γ** and **k start**.
-* Gravity, the mouse, self-collision and the vertex colours, as VBD's.
+* Gravity, the mouse and the vertex colours, as VBD's; self-collision and CCD in the **Collision** panel ([[Collision]]).
 
 `demos/avbd` is the inextensible cloth. I switches the springs back to 500 N/m, and Up and Down change the iterations. The title shows the largest stretch.
 
@@ -75,4 +75,4 @@ Defaults: α 0.9, β 10, γ 0.99, k_start 1 (× m/h²), k_max 10⁹. With α 0.5
 2. A. H. Chen, Z. Liu, Y. Yang and C. Yuksel, "Vertex Block Descent", ACM Transactions on Graphics 43(4), SIGGRAPH 2024, article 116.
 3. J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd edition, Springer 2006, chapter 17: the augmented Lagrangian method.
 
-_Last modified: 19 December 2026_
+_Last modified: 23 December 2026_

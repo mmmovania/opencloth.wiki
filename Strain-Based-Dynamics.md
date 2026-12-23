@@ -68,12 +68,12 @@ The stiffnesses are PBD's, 0 to 1 per step: how much of the error a step removes
 
 ## In the app
 
-* **iterations** (10) and **substeps** (1).
+* **iterations** (10) and **substeps** (1; ten in the contact scenes).
 * **A stiffness per mode**, from 0 to 1 per step:
   * cloth: stretch u (warp), stretch v (weft), shear uv, area and bending;
   * soft body: stretch x, y and z, shear xy, xz and yz, and volume.
 * **The two forms** as switches.
-* **PBD's damping, gravity and the mouse.**
+* **PBD's damping, gravity and the mouse.** In the contact scenes no velocity damping (only the rigid-motion damping), as PBD; self-collision, CCD and predictive contacts in the **Collision** panel ([[Collision]]).
 
 It takes the [[Wind]].
 
@@ -85,4 +85,4 @@ It takes the [[Wind]].
 2. M. M. Movania, "Simulating Soft Bodies Using Strain Based Dynamics", in E. Lengyel (ed.), *Game Engine Gems 3*, CRC Press 2016, chapter 12.
 3. M. Müller, B. Heidelberger, M. Hennix and J. Ratcliff, "Position Based Dynamics", J. of Visual Communication and Image Representation 18(2), 2007.
 
-_Last modified: 17 December 2026_
+_Last modified: 23 December 2026_

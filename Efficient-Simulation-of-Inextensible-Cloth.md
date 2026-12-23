@@ -82,7 +82,7 @@ The fast projection step solves the linearised constraints, so |C|² always fall
 * **substeps** (10) and the **permissible strain** (0.001, that is 0.1 %).
 * **projection steps** (at most 10 a step) and **halvings** (at most 3).
 * **shear and bending**: implicit Euler or explicit, with their **ks** and **kd** (500 and 600 N/m, −1).
-* **air drag**, **gravity**, the **mouse** and **self-collision**.
+* **air drag**, **gravity** and the **mouse**; self-collision and CCD in the **Collision** panel ([[Collision]]), run after each of its (possibly halved) steps.
 * The panel shows the largest strain, the projection steps per step, the halvings, and the matrix's size and bandwidth.
 * Display > **Constraint forces** colours the warp and the weft by force.
 
@@ -101,4 +101,4 @@ It takes the [[Wind]]. `demos/esic` runs the cloth over the ellipsoid:
 5. X. Provot, "Deformation Constraints in a Mass-Spring Model to Describe Rigid Cloth Behavior", Graphics Interface 1995 (iterative strain limiting, which fast projection replaces; see [[Strain Limiting]]).
 6. R. Bridson, R. Fedkiw and J. Anderson, "Robust Treatment of Collisions, Contact and Friction for Cloth Animation", SIGGRAPH 2002 (the velocity-filter view).
 
-_Last modified: 20 December 2026_
+_Last modified: 23 December 2026_

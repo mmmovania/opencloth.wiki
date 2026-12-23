@@ -27,7 +27,7 @@ So Verlet is an integration scheme, while PBD is an algorithm that can use Verle
 In OpenCloth:
 
 * **Verlet** is in the core as `IntegrateVerlet()` with `VerletVelocities()` (`opencloth/mass_spring.h`), followed by Provot's [[Strain Limiting]] on the positions only (`LimitStrainPositions()`); it is `demos/verlet` and the method "Verlet" of both [[OpenCloth App]]s, after the 0.1 demo `OpenCloth_Verlet`. Its GPU versions are on [[Verlet Integration on the GPU]] and [[Position-Based Cloth on the GPU]] (Jakobsen's Verlet with constraints, as Simon Green ran it in fragment shaders).
-* **PBD** is in the core as `PbdSolver` (`opencloth/pbd.h`): distance constraints and, by default, Kelager's triangle bending constraint, including the case where the triangle has folded over; velocity and centre-of-mass damping; the mouse as a constraint. It is `demos/pbd` and the method "PBD" of both apps, after the 0.1 demo `OpenCloth_PositionBasedDynamics`, and with self-collision "PBD + self-collision" (see [[PBD Self-Collision with CCD]]).
+* **PBD** is in the core as `PbdSolver` (`opencloth/pbd.h`): distance constraints and, by default, Kelager's triangle bending constraint, including the case where the triangle has folded over; velocity and centre-of-mass damping, per 1/60 s whatever the substeps; the mouse as a constraint. `InitSprings()` puts it on the mass-spring methods' and XPBD's springs instead, a distance constraint on each with the stiffness one XPBD iteration would have, w / (w + 1/(ks h²)), so its cloth is as soft as XPBD's. It is `demos/pbd` and the method "PBD" of both apps, after the 0.1 demo `OpenCloth_PositionBasedDynamics`; the Collision panel gives it self-collision, CCD and predictive contacts ([[Collision]]; the 0.1-era "PBD + self-collision" was this, see [[PBD Self-Collision with CCD]]). In the [[Contact Benchmarks]] it takes ten substeps, XPBD's springs and no velocity damping: the 0.1 demo's 0.98 a frame slowed its cloth turning with the spinning sphere more than the friction gave back, and it slid off.
 * Its successors in OpenCloth: [[XPBD]] (the stiffness no longer depends on the iterations), [[Strain Based Dynamics]] (constraints on the strain tensor) and, for an inextensible cloth, [[Efficient Simulation of Inextensible Cloth]] (the same distance constraints solved together by Newton's method instead of one at a time).
 
 Further reading:
@@ -35,4 +35,4 @@ Further reading:
 * T. Jakobsen, [Advanced Character Physics](http://www.gamasutra.com/resource_guide/20030121/jacobson_01.shtml), GDC 2001
 * M. Müller et al., [Position Based Dynamics](http://www.matthiasmueller.info/publications/posBasedDyn.pdf)
 
-_Last modified: 20 December 2026_
+_Last modified: 23 December 2026_
