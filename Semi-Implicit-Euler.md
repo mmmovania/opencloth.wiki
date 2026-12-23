@@ -78,4 +78,4 @@ Semi-implicit Euler is not unconditionally stable: very stiff springs or a very 
 * E. Hairer, C. Lubich and G. Wanner, *Geometric Numerical Integration*, Springer, 2nd edition 2006, chapter I (the symplectic Euler method)
 * A. Witkin and D. Baraff, *Physically Based Modeling*, SIGGRAPH 1997 course notes, available online, URL: https://www.cs.cmu.edu/~baraff/sigcourse/ (Accessed on 17 December 2026)
 
-_Last modified: 17 December 2026_
+_Last modified: 23 December 2026_
