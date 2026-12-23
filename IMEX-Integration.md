@@ -9,10 +9,10 @@ The first IMEX version in OpenCloth was fundamentally flawed (thanks to Saggita 
 Linearising the spring forces gives a matrix H (the paper calls it the Hessian). For every spring (a, b) with stiffness k:
 
 $$
-\begin{alignedat}{2}
-H[a][a] &\mathrel{-}= k &\qquad\qquad H[b][b] &\mathrel{-}= k \\
-H[a][b] &\mathrel{+}= k & H[b][a] &\mathrel{+}= k
-\end{alignedat}
+\begin{array}{l@{\qquad\qquad}l}
+H[a][a] \mathrel{\text{-=}} k & H[b][b] \mathrel{\text{-=}} k \\[4pt]
+H[a][b] \mathrel{\text{+=}} k & H[b][a] \mathrel{\text{+=}} k
+\end{array}
 $$
 
 H only has entries where particles are connected by a spring. Like the paper, OpenCloth stores one N×N matrix for the N particles, not a 3N×3N one, because the linearised spring force acts the same way in x, y and z.
