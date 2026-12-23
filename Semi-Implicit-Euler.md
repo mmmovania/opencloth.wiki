@@ -32,7 +32,7 @@ Storing the velocity is simpler when the velocity is needed: for damping, for fr
 
 ## Stability
 
-The stiffest mode of the cloth behaves like a damped spring, x″ = -d·x′ - w²·x, with d and w² the largest damping and stiffness rates of the springs per unit mass (`opencloth::MaxSpringRates`). One semi-implicit step maps (x, v) to
+The stiffest mode of the cloth behaves like a damped spring, $x'' = -d \cdot x' - \omega^2 \cdot x$, with $d$ and $\omega^2$ the largest damping and stiffness rates of the springs per unit mass (`opencloth::MaxSpringRates`). One semi-implicit step maps (x, v) to
 
 $$
 \begin{aligned}
@@ -55,13 +55,13 @@ $$
 (a - 2)^2 + b^2 \le 8, \quad a \le 0
 $$
 
-a region bounded by an arc of the circle of radius 2√2 round 2, and by the imaginary axis from -2i to 2i. Explicit Euler's region is the disk of radius 1 round -1, which touches the imaginary axis only at 0.
+a region bounded by an arc of the circle of radius $2\sqrt2$ round $2$, and by the imaginary axis from $-2\iota$ to $2\iota$. Explicit Euler's region is the disk of radius 1 round -1, which touches the imaginary axis only at 0.
 
 ![The stability plots of semi-implicit Euler in the OpenCloth app](images/semi-implicit-stability.jpg)
 
-"plots: stability" opens these plots in the app. On the left, the circle test of Witkin and Baraff's course notes (x′ = w·(-y, x)): explicit Euler (red) spirals out, semi-implicit Euler (purple) stays on a closed curve. Strictly, its points stay on an ellipse slightly tilted from the circle, and they leave it once h·w > 2. On the right, the regions: the cloth's stiffest mode at one substep (the white squares) is inside the purple region and outside the red disk.
+"plots: stability" opens these plots in the app. On the left, the circle test of Witkin and Baraff's course notes $\mathbf{x}' = \omega \cdot (-y, x)$: explicit Euler (red) spirals out, semi-implicit Euler (purple) stays on a closed curve. Strictly, its points stay on an ellipse slightly tilted from the circle, and they leave it once $h·\omega > 2$. On the right, the regions: the cloth's stiffest mode at one substep (the white squares) is inside the purple region and outside the red disk.
 
-For the default cloth (20 × 20 quads, 200 g/m², kd -0.25) the stiffest mode has d ≈ 480 /s and w ≈ 1021 rad/s. Semi-implicit Euler is stable from 12 substeps per 1/60 s, where explicit Euler with the same springs would need 39. "auto substeps" raises the substeps to the stable step, with a 5 % margin, when a finer or lighter cloth needs more.
+For the default cloth (20 × 20 quads, 200 g/m², kd -0.25) the stiffest mode has d ≈ 480 /s and $\omega ≈ 1021 rad/s$. Semi-implicit Euler is stable from 12 substeps per 1/60 s, where explicit Euler with the same springs would need 39. "auto substeps" raises the substeps to the stable step, with a 5 % margin, when a finer or lighter cloth needs more.
 
 Semi-implicit Euler is not unconditionally stable: very stiff springs or a very fine cloth still need small steps. For those, see implicit Euler in the [[OpenCloth App]] and [[Implicit Euler on the GPU]].
 
