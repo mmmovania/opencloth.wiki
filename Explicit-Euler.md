@@ -5,8 +5,10 @@ Explicit (forward) Euler is the simplest integrator: every quantity moves on wit
 The cloth is the mass-spring cloth: a spring on every structural and shear edge and between the ends of every bending triple, with stiffness ks and damping kd along the spring, plus gravity, air drag and the mouse spring (`MakeSprings()`, `ComputeForces()`). With f the force on a particle at the start of the step:
 
 $$
+\begin{gathered}
 x_{n+1} = x_n + h v_n \\
 v_{n+1} = v_n + h f(x_n, v_n) / m
+\end{gathered}
 $$
 
 Both updates use the old state, so the position moves with the old velocity. `IntegrateExplicitEuler()` does exactly this, in the 0.1 demo's order of operations, so the core gives the demo's positions to the last bit in float (`test_solvers`).
