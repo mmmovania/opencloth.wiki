@@ -101,19 +101,22 @@ A feasibility study (23 December 2026) found every method through VBD and AVBD f
 * meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81)
 * the contact scenes' rows for every GPU method in [[Contact Benchmarks]], with times from a desktop GPU
 
-### 0.65: GPU compute
-What GLSL cannot do well, with compute shaders: scatter writes, atomics and shared memory.
+### 0.65: Every method on GPU compute
+Every CPU method and the whole collision pass of 0.5 on compute shaders, which have what fragment shaders lack: scatter writes, atomics and shared memory. One code in WGSL runs natively (through Dawn or wgpu) and in the browser; CUDA covers NVIDIA desktops, with double precision for checking. Each method is checked against its CPU version and its 0.6 GLSL version, and runs the contact scenes.
 
-*WebGPU (WGSL, native through Dawn or wgpu, and in the browser; #82)*
-* inextensible cloth by fast projection (ESIC) on the GPU
-* incremental potential contact on the GPU
-* CCD with rigid impact zones and untangling on the GPU (#83)
-* a linear BVH (Karras 2012) for collision and self-collision (#40)
+*WebGPU (WGSL, native and in the browser; #82)*
+* the integrators: explicit Euler (midpoint, RK4), semi-implicit Euler, Verlet, implicit Euler (conjugate gradients), IMEX (#84)
+* the position-based methods: PBD, XPBD, strain based dynamics, with graph colouring on any mesh (#85)
+* the descent methods: Vertex Block Descent, its augmented form, projective dynamics (#86)
+* the finite elements: corotated FEM (cloth and tetrahedra) and meshless FEM (#87)
+* inextensible cloth by fast projection (ESIC): the constraints' sparse system by preconditioned conjugate gradients (#83)
+* incremental potential contact: the barrier's Newton steps, conjugate gradients and the CCD line search (#83)
+* the collision pass: a linear BVH (Karras 2012; #40), proximity, CCD with rigid impact zones, predictive contacts, untangling, velocity-level self-collision, friction (#83, #88)
 
 *CUDA and OpenCL*
-* the 0.1 Verlet demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) on the core: its CUDA and OpenCL halves (the GLSL half is `demos/spring_verlet_glsl`)
-* CUDA XPBD and Vertex Block Descent, after the GLSL versions have settled the per-colour design (#41)
-* each checked against the CPU and GLSL results
+* every CPU method and the collision pass in CUDA, in double and float, after the WebGPU versions (#41)
+* the 0.1 Verlet demo (`OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU`) on the core: its CUDA and OpenCL halves (the GLSL half is `demos/spring_verlet_glsl`) (#41)
+* each checked against the CPU, GLSL and WebGPU results; the [[Contact Benchmarks]] with every GPU version's rows
 
 ### 0.7: Materials and stretch control
 * nonlinear membrane FEM: StVK, then Neo-Hookean
