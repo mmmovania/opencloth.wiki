@@ -17,7 +17,7 @@ $$
 (M - h D - h^2 K) v_{n+1} = M v_n + h f - h D v_n
 $$
 
-and solve it with conjugate gradients. The core does it matrix-free: per spring it keeps one 3 × 3 block of K and one of D, and multiplies by the matrix spring by spring. A spring's K is minus its energy's Hessian, $k_s \left( n n^\top + \left(1 - \frac{\text{rest}}{\text{len}}\right)(I - n n^\top) \right)$, with the second term dropped under compression so that the matrix stays positive definite; D is $k_d \, n n^\top$. The mouse spring is implicit too. Pinned particles keep v = 0. CG starts from the current velocities and stops at a relative residual of 0.001, or after 50 iterations.
+and solve it with conjugate gradients. The core does it matrix-free: per spring it keeps one 3 × 3 block of K and one of D, and multiplies by the matrix spring by spring. A spring's K is minus its energy's Hessian, $k_s \left( n n^\top + \left(1 - restlen\right)(I - n n^\top) \right)$, with the second term dropped under compression so that the matrix stays positive definite; D is $k_d \, n n^\top$. The mouse spring is implicit too. Pinned particles keep v = 0. CG starts from the current velocities and stops at a relative residual of 0.001, or after 50 iterations.
 
 ## Large steps, and what they cost
 
