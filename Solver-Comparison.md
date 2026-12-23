@@ -7,7 +7,7 @@ build-core/bench_solvers --csv out          # about 3 minutes; --quick for a sho
 python3 tools/plot_solver_comparison.py out   # out/comparison-accuracy.png, out/comparison-stretch.png
 ```
 
-The numbers below are from one run on a 2-core cloud machine (double precision, GCC, Release). Absolute times will differ on yours, but the ratios between methods hold. Parts A and D were run again on 22 December 2026, for IPC (#66) and IMEX's filter, which now includes the springs' damping ([[IMEX Integration]]); that machine was about 30 % slower than the one of B, C and the plots, which are from the 0.45 run and have no IPC.
+The numbers below are from one run on a 2-core cloud machine (double precision, GCC, Release). Absolute times will differ on yours, but the ratios between methods hold. Parts A and D were run again on 22 December 2026, for IPC (#66) and IMEX's damping, now applied exactly per spring (its row of A on 23 December; [[IMEX Integration]]); that machine was about 30 % slower than the one of B, C and the plots, which are from the 0.45 run and have no IPC.
 
 ## A. The apps' defaults
 
@@ -21,7 +21,7 @@ Every CPU cloth method as the apps start it, on their scene: the 4 m cloth of 20
 | semi-implicit Euler | 0.67 | 4.78 % | 0.000 |
 | Verlet | 0.70 | 4.54 % | 0.000 |
 | implicit Euler | 1.25 | 4.75 % | 0.059 |
-| IMEX | 0.87 | 4.98 % | 0.013 |
+| IMEX | 0.87 | 4.77 % | 0.019 |
 | corotated FEM | 1.91 | 5.14 % | 0.001 |
 | PBD | 0.48 | 19.33 % | 0.000 |
 | XPBD | 1.35 | 4.86 % | 0.016 |
@@ -135,4 +135,4 @@ The 40 × 40 cloth has 16 times the particles of the 10 × 10 one.
 
 The pages of each method explain why: [[Explicit Euler]], [[Semi-Implicit Euler]], [[Implicit Euler]], [[IMEX Integration]], [[Corotated FEM]], [[Verlet and PBD]], [[XPBD]], [[Strain Based Dynamics]], [[Vertex Block Descent]], [[Augmented Vertex Block Descent]], [[Projective Dynamics]] and [[Efficient Simulation of Inextensible Cloth]].
 
-_Last modified: 22 December 2026_
+_Last modified: 23 December 2026_

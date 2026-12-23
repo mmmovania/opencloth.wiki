@@ -28,7 +28,7 @@ The cloth is 200 g/m², 20 quads per side (the apps' default), and keeps 2 cm of
 Every method runs as the app runs it, with the app's defaults and its [[Collision]] pass on, as the scenes turn it on: self-collision (thickness 1 cm, at most a fifth of the cloth's spacing; friction 0.3 between layers) and CCD (2 resolve passes, then rigid impact zones, then the fail-safe).
 
 * The **position-based** methods (PBD, XPBD, SBD, VBD, AVBD, PD, ESIC) run it in every substep on their end positions; PBD, XPBD and SBD with predictive contacts (#34), kept inside their iterations. PBD and SBD take ten substeps here (one a frame in the 0.1 scene), and PBD runs on XPBD's springs, as soft as XPBD's cloth.
-* The **force-based** ones (explicit, midpoint, RK4, semi-implicit, Verlet, implicit, IMEX, corotated FEM) keep their layers apart with impulses on the velocities in every substep (Bridson et al. 2002), the close pairs gathered again every 8 substeps, and run the CCD once a frame on the frame's motion. Implicit Euler and corotated FEM take 16 substeps here (their contacts are outside their solves); IMEX filters the springs' damping too and has no angular momentum correction here ([[IMEX Integration]]).
+* The **force-based** ones (explicit, midpoint, RK4, semi-implicit, Verlet, implicit, IMEX, corotated FEM) keep their layers apart with impulses on the velocities in every substep (Bridson et al. 2002), the close pairs gathered again every 8 substeps, and run the CCD once a frame on the frame's motion. Implicit Euler, corotated FEM and IMEX take 16 substeps here (their contacts are outside their solves; IMEX's filter needs them with light particles); IMEX applies the springs' damping exactly per spring and has no angular momentum correction here ([[IMEX Integration]]).
 * **IPC** ([[Incremental Potential Contact]]) has no collision pass: its barrier and line search keep the cloth apart, 2 substeps.
 
 The held particles of the ribbon are moved within each substep (`ContactScene::HoldAt`), so that the collision detection sees their motion.
@@ -47,7 +47,7 @@ The numbers below are from one run on 22 December 2026 on a 2-core cloud machine
 | semi-implicit Euler | 0 | 0 | 0 | 0 |
 | Verlet | 0 | 0 | 0 | 0 |
 | implicit Euler | 0 | 0 | 0 | 0 |
-| IMEX | 0 | 0 | 3367 | 0 |
+| IMEX | 0 | 0 | 0 | 0 |
 | corotated FEM | 0 | 0 | 0 | 0 |
 | PBD | 0 | 0 | 0 | 0 |
 | XPBD | 0 | 0 | 0 | 0 |
@@ -60,7 +60,7 @@ The numbers below are from one run on 22 December 2026 on a 2-core cloud machine
 | ESIC | 0 | 0 | 0 | 0 |
 | IPC | 0 | 0 | 0 | 0 |
 
-Before the collision pass, the eight force-based methods and SBD had no self-collision in these scenes, and their cloth passed through itself in every scene: up to 3138 crossings on the rotating sphere, 5805 in the layers, 39011 for SBD in the funnel. Before the force-based methods gathered their close pairs again within the frame, implicit Euler's twist needed 372 particles in zones and corotated FEM's 26; now none do. IMEX is the one that still leans on the zones, in the twist (see below).
+Before the collision pass, the eight force-based methods and SBD had no self-collision in these scenes, and their cloth passed through itself in every scene: up to 3138 crossings on the rotating sphere, 5805 in the layers, 39011 for SBD in the funnel. Before the force-based methods gathered their close pairs again within the frame, implicit Euler's twist needed 372 particles in zones and corotated FEM's 26; now none do. IMEX's twist, in this run 3367 particles in zones, needs none since its fix of 23 December (below).
 
 ## Time and stretch
 
@@ -74,7 +74,7 @@ The time per 1/60 s frame and the largest stretch of a warp or weft edge at the 
 | semi-implicit Euler | 11.3 ms, 1.5 % | 11.7 ms, 1.3 % | 49.1 ms, 7.7 % | 39.3 ms, 0.6 % |
 | Verlet | 11.2 ms, 1.6 % | 11.2 ms, 1.3 % | 50.7 ms, 8.1 % | 39.5 ms, 0.5 % |
 | implicit Euler | 15.6 ms, 1.8 % | 15.0 ms, 2.0 % | 29.6 ms, 13.4 % | 49.4 ms, 3.9 % |
-| IMEX | 12.2 ms, 4.4 % | 12.4 ms, 4.9 % | 24.9 ms, 14.0 % | 17.5 ms, 5.2 % |
+| IMEX | 9.6 ms, 1.6 % | 10.1 ms, 1.7 % | 19.2 ms, 10.6 % | 27.0 ms, 2.3 % |
 | corotated FEM | 21.4 ms, 3.4 % | 19.7 ms, 1.9 % | 29.5 ms, 13.1 % | 50.6 ms, 5.2 % |
 | PBD | 29.8 ms, 1.7 % | 38.2 ms, 0.6 % | 43.3 ms, 11.7 % | 70.2 ms, 0.3 % |
 | XPBD | 26.9 ms, 1.2 % | 26.1 ms, 1.3 % | 40.6 ms, 14.2 % | 47.3 ms, 0.0 % |
@@ -87,8 +87,8 @@ The time per 1/60 s frame and the largest stretch of a warp or weft edge at the 
 | ESIC | 32.5 ms, 0.1 % | 32.0 ms, 0.2 % | 2642 ms, 25.5 % | 48.4 ms, 0.0 % |
 | IPC | 16.9 ms, 1.1 % | 67.7 ms, 3.0 % | 40.9 ms, 7.1 % | 24.5 ms, 0.0 % |
 
-* **The twisted ribbon stays a twisted rope.** Every force-based method now keeps it within 8 % (explicit, midpoint, RK4, semi-implicit, Verlet) or 13 to 14 % (implicit Euler, corotated FEM, IMEX); in the last run implicit Euler ended it 69 % stretched, corotated FEM 74 %, and explicit Euler and IMEX blew up. What changed: the close pairs gathered again every 8 substeps (once a frame they went stale over a hundred-odd substeps, and the tightening twist crumpled), 16 substeps for implicit Euler and corotated FEM, and IMEX's two fixes ([[IMEX Integration]]). IPC, with no collision pass at all, ends it at 7.1 %, at 41 ms a frame.
-* **IPC costs about what the force-based methods do with the collision pass**: 17 ms on the drape (they take 11 to 21), 24 ms on the funnel (only IMEX is cheaper there), but 68 ms on the rotating sphere, second only to SBD: its friction contacts with the spinning sphere take more Newton iterations.
+* **The twisted ribbon stays a twisted rope.** Every force-based method now keeps it within 8 % (explicit, midpoint, RK4, semi-implicit, Verlet) or 11 to 13 % (IMEX, corotated FEM, implicit Euler); in the last run implicit Euler ended it 69 % stretched, corotated FEM 74 %, and explicit Euler and IMEX blew up. What changed: the close pairs gathered again every 8 substeps (once a frame they went stale over a hundred-odd substeps, and the tightening twist crumpled), 16 substeps for implicit Euler and corotated FEM, and IMEX's fixes ([[IMEX Integration]]). IPC, with no collision pass at all, ends it at 7.1 %, at 41 ms a frame.
+* **IPC costs about what the force-based methods do with the collision pass**: 17 ms on the drape (they take 11 to 21), 24 ms on the funnel (the cheapest there), but 68 ms on the rotating sphere, second only to SBD: its friction contacts with the spinning sphere take more Newton iterations.
 * **The collision pass costs more than the solvers.** Semi-implicit Euler takes 11 ms a frame on the drape with it, XPBD 27 ms (about 1 ms on the solver comparison's scene without it, [[Solver Comparison]]).
 * **A rigid impact zone can stretch the cloth round it.** The zone moves as one body and its neighbours outside it do not follow: VBD (StVK) and PD (strain), whose zones took the twist's crossings, end it 89 % and 79 % stretched.
 * **ESIC takes 2.6 s a frame on the twisted ribbon.** Its warp and weft edges cannot stretch, and with the ends turned half a turn apart where they are, an edge from corner to corner would need 3 % more length (√(1 + 0.25²) m): its projection does not converge, so it takes its steps again in halves. This is the one scene that asks the impossible of an inextensible cloth.
@@ -105,7 +105,7 @@ The deepest any particle went into the ground, a sphere or the funnel (and in wh
 | semi-implicit Euler | 0.0 cm | 1004° | 100 % |
 | Verlet | 0.0 cm | 1002° | 100 % |
 | implicit Euler | 0.1 cm | 1028° | 100 % |
-| IMEX | 0.0 cm | 1021° | 0 % |
+| IMEX | 0.1 cm | 1028° | 100 % |
 | corotated FEM | 0.1 cm | 1003° | 100 % |
 | PBD | 0.0 cm | 285° | 100 % |
 | XPBD | 0.1 cm | 944° | 100 % |
@@ -121,8 +121,7 @@ The deepest any particle went into the ground, a sphere or the funnel (and in wh
 
 * **The cloth stays out of the obstacles**: at most 0.2 cm in, but VBD (StVK)'s 1.8 cm in the funnel.
 * **The spinning sphere winds the cloth round it** for every method but PBD, SBD and PD (strain): IPC's corners turn with it all the way (1031°), the others' 944° to 1030°. PBD's and SBD's now turn 285° and 252° (28° and 2° in the last run): predictive contacts keep their obstacles' contacts inside the iterations, and the damping is per 1/60 s, so ten substeps no longer damp ten times as much. Their friction is still applied after the iterations; inside them it held the hem as if glued (reverted), and real friction there needs the contacts' normal forces, which PBD does not have.
-* **IMEX does not get through the funnel**: none of its cloth reaches the neck in 7 s (all of it did in the last run). Its filter now includes the springs' damping, and the filter is the rest shape's, the same in every direction, so it damps the cloth's sliding and folding as well as its stretching: the light cloth (0.5 g particles) crumples slowly and stays in the cone. The same limit that crumples its twist; see [[IMEX Integration]].
-* **All the other methods' cloth gets through the funnel.**
+* **Every method's cloth gets through the funnel.** IMEX's did not in this run's first pass (0 %): its cloth stood in the cone stiff as a card. Its filter treats folding like stretching, and with the scene's light particles at eight substeps it smoothed the folding away; the damping it then had in the filter, the same in every direction, held it too. With the damping applied exactly per spring and 16 substeps (23 December, the IMEX rows above), all of it gets through. See [[IMEX Integration]].
 
 ## Layers
 
@@ -130,6 +129,6 @@ Scene 5 (three layers, about 45 minutes of the run) was not run again (`--skip-s
 
 ## What comes next
 
-0.5 has its pieces in both apps ([[Roadmap]]): rigid impact zones (#36), predictive contacts (#34), untangling (#37), the regathered velocity-level self-collision and incremental potential contact (#66). Left: PBD's friction on the spinning sphere (#38), IMEX in the funnel, and the layers to run again.
+0.5 has its pieces in both apps ([[Roadmap]]): rigid impact zones (#36), predictive contacts (#34), untangling (#37), the regathered velocity-level self-collision and incremental potential contact (#66). Left: PBD's friction on the spinning sphere (#38), and the layers to run again.
 
-_Last modified: 22 December 2026_
+_Last modified: 23 December 2026_
