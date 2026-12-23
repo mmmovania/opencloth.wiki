@@ -107,11 +107,11 @@ The deepest any particle went into the ground, a sphere or the funnel (and in wh
 | implicit Euler | 0.1 cm | 1028° | 100 % |
 | IMEX | 0.1 cm | 1028° | 100 % |
 | corotated FEM | 0.1 cm | 1003° | 100 % |
-| PBD | 0.0 cm | 939° | 100 % |
+| PBD | 0.0 cm | 1031° | 100 % |
 | XPBD | 0.1 cm | 944° | 100 % |
-| SBD | 0.0 cm | 367° | 100 % |
+| SBD | 0.0 cm | 1031° | 100 % |
 | VBD | 0.0 cm | 1029° | 100 % |
-| VBD (StVK) | 1.8 cm (funnel) | 1026° | 100 % |
+| VBD (StVK) | 2.7 cm (funnel) | 1026° | 100 % |
 | AVBD | 0.0 cm | 1027° | 100 % |
 | PD | 0.1 cm | 1030° | 100 % |
 | PD (strain) | 0.1 cm | 27° | 100 % |
@@ -120,12 +120,12 @@ The deepest any particle went into the ground, a sphere or the funnel (and in wh
 
 
 * **The cloth stays out of the obstacles**: at most 0.2 cm in, but VBD (StVK)'s 1.8 cm in the funnel.
-* **The spinning sphere winds the cloth round it** for every method but SBD and PD (strain): IPC's corners turn with it all the way (1031°), the others' 939° to 1030°. PBD's turned 28° in the last run and 285° with predictive contacts and its damping per 1/60 s; the rest was its velocity damping, the 0.1 demo's 0.98 a frame, which slowed the cloth turning with the sphere more than the friction gave back. Without it in the contact scenes (#38; Müller et al.'s damping towards the rigid motion stays) PBD's cloth turns 939°, as XPBD's (944°); friction inside the iterations was not needed (tried, it held the hem as if glued). SBD, which shares PBD's damping, turns 367° (252° with it): its inextensible cloth's hem catches on the ground or not, and between 320° and 850° depending on its iterations.
+* **The spinning sphere winds the cloth round it** for every method but PD (strain): IPC's, PBD's and SBD's corners turn with it all the way (1031°), the others' 944° to 1030°. PBD's turned 28° in the last run and 285° with predictive contacts and its damping per 1/60 s; the rest was its velocity damping, the 0.1 demo's 0.98 a frame, which slowed the cloth turning with the sphere more than the friction gave back. Without it in the contact scenes (#38; Müller et al.'s damping towards the rigid motion stays) PBD's cloth turns 939°, as XPBD's (944°); friction inside the iterations was not needed (tried, it held the hem as if glued). SBD, which shares PBD's damping, turns 367° (252° with it): its inextensible cloth's hem catches on the ground or not, and between 320° and 850° depending on its iterations.
 * **Every method's cloth gets through the funnel.** IMEX's did not in this run's first pass (0 %): its cloth stood in the cone stiff as a card. Its filter treats folding like stretching, and with the scene's light particles at eight substeps it smoothed the folding away; the damping it then had in the filter, the same in every direction, held it too. With the damping applied exactly per spring and 16 substeps (23 December, the IMEX rows above), all of it gets through. See [[IMEX Integration]].
 
 ## Layers
 
-Three 2 m cloths, each turned 15° from the one below, on the spinning sphere of scene 2 (8 s; run on 23 December 2026, after the fixes above, with PBD's and SBD's damping of #38):
+Three 2 m cloths, each turned 15° from the one below, on the spinning sphere of scene 2 (8 s; run on 23 December 2026, after the fixes above, with PBD's and SBD's damping of #38; the position-based methods' rows again after their friction fix below, with the times of the first run):
 
 | Method | ms per frame | Largest stretch | Deepest into the sphere or ground | Corners turned (of 1031°) |
 |---|---|---|---|---|
@@ -137,24 +137,24 @@ Three 2 m cloths, each turned 15° from the one below, on the spinning sphere of
 | implicit Euler | 142 | 5.0 % | 0.0 cm | 997° |
 | IMEX | 124 | 4.7 % | 0.1 cm | 1025° |
 | corotated FEM | 155 | 3.7 % | 0.0 cm | 954° |
-| PBD | 242 | 1.2 % | 0.0 cm | -22° |
-| XPBD | 282 | 0.4 % | 0.1 cm | 24° |
-| SBD | 253 | 3.3 % | 0.0 cm | -2° |
+| PBD | 242 | 1.9 % | 0.0 cm | 239° |
+| XPBD | 282 | 2.4 % | 0.0 cm | 952° |
+| SBD | 253 | 2.4 % | 0.0 cm | 729° |
 | VBD | 324 | 2.1 % | 0.1 cm | 713° |
 | VBD (StVK) | 479 | 4.9 % | 0.0 cm | 1001° |
 | AVBD | 458 | 0.1 % | 0.0 cm | 563° |
-| PD | 344 | 1.7 % | 0.2 cm | -14° |
-| PD (strain) | 392 | 4.0 % | 0.7 cm | 2° |
-| ESIC | 299 | 0.0 % | 0.1 cm | -30° |
+| PD | 344 | 1.7 % | 0.0 cm | 987° |
+| PD (strain) | 392 | 4.8 % | 0.0 cm | 984° |
+| ESIC | 299 | 1.0 % | 0.0 cm | 974° |
 | IPC | 729 | 7.4 % | 0.0 cm | 1010° |
 
 * **No method's layers pass through each other or themselves**, at any frame, and no particle ends in an impact zone.
 * **The force-based methods, VBD (StVK) and IPC wind all three layers round the sphere together** (940° to 1025°); VBD and AVBD part of the way (713° and 563°).
-* **The other position-based methods' layers slide off the sphere** (PBD, XPBD, SBD, PD, PD (strain), ESIC: −30° to 24°), where on a single cloth (scene 2) all but SBD and PD (strain) turn 939° to 1030°. Their friction with the sphere goes with how far a particle was inside it before their iterations; the weight of the layers above, which pushes the lowest layer onto the sphere during the self-collision, adds none. Counting that push as friction too turns PBD's layers 58° instead of −22°: part of the cause, not all of it. Still to do (#38).
+* **The position-based methods' layers slid off the sphere in the first run** (PBD, XPBD, SBD, PD, PD (strain), ESIC: −30° to 24°). Their friction with the sphere went with how far a particle was inside it before their iterations, and between the layers with how far a pair was inside the thickness: the weight of the layers above, which presses the lower ones together and onto the sphere through the iterations' and the self-collision's pushes, added none. Müller et al.'s PBD paper leaves friction to the velocity update, "according to friction and restitution coefficients"; the normal force of position-based friction is the whole push of the constraint (as in Macklin et al. 2014). Counting it, the pushes out of the sphere over the iterations and those of the self-collision, and each pair's pushes apart up to a thickness (more is a fold crushed in the funnel's neck, which held VBD (StVK)'s cloth above it), the layers wind round: XPBD 952°, PD 987°, PD (strain) 984°, ESIC 974°, SBD 729°. PBD's turn 239°, and between 239° and 743° with its iterations: its cloth on the sphere is on the edge of sliding. The fix also turned SBD's single cloth (scene 2) 1031° instead of 367°, and PBD's 1031° instead of 939°.
 * **The layers cost the most**: 124 to 167 ms a frame for the force-based methods, 240 to 480 for the position-based ones, 729 for IPC (1323 particles, three times scene 2's).
 
 ## What comes next
 
-0.5 has its pieces in both apps ([[Roadmap]]): rigid impact zones (#36), predictive contacts (#34), untangling (#37), the regathered velocity-level self-collision and incremental potential contact (#66). Left: the position-based methods' layers on the spinning sphere (above).
+0.5 has its pieces in both apps ([[Roadmap]]): rigid impact zones (#36), predictive contacts (#34), untangling (#37), the regathered velocity-level self-collision and incremental potential contact (#66). Left: PBD's layers, which turn between 239° and 743° with its iterations (above).
 
 _Last modified: 23 December 2026_

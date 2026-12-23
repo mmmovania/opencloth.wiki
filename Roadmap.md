@@ -74,7 +74,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * untangling an already tangled cloth (#37; Baraff, Witkin and Kass 2003) (done, see [[Collision]])
 * the force-based methods' self-collision on the velocities (Bridson et al. 2002), the close pairs gathered again every few substeps, so that a tightening twist stays clean (done)
 * the collision pass, the contact scenes and IPC in the browser (done)
-* friction for cloth–object and cloth–cloth contact (#38): Coulomb position friction came in 0.3; the ground of every method and the force-based methods' cloth–cloth contact have it since the collision pass. PBD's cloth slid off the benchmark's spinning sphere not for want of friction but because of its velocity damping (the 0.1 demo's 0.98 a frame), which the contact scenes now leave out (done: 939° of the sphere's 1031°, as XPBD's). Still to do: the position-based methods' layers on the spinning sphere, which slide off it while the force-based methods' wind round it
+* friction for cloth–object and cloth–cloth contact (#38): Coulomb position friction came in 0.3; the ground of every method and the force-based methods' cloth–cloth contact have it since the collision pass. PBD's cloth slid off the benchmark's spinning sphere not for want of friction but because of its velocity damping (the 0.1 demo's 0.98 a frame), which the contact scenes now leave out (done: 939° of the sphere's 1031°, as XPBD's). The position-based methods' layers on the spinning sphere slid off it as their friction counted no weight from the layers above; their friction now goes with the whole push of the constraints (done: XPBD, SBD, PD, ESIC 729° to 987°; PBD 239° to 743° with its iterations)
 * intersection-free contact methods (#66): incremental potential contact (Li et al. 2020) and its codimensional form for cloth and shells (C-IPC, Li et al. 2021) (done, see [[Incremental Potential Contact]]: lagged friction, spinning spheres, ellipsoids and meshes, the cloth's thickness)
 
 ### 0.6: GPU
@@ -120,4 +120,4 @@ GLSL first: it runs on every GPU and in the browser, and the existing GLSL metho
 
 Not planned for now: adaptive remeshing (ARCSim, Narain, Samii and O'Brien 2012) and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), asynchronous contact mechanics (Harmon et al. 2009), variational integrators beyond those OpenCloth has (Verlet and semi-implicit Euler are variational; Kharevych et al. 2006), shell FEM after Green and Naghdi, yarn-level cloth (Kaldor, James and Marschner 2008; Cirio et al. 2014), and SOCP-based PBD. They may come back once the methods above are in.
 
-_Last modified: 22 December 2026_
+_Last modified: 23 December 2026_

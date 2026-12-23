@@ -102,9 +102,11 @@ Their held particles (the twisted ribbon's ends) move in every substep too. In e
 Applied only after the solver, the passes cannot hold a stack of cloth. A layer resting on another is pushed down again by gravity and the constraints every step, the stack sinks into itself, and the fail-safe freezes particles in mid-air. In the ten-sheet scene this put back 42 000 particles. Two changes fixed it:
 
 * **Gathered pairs.** After predicting, `Gather(x0, x1, margin)` finds the pairs closer than twice the thickness once a substep. `ApplyGathered()` keeps them apart inside PBD's iterations, together with the constraints, the ground and the obstacles, so that the solver finds positions where all of them hold.
-* **Friction between layers** (`ApplyGatheredFriction`): Coulomb's, with the depth of each pair as its normal force, applied in a few sweeps that share each pair's budget. Without it the top sheets slide off a stack; with too little sweeping the friction is too weak to hold them.
+* **Friction between layers** (`ApplyGatheredFriction`): Coulomb's, with the deeper of each pair's depth and all `ApplyGathered()`'s pushes on it since `Gather()` (up to a thickness) as its normal force, applied in a few sweeps that share each pair's budget. Without it the top sheets slide off a stack; with too little sweeping the friction is too weak to hold them.
 
 The particles put back in the ten-sheet scene dropped to none. `demos/self_collision` steps this way: predict, gather, ten iterations of constraints + ground + obstacles + gathered pairs, friction, `Resolve()`, finish.
+
+**The normal force of the friction (23 December 2026).** A particle's friction with an obstacle goes with the deepest of how far the prediction took it inside, all the pushes out of it over the iterations (`Constrain()`), and the obstacles' pushes during the self-collision. A pair's goes with the deeper of its depth and its pushes apart, those up to a thickness. Counted from the depth alone, a stack's lower layers got none of the weight above them, and slid off the spinning sphere.
 
 ### Predictive contacts (#34)
 
@@ -168,7 +170,7 @@ The collision pass repairs what a step did. [[Incremental Potential Contact]] (I
 
 ## Not yet
 
-The position-based methods' three layers slide off the benchmark's spinning sphere, where the force-based methods' wind round it (see [[Contact Benchmarks]]). The GPU methods still collide with the ellipsoid only; collision and self-collision in GLSL are planned for 0.6 (see the [[Roadmap]]).
+PBD's three layers on the benchmark's spinning sphere turn 239° to 743° with its iterations, the other methods' 563° to 1025° (see [[Contact Benchmarks]]). The GPU methods still collide with the ellipsoid only; collision and self-collision in GLSL are planned for 0.6 (see the [[Roadmap]]).
 
 ## References
 
@@ -179,4 +181,4 @@ The position-based methods' three layers slide off the benchmark's spinning sphe
 * C. Ericson, *Real-Time Collision Detection*, Morgan Kaufmann 2005.
 * T. Möller and B. Trumbore, "Fast, minimum storage ray-triangle intersection", Journal of Graphics Tools 1997.
 
-_Last modified: 22 December 2026_
+_Last modified: 23 December 2026_
