@@ -16,17 +16,17 @@ It is the 0.1 demo `OpenCloth_SemiImplicit`. Since 0.4 it is in the core (`openc
 
 Semi-implicit Euler moves a particle by h·v(t+h), so the new velocity is exactly the step just taken divided by h:
 
-```
-v(t+h) = (x(t+h) - x(t)) / h
-```
+$$
+v(t+h) = \frac{x(t+h) - x(t)}{h}
+$$
 
 Put that into the velocity update and the velocity drops out:
 
-```
-x(t+h) = x(t) + (x(t) - x(t-h)) + h²·a(t)
-```
+$$
+x(t+h) = x(t) + \big(x(t) - x(t-h)\big) + h^2 \cdot a(t)
+$$
 
-That is position Verlet (see [[Verlet and PBD]]). The damping forces see the same velocity in both, (x(t) - x(t-h)) / h, and Verlet's positions-only strain limiting changes x(t) - x(t-h) by the same amount as the velocity correction of Provot's limiting for semi-implicit Euler. So the two methods take the same steps, written in two ways: Verlet stores the last position, semi-implicit Euler the velocity. `test_solvers` checks it: after one second of the demos' scene the two cloths are 8·10⁻¹² m apart in double precision, which is rounding only. (The 0.1 demos, in float, end 2 mm apart, as rounding is amplified by the contact with the ellipsoid.)
+That is position Verlet (see [[Verlet and PBD]]). The damping forces see the same velocity in both, $\frac{(x(t) - x(t-h))}{h}$, and Verlet's positions-only strain limiting changes $x(t) - x(t-h)$ by the same amount as the velocity correction of Provot's limiting for semi-implicit Euler. So the two methods take the same steps, written in two ways: Verlet stores the last position, semi-implicit Euler the velocity. `test_solvers` checks it: after one second of the demos' scene the two cloths are $8·10^{-12}$ m apart in double precision, which is rounding only. (The 0.1 demos, in float, end 2 mm apart, as rounding is amplified by the contact with the ellipsoid.)
 
 Storing the velocity is simpler when the velocity is needed: for damping, for friction and for contact, where the part of the velocity into a surface is removed.
 
@@ -34,24 +34,26 @@ Storing the velocity is simpler when the velocity is needed: for damping, for fr
 
 The stiffest mode of the cloth behaves like a damped spring, x″ = -d·x′ - w²·x, with d and w² the largest damping and stiffness rates of the springs per unit mass (`opencloth::MaxSpringRates`). One semi-implicit step maps (x, v) to
 
-```
-v' = (1 - h·d)·v - h·w²·x
-x' = x + h·v'
-```
+$$
+\begin{aligned}
+v' &= (1 - h \cdot d) \cdot v - h \cdot \omega^2 \cdot x \\
+x' &= x + h \cdot v'
+\end{aligned}
+$$
 
-a 2 × 2 matrix with trace 2 - h·d - h²·w² and determinant 1 - h·d. Both eigenvalues stay inside the unit circle while
+a 2 × 2 matrix with trace $2 - h \cdot d - h^2 \cdot \omega^2$ and determinant $1 - h·d$. Both eigenvalues stay inside the unit circle while
 
-```
-h²·w² + 2·h·d ≤ 4,   so   h ≤ (√(d² + 4·w²) - d) / w²
-```
+$$
+h^2 \cdot \omega^2 + 2 \cdot h \cdot d \le 4, \quad \text{so} \quad h \le \frac{\sqrt{d^2 + 4 \cdot \omega^2} - d}{\omega^2}
+$$
 
-(`opencloth::SemiImplicitStableStep`, the same as `VerletStableStep`). Without damping that is h·w ≤ 2. Explicit Euler needs h ≤ d / w² for the same mode: without damping it is unstable at any step.
+(`opencloth::SemiImplicitStableStep`, the same as `VerletStableStep`). Without damping that is $h·\omega ≤ 2$. Explicit Euler needs $h ≤ \frac{d}{\omega^2}$ for the same mode: without damping it is unstable at any step.
 
-In the plane of h·λ used for the other methods, the mode's two roots are a pair a ± ib with a = -h·d/2 and a² + b² = h²·w². The condition becomes
+In the plane of h·λ used for the other methods, the mode's two roots are a pair $a \pm ib$ with $a = -h·\frac{d}{2}$ and $a^2 + b^2 = h^2·\omega^2$. The condition becomes
 
-```
-(a - 2)² + b² ≤ 8,   a ≤ 0
-```
+$$
+(a - 2)^2 + b^2 \le 8, \quad a \le 0
+$$
 
 a region bounded by an arc of the circle of radius 2√2 round 2, and by the imaginary axis from -2i to 2i. Explicit Euler's region is the disk of radius 1 round -1, which touches the imaginary axis only at 0.
 
