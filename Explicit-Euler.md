@@ -5,7 +5,7 @@ Explicit (forward) Euler is the simplest integrator: every quantity moves on wit
 The cloth is the mass-spring cloth: a spring on every structural and shear edge and between the ends of every bending triple, with stiffness ks and damping kd along the spring, plus gravity, air drag and the mouse spring (`MakeSprings()`, `ComputeForces()`). With f the force on a particle at the start of the step:
 
 $$
-x_{n+1} = x_n + h v_n
+x_{n+1} = x_n + h v_n //
 v_{n+1} = v_n + h f(x_n, v_n) / m
 $$
 
