@@ -70,7 +70,7 @@ The GPU version, after Rodriguez-Navarro and Susin (VRIPHYS 2006), is planned fo
 **Display > Elements** in both apps, shown when Corotated FEM is the method, is a debug view of the finite elements. `CorotatedFem::ElementStates` gives the following for each element:
 
 * its rotation $R$;
-* the size of its corotated strain, $\left\| \operatorname{sym}(\mathbf{R}^\top \mathbf{F}) - \mathbf{I} \right\|$;
+* the size of its corotated strain, $\lambda \operatorname{tr}(\varepsilon) I + 2\mu \varepsilon$;
 * the von Mises stress of its linear stress $\lambda \operatorname{tr}(\boldsymbol{\varepsilon})\mathbf{I} + 2\mu\boldsymbol{\varepsilon}$ (plane stress for the membranes);
 * its plastic strain;
 * its volume (area) over its rest volume;
@@ -104,4 +104,4 @@ The beam's stress is largest at its held end, along its top and bottom, as a can
 6. J. F. O'Brien, A. W. Bargteil and J. K. Hodgins, "Graphical Modeling and Animation of Ductile Fracture", SIGGRAPH 2002, pp. 291–294.
 7. D. Baraff and A. Witkin, "Large Steps in Cloth Simulation", SIGGRAPH 1998, pp. 43–54.
 
-_Last modified: 17 December 2026_
+_Last modified: 23 December 2026_
