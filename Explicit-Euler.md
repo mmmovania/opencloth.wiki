@@ -17,7 +17,7 @@ Both updates use the old state, so the position moves with the old velocity. `In
 
 ## Why it needs small steps
 
-Explicit Euler multiplies a mode $e^{\lambda t}$ by $R = 1 + h\lambda$ each step. It is stable only while |1 + hλ| ≤ 1, the disk of radius 1 round −1 in the plane of hλ. An undamped spring has λ = ±iω, on the imaginary axis, outside that disk for any h: without damping explicit Euler always adds energy. The springs' damping kd pulls the modes into the disk, but kd is per spring while the particles get lighter on a finer grid, so the damping rate per kilogram grows as quads², and a fine cloth's overdamped mode λ ≈ −d needs h·d ≤ 2. With the default 48 substeps, explicit Euler blows up from 37 quads per side.
+Explicit Euler multiplies a mode $e^{\lambda t}$ by $R = 1 + h\lambda$ each step. It is stable only while $|1 + h\lambda| ≤ 1$, the disk of radius 1 round −1 in the plane of $h\lambda$. An undamped spring has $\lambda = \pm\iota\omega$, on the imaginary axis, outside that disk for any h: without damping explicit Euler always adds energy. The springs' damping $k_d$ pulls the modes into the disk, but $k_d$ is per spring while the particles get lighter on a finer grid, so the damping rate per kilogram grows as quads², and a fine cloth's overdamped mode $\lamba ≈ −d$ needs $h·d ≤ 2$. With the default 48 substeps, explicit Euler blows up from 37 quads per side.
 
 The app's **auto substeps** (on by default) finds the springs' largest damping and stiffness rates by power iteration (`MaxSpringRates()`), turns them into the largest stable step (`ExplicitStableStep()`), and raises the substeps to it with a 5 % margin. The Stability tab of "plots" draws the region and the cloth's stiffest mode; see *Stable steps* on the [[OpenCloth App]] page, and [[Semi-Implicit Euler]], which reorders the two updates and is stable on undamped springs.
 
@@ -40,4 +40,4 @@ Even when stable, springs soft enough for a cheap step stretch visibly. The demo
 2. X. Provot, "Deformation Constraints in a Mass-Spring Model to Describe Rigid Cloth Behavior", Graphics Interface 1995.
 3. E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I*, Springer (regions of stability of Runge-Kutta methods).
 
-_Last modified: 20 December 2026_
+_Last modified: 23 December 2026_
