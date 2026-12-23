@@ -6,8 +6,8 @@ The cloth is the mass-spring cloth: a spring on every structural and shear edge 
 
 $$
 \begin{aligned}
-x_{n+1} = x_n + h v_n \\
-v_{n+1} = v_n + h \frac{f(x_n, v_n)}{m}
+x_{n+1} &= x_n + h v_n \\
+v_{n+1} &= v_n + h \frac{f(x_n, v_n)}{m}
 \end{aligned}
 $$
 
