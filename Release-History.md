@@ -1,3 +1,17 @@
+## 0.5 (23 December 2026)
+
+Tag [`v0.5`](https://github.com/mmmovania/opencloth/releases/tag/v0.5).
+
+Robust contact: five benchmark scenes for every CPU method, one collision pass that every CPU method shares, and incremental potential contact, in the core, both [[OpenCloth App]]s and the browser. In the last run no method's cloth passed through itself in any scene, and none blew up. See [[Contact Benchmarks]] and [[Collision]].
+
+* **Contact benchmark scenes** (#64, `opencloth/contact_scenes.h`): a drape on a sphere, a cloth on a spinning sphere, a twisted ribbon, a cloth through a funnel and three layers on the spinning sphere, the same for every CPU method; in both apps' scene menu and `bench_solvers --part E` (`--scene N`, `--skip-scene N`, `--method name`).
+* **One collision pass** (`opencloth/collision_pass.h`, `web/app/collision.js`) for every CPU method, in both apps' Collision panel: the obstacles with Coulomb friction, self-collision, and continuous collision detection with **rigid impact zones** as its fail-safe (#36); **predictive contacts** kept inside PBD's, XPBD's and SBD's iterations (#34); **untangling** of a cloth already through itself (#37, after Baraff, Witkin and Kass 2003); and for the force-based methods impulses on the velocities in every substep (after Bridson, Fedkiw and Anderson 2002), the close pairs gathered again every eight substeps. Debug drawing of the close pairs, the zones, the untangling and the BVH.
+* **Incremental potential contact** (#66), after Li et al. (2020) and C-IPC (Li et al. 2021): method 14 of both apps; a barrier on every contact, Newton's method with a preconditioned conjugate gradient, a line search that never lets the cloth pass through itself, lagged friction, the cloth's thickness, and spinning spheres, ellipsoids and meshes as obstacles. See [[Incremental Potential Contact]].
+* **Friction** (#38): PBD and SBD no longer damp the velocities in the contact scenes (the 0.1 demo's 0.98 a frame slowed the cloth turning with the sphere more than the friction gave back), and the position-based methods' friction goes with the whole push of their constraints and of the layers above, not the depth alone: their stacked layers now wind round the spinning sphere (XPBD, SBD, PD, ESIC 729° to 987° of 1031°; PBD 239° to 743° with its iterations).
+* **IMEX** (Desbrun et al. 1999): pinned particles fixed in the filter (it blew up on the twisted ribbon), the springs' damping applied exactly per spring instead of in the filter, and 16 substeps in the contact scenes (its cloth stood in the funnel stiff as a card).
+* **PBD** on XPBD's springs in the contact scenes, with its damping per 1/60 s.
+* **Tests:** `test_collision_pass`, `test_contact_scenes`, `test_ipc`, and in the browser `test_collision_pass.mjs` and `test_ipc.mjs`; `tools/check.sh` runs the web app's.
+
 ## 0.45 (20 December 2026)
 
 Tag [`v0.45`](https://github.com/mmmovania/opencloth/releases/tag/v0.45).
@@ -115,4 +129,4 @@ Before moving to GitHub, the project was hosted on Google Code, where an IMEX im
 
 See the [[Roadmap]].
 
-_Last modified: 20 December 2026_
+_Last modified: 23 December 2026_

@@ -67,7 +67,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * Efficient Simulation of Inextensible Cloth (Goldenthal et al. 2007): the warp and weft as constraints, enforced by fast projection, a velocity filter of Newton steps with one sparse solve each (done, see [[Efficient Simulation of Inextensible Cloth]]; added before the comparison)
 * comparing the solvers (#60): the same scenes for every method, the error a time budget buys on the same springs, stretch against cost, resolution, a stretch plot next to the timing plots in both apps, and the results in the wiki (done, see [[Solver Comparison]])
 
-### 0.5: Robust contact
+### 0.5: Robust contact, released 23 December 2026 (see [[Contact Benchmarks]])
 * standard benchmark scenes (#64): drape on a sphere, cloth on a rotating sphere, twisted cloth, cloth through a funnel, layers on a rotating sphere, for every method, in the core, the app and the browser; the "before" numbers for the rest of 0.5 (done, see [[Contact Benchmarks]])
 * rigid impact zones as the fail-safe for CCD (#36) (done, see [[Collision]])
 * predictive contacts (#34): the obstacles' contacts and the close pairs found after the prediction and kept inside PBD's, XPBD's and SBD's iterations (done, see [[Collision]])
