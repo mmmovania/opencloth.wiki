@@ -4,10 +4,12 @@ Implicit (backward) Euler takes the forces at the end of the step instead of the
 
 Backward Euler asks for the velocity at the end of the step:
 
-```
-v_{n+1} = v_n + h f(x_{n+1}, v_{n+1}) / m
-x_{n+1} = x_n + h v_{n+1}
-```
+$$
+\begin{aligned}
+v_{n+1} &= v_n + h \frac{f(x_{n+1}, v_{n+1})}{m} \\
+x_{n+1} &= x_n + h v_{n+1}
+\end{aligned}
+$$
 
 That is a nonlinear system. Baraff and Witkin linearise the forces once about the start of the step, with K = ∂f/∂x and D = ∂f/∂v:
 
