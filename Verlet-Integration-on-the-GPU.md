@@ -65,10 +65,10 @@ To pick a point, its position is read from the vertex buffer. The buffer must be
 
 ## In the apps: GPU Mass Spring Verlet
 
-The same cloth, rewritten on the core for the [[OpenCloth App]] (both the C++ and the web app, method **GPU Mass Spring Verlet (GLSL)**), the C++ demo `demos/spring_verlet_glsl` (`OpenCloth_MassSpring_Verlet_GLSL(GPGPU)`; `OpenCloth_MassSpring_Verlet_GLSL_GPGPU` with CMake) and the page `web/WebGLOpenClothGPUMassSpring.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMassSpring.html)). The C++ app and demo share `demos/common/gpu_cloth.h` (OpenGL 3.3) with GPU PBD; the web has `web/app/gpu_method.js` (three.js, GLSL ES 3.0). It keeps the 0.1 demo's structure, with the app's scene, units and defaults:
+The same cloth, rewritten on the core for the [[OpenCloth App]], its shaders written once in `shaders/` for both apps, (both the C++ and the web app, method **GPU Mass Spring Verlet (GLSL)**), the C++ demo `demos/spring_verlet_glsl` (`OpenCloth_MassSpring_Verlet_GLSL(GPGPU)`; `OpenCloth_MassSpring_Verlet_GLSL_GPGPU` with CMake) and the page `web/WebGLOpenClothGPUMassSpring.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMassSpring.html)). The C++ app and demo share `demos/common/gpu_cloth.h` (OpenGL 3.3) with GPU PBD; the web has `web/app/gpu_method.js` (three.js, GLSL ES 3.0). It keeps the 0.1 demo's structure, with the app's scene, units and defaults:
 
 * The positions and the previous positions are two textures of one render target (multiple render targets), ping-pong between two such targets; a second texture holds whether each particle is pinned, and its mass.
-* **Pass 1, forces and Verlet**, as `verlet.fs`: gravity, air drag per kilogram and the 12 springs to the structural, shear and bending neighbours on the grid (`ks` and `kd` as `opencloth::ComputeForces`), and the mouse spring; then `x' = 2x − x_prev + f/m·h²`. A pinned particle stays, or follows the mouse.
+* **Pass 1, forces and Verlet**, as `verlet.fs` (`shaders/mass_spring/verlet.frag`): gravity, air drag per kilogram and the 12 springs to the structural, shear and bending neighbours on the grid (`ks` and `kd` as `opencloth::ComputeForces`), and the mouse spring; then `x' = 2x − x_prev + f/m·h²`. A pinned particle stays, or follows the mouse. The force is `shaders/mass_spring/forces.glsl`, which the other GPU mass-spring methods share (#77); Verlet gives it the velocity `(x − x_prev)/h`.
 * **Pass 2, strain limiting and contact**, as `strain.fs`: the structural and shear springs longer than 110 % of their rest length are shortened (the mean correction, with x_prev moved too, so the velocity stays); then the ground and the ellipsoid push the particle out, and its velocity loses the part into the surface and, with "slide", the contact friction of the rest.
 * A normals pass, and the vertex shader draws the cloth from the textures.
 
@@ -78,4 +78,4 @@ The defaults are the Verlet method's: 24 substeps, kd −0.25 N s/m, air drag �
 
 Each mode in the CUDA demo keeps its own copy of the cloth, so switching mode continues from wherever that mode last stopped.
 
-_Last modified: 16 December 2026_
+_Last modified: 24 December 2026_
