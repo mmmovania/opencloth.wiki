@@ -94,7 +94,7 @@ A feasibility study (23 December 2026) found every method through VBD and AVBD f
 
 *Solvers (each with a CPU twin)*
 * explicit Euler, semi-implicit Euler and IMEX (its fixed filter by conjugate gradients) (#77)
-* XPBD (per-colour passes on the grid's nine colours, the multipliers in textures, a Jacobi option) and strain based dynamics (corrections per triangle, gathered per particle) (#78)
+* XPBD (the springs in 12 groups that share no particle, one pass each, the multipliers in textures, a Jacobi option; done, see [[XPBD on the GPU]]) and strain based dynamics (corrections per triangle, gathered per particle) (#78)
 * Vertex Block Descent and its augmented form: one pass per colour, a 3 x 3 Newton step per particle, the self-collision's contacts as per-particle terms (#79)
 * projective dynamics: the global step by Jacobi with Chebyshev acceleration (Wang 2015; Wang and Yang 2016), in place of the prefactored matrix (#80)
 * corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006) (#52)
@@ -145,4 +145,4 @@ Every CPU method and the whole collision pass of 0.5 on compute shaders, which h
 
 Not planned for now: adaptive remeshing (ARCSim, Narain, Samii and O'Brien 2012) and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), asynchronous contact mechanics (Harmon et al. 2009), variational integrators beyond those OpenCloth has (Verlet and semi-implicit Euler are variational; Kharevych et al. 2006), shell FEM after Green and Naghdi, yarn-level cloth (Kaldor, James and Marschner 2008; Cirio et al. 2014), and SOCP-based PBD. They may come back once the methods above are in.
 
-_Last modified: 23 December 2026_
+_Last modified: 24 December 2026_

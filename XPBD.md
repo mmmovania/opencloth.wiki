@@ -26,7 +26,7 @@ On the same hanging cloth, XPBD's most-stretched spring stretches 41 % with 5 it
 
 The constraints come from the shared energy layer (`opencloth/energy.h`):
 
-* **Springs.** `Init()` turns every spring of `MakeSprings()` into a distance constraint C = |xₐ − x_b| − rest (`EvalDistance`), with compliance 1/ks and damping −kd/ks. These are the same springs as the mass-spring methods use, edges and bending springs, so XPBD and they can be compared on the same material.
+* **Springs.** `Init()` turns every spring of `MakeSprings()` into a distance constraint C = |xₐ − x_b| − rest (`EvalDistance`), with compliance 1/ks and damping −kd/ks; a spring of ks 0 (the bending springs when the triangle bending takes their place) is none. These are the same springs as the mass-spring methods use, edges and bending springs, so XPBD and they can be compared on the same material.
 * **Triangle bending** (optional, `AddTriangleBending()`): PBD's bending constraint (Kelager et al. 2010, `EvalBendingConstraint`) with a stiffness of its own, instead of the bending springs.
 * **The mouse**: a zero-length spring of the mouse's stiffness whose force is limited to its maximum, |λ|/h² ≤ max_force.
 * **The ground, the ellipsoid and the still shapes** on the predicted positions after the iterations, with Coulomb position friction, then self-collision and CCD if they are on: the collision pass every CPU method has ([[Collision]]). (Until 0.5 the ground was one of the iterations' constraints, which put a particle back on it without friction.)
@@ -74,4 +74,6 @@ It runs on the cloth and on the soft body (the springs on the tetrahedra's edges
 3. M. Müller, B. Heidelberger, M. Hennix and J. Ratcliff, "Position Based Dynamics", J. of Visual Communication and Image Representation 18(2), 2007.
 4. J. Kelager, S. Niebe and K. Erleben, "A Triangle Bending Constraint Model for Position-Based Dynamics", VRIPHYS 2010.
 
-_Last modified: 23 December 2026_
+On the GPU, the springs in 12 groups that share no particle: [[XPBD on the GPU]].
+
+_Last modified: 24 December 2026_

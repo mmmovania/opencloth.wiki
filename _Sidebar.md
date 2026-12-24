@@ -34,6 +34,7 @@
 * [[Implicit Euler on the GPU]]
 * [[Explicit Euler on the GPU]]
 * [[IMEX on the GPU]]
+* [[XPBD on the GPU]]
 * [[Self-Collision on the GPU]]
 
 **Addon Features**
