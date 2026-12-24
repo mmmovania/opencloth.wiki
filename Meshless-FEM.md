@@ -8,14 +8,16 @@ It is the 0.1 demo `OpenCloth_MeshlessFEM`, after Müller, Keiser, Nealen, Pauly
 
 Everything here is computed once, from the rest positions X. For each phyxel i, with xᵢⱼ = Xⱼ - Xᵢ for each of its k nearest neighbours j (k = 10):
 
-```
-rᵢ   = the mean distance to the neighbours,    hᵢ = 3 rᵢ   (the kernel's support)
-wᵢⱼ  = 315 / (64 π hᵢ⁹) · (hᵢ² - |xᵢⱼ|²)³                  (the poly6 kernel)
-mᵢ   = s · rᵢ³ · ρ,    s = the mean over i of 1 / Σⱼ rⱼ³ wᵢⱼ
-ρᵢ   = Σⱼ mⱼ wᵢⱼ,      Vᵢ = mᵢ / ρᵢ
-Aᵢ   = Σⱼ xᵢⱼ xᵢⱼᵀ wᵢⱼ                                     (the moment matrix)
-dⱼ   = Aᵢ⁻¹ xᵢⱼ wᵢⱼ,    dᵢ = -Σⱼ dⱼ
-```
+$$
+\begin{aligned}
+r_i &= \text{the mean distance to the neighbours}, \quad h_i = 3 r_i \quad \text{(the kernel's support)} \\
+w_{ij} &= \frac{315}{64 \pi h_i^9} \left(h_i^2 - |x_{ij}|^2\right)^3 \quad \text{(the poly6 kernel)} \\
+m_i &= s \cdot r_i^3 \cdot \rho, \quad s = \text{the mean over } i \text{ of } \frac{1}{\sum_j r_j^3 w_{ij}} \\
+\rho_i &= \sum_j m_j w_{ij}, \quad V_i = \frac{m_i}{\rho_i} \\
+A_i &= \sum_j x_{ij} x_{ij}^T w_{ij} \quad \text{(the moment matrix)} \\
+d_j &= A_i^{-1} x_{ij} w_{ij}, \quad d_i = -\sum_j d_j
+\end{aligned}
+$$
 
 The scaling factor s is chosen so that the density estimate ρᵢ comes out near the material's density ρ. If the neighbours are nearly coplanar, Aᵢ is nearly singular. It is then regularised (a small multiple of its trace added to the diagonal), as section 3.3 of the paper suggests.
 
