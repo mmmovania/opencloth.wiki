@@ -28,7 +28,7 @@
 * [[Efficient Simulation of Inextensible Cloth]]
 * [[Incremental Potential Contact]]
 
-**GPU Implementations**
+**GPU Implementations (GLSL)**
 * [[Verlet Integration on the GPU]]
 * [[Position-Based Cloth on the GPU]]
 * [[Implicit Euler on the GPU]]
