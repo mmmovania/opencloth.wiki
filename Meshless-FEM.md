@@ -108,4 +108,4 @@ The view can show these in three ways:
 2. M. Gross and H. Pfister (eds.), *Point-Based Graphics*, Morgan Kaufmann 2007, chapter 7.
 3. M. Müller, D. Charypar and M. Gross, "Particle-Based Fluid Simulation for Interactive Applications", Symposium on Computer Animation 2003 (the poly6 kernel).
 
-_Last modified: 21 December 2026_
+_Last modified: 24 December 2026_
