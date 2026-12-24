@@ -124,4 +124,6 @@ The limit is the method's: L is the rest shape's Laplacian, factored once and th
 
 M. Desbrun, P. Schröder and A. Barr, [Interactive Animation of Structured Deformable Objects](http://www.multires.caltech.edu/pubs/GI99.pdf), Graphics Interface 1999.
 
-_Last modified: 23 December 2026_
+On the GPU, with the filter solved by conjugate gradients: [[IMEX on the GPU]].
+
+_Last modified: 24 December 2026_
