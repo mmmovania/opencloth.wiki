@@ -72,7 +72,7 @@ It runs on the cloth and on the soft body (the springs on the tetrahedra's edges
 1. M. Macklin, M. Müller and N. Chentanez, "XPBD: Position-Based Simulation of Compliant Constrained Dynamics", Motion in Games 2016.
 2. M. Macklin, K. Storey, M. Lu, P. Terdiman, N. Chentanez, S. Jeschke and M. Müller, "Small Steps in Physics Simulation", Symposium on Computer Animation 2019.
 3. M. Müller, B. Heidelberger, M. Hennix and J. Ratcliff, "Position Based Dynamics", J. of Visual Communication and Image Representation 18(2), 2007.
-4. J. Kelager, S. Niebe and K. Erleben, "A Triangle Bending Constraint Model for Position-Based Dynamics", VRIPHYS 2010.
+4. M. Kelager, S. Niebe and K. Erleben, "A Triangle Bending Constraint Model for Position-Based Dynamics", VRIPHYS 2010.
 
 On the GPU, the springs in 12 groups that share no particle: [[XPBD on the GPU]].
 

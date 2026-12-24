@@ -82,7 +82,9 @@ It takes the [[Wind]].
 ## References
 
 1. M. Müller, N. Chentanez, T.-Y. Kim and M. Macklin, "Strain Based Dynamics", Symposium on Computer Animation 2014, pp. 149–157.
-2. M. M. Movania, "Simulating Soft Bodies Using Strain Based Dynamics", in E. Lengyel (ed.), *Game Engine Gems 3*, CRC Press 2016, chapter 12.
+2. M. M. Movania, "Simulating Soft Bodies Using Strain Based Dynamics", in E. Lengyel (ed.), *Game Engine Gems 3*, A K Peters 2016, chapter 12, pp. 159–181.
 3. M. Müller, B. Heidelberger, M. Hennix and J. Ratcliff, "Position Based Dynamics", J. of Visual Communication and Image Representation 18(2), 2007.
 
-_Last modified: 23 December 2026_
+On the GPU, the triangles in 8 groups that share no particle: [[SBD on the GPU]].
+
+_Last modified: 24 December 2026_

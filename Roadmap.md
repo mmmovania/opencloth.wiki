@@ -94,7 +94,7 @@ A feasibility study (23 December 2026) found every method through VBD and AVBD f
 
 *Solvers (each with a CPU twin)*
 * explicit Euler, semi-implicit Euler and IMEX (its fixed filter by conjugate gradients) (#77)
-* XPBD (the springs in 12 groups that share no particle, one pass each, the multipliers in textures, a Jacobi option; done, see [[XPBD on the GPU]]) and strain based dynamics (corrections per triangle, gathered per particle) (#78)
+* XPBD (the springs in 12 groups that share no particle, one pass each, the multipliers in textures, a Jacobi option; done, see [[XPBD on the GPU]]) and strain based dynamics (the triangles in 8 groups that share no particle and the bending triples in 6, one pass each, or Jacobi; done, see [[SBD on the GPU]]) (#78)
 * Vertex Block Descent and its augmented form: one pass per colour, a 3 x 3 Newton step per particle, the self-collision's contacts as per-particle terms (#79)
 * projective dynamics: the global step by Jacobi with Chebyshev acceleration (Wang 2015; Wang and Yang 2016), in place of the prefactored matrix (#80)
 * corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006) (#52)
