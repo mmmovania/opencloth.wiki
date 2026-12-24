@@ -1,4 +1,4 @@
-The contact benchmark scenes (#64) are five standard scenes from the cloth collision literature, the same for every method, so that their contact handling can be compared while 0.5 changes it. They are in the core (`opencloth/contact_scenes.h`), in the **scene** menu of both apps for every CPU method (the GPU methods and meshless FEM run the 0.1 scene only; [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?scene=3&method=14) `web/app/contact_scenes.js`), and as scenes 11 to 15 of the [self-collision page](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html?scene=11), stepped there by its PBD. `bench_solvers` runs them all as its part E:
+The contact benchmark scenes (#64) are five standard scenes from the cloth collision literature, the same for every method, so that their contact handling can be compared while 0.5 changes it. They are in the core (`opencloth/contact_scenes.h`), in the **scene** menu of both apps for every CPU method (meshless FEM runs the 0.1 scene only, the GPU methods scenes 1, 2 and 4, see *The GPU methods* below; [in the browser](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?scene=3&method=14) `web/app/contact_scenes.js`), and as scenes 11 to 15 of the [self-collision page](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothSelfCollision.html?scene=11), stepped there by its PBD. `bench_solvers` runs them all as its part E:
 
 ```
 cmake -S core -B build-core -DOPENCLOTH_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
@@ -122,6 +122,22 @@ The deepest any particle went into the ground, a sphere or the funnel (and in wh
 * **The cloth stays out of the obstacles**: at most 0.2 cm in, but VBD (StVK)'s 1.8 cm in the funnel.
 * **The spinning sphere winds the cloth round it** for every method but PD (strain): IPC's, PBD's and SBD's corners turn with it all the way (1031°), the others' 944° to 1030°. PBD's turned 28° in the last run and 285° with predictive contacts and its damping per 1/60 s; the rest was its velocity damping, the 0.1 demo's 0.98 a frame, which slowed the cloth turning with the sphere more than the friction gave back. Without it in the contact scenes (#38; Müller et al.'s damping towards the rigid motion stays) PBD's cloth turns 939°, as XPBD's (944°); friction inside the iterations was not needed (tried, it held the hem as if glued). SBD, which shares PBD's damping, turns 367° (252° with it): its inextensible cloth's hem catches on the ground or not, and between 320° and 850° depending on its iterations.
 * **Every method's cloth gets through the funnel.** IMEX's did not in this run's first pass (0 %): its cloth stood in the cone stiff as a card. Its filter treats folding like stretching, and with the scene's light particles at eight substeps it smoothed the folding away; the damping it then had in the filter, the same in every direction, held it too. With the damping applied exactly per spring and 16 substeps (23 December, the IMEX rows above), all of it gets through. See [[IMEX Integration]].
+
+## The GPU methods
+
+Since #75 the three GPU methods run scenes 1, 2 and 4 in both apps: the ground, the spinning sphere and the funnel (a distance field in a 3D texture) are one piece of GLSL for all of them (`shaders/collision/obstacles.glsl`), with Coulomb's friction on the whole push as the CPU methods' (#38). They have no self-collision yet (#76), so their cloth can pass through itself, and the twisted ribbon and the layers wait for it. `OpenCloth_App --gpu-bench --method N --scene S` measures them as `bench_solvers --part E` does the CPU methods, the time by the GPU's own timer. On an NVIDIA GeForce RTX 2080 (Windows, Release; 23 December 2026):
+
+| Method | Drape | Rotating sphere | Funnel |
+|---|---|---|---|
+| GPU PBD | 3.4 ms, 0.8 %, 56 crossings at most, 0 at the end | 3.2 ms, 0.7 %, 47 / 0, **1038°** | 3.5 ms, 0.6 %, 6150 / 1481, **100 %** |
+| GPU Mass Spring Verlet | 0.8 ms, 3.2 %, 18 / 0 | 1.1 ms, 2.9 %, 0 / 0, **964°** | 2.0 ms, 1.2 %, 2333 / 1449, **100 %** |
+| GPU Implicit Euler | 68.2 ms, 2.3 %, 22 / 0 | 65.9 ms, 1.8 %, 9 / 0, **1034°** | 66.3 ms, 0.7 %, 1380 / 479, **100 %** |
+
+Each cell: the time per frame, the largest stretch at the end, the crossings at most and at the end, and the scene's measure (the corners' turn, of the sphere's 1031°; the share below the funnel's neck). Nothing went into the ground or the sphere (0.0 cm).
+
+* **Contact and friction hold**: the cloth stays on the spinning sphere and turns with it (964° to 1038°, as the CPU methods' 944° to 1031°), and all of it goes through the funnel.
+* **Without self-collision the cloth crosses itself** where it folds: a few dozen edges at most on the drape and the sphere, thousands in the funnel's neck, where it crumples. #76 adds the GPU self-collision.
+* **The times are not the CPU table's** (a desktop GPU against a 2-core cloud machine, and no collision pass): GPU PBD and GPU Mass Spring Verlet take 1 to 3.5 ms a frame. GPU Implicit Euler takes 66 ms: in a contact scene it runs 16 substeps (as the CPU implicit Euler) of 50 conjugate gradient iterations, each a product, a reduction of 5 passes and an update, about 6000 passes a frame, and at this size a pass costs its overhead, about 10 µs, whatever it computes. Fewer iterations, an early stop read back now and then, or one pass doing more are the ways down (to look at with #77's linear algebra).
 
 ## Layers
 

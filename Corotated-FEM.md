@@ -8,49 +8,53 @@ It is the 0.1 demo `OpenCloth_CoRotated_Linear_FEM` (after Erleben et al., *Phys
 
 Inside an element the displacement is linear, so each corner i has a constant shape-function gradient bᵢ. For a tetrahedron these are the rows of Dm⁻¹, Dm being its rest edges; b₀ is minus their sum. Linear elasticity then gives a constant stiffness, one 3×3 block for each pair of corners:
 
-```
-K_ij = A (λ bᵢ bⱼᵀ + μ bⱼ bᵢᵀ + μ (bᵢ · bⱼ) I)
-```
+$$
+K_{ij} = A \left( \lambda \mathbf{b}_i \mathbf{b}_j^\top + \mu \mathbf{b}_j \mathbf{b}_i^\top + \mu (\mathbf{b}_i \cdot \mathbf{b}_j) \mathbf{I} \right)
+$$
 
-A is the rest volume, and μ = E/(2(1 + ν)), λ = E·ν/((1 + ν)(1 - 2ν)) are the Lamé parameters. The elastic force is f = -K (x - x_rest). This is the same matrix as Erleben's Ke, written for any dimension.
+$A$ is the rest volume, and $\mu = \frac{E}{2(1 + \nu)}, \qquad \lambda = \frac{E \nu}{(1 + \nu)(1 - 2\nu)}$ are the Lamé parameters. The elastic force is $f = -K (x - x_{rest})$. This is the same matrix as Erleben's Ke, written for any dimension.
 
 ## Why rotations break it, and how corotation fixes it
 
-The term K (x - x_rest) is only right for small displacements. Turn an element rigidly and x - x_rest is large, so linear elasticity sees a deformation and pushes back. A cantilever that sags then swells, and a cloth that turns balloons. In `test_corotated_fem`, moving the 0.1 demo's beam rigidly (turned 92° and shifted) costs up to 1.5·10⁵ N of force per particle under plain linear elasticity.
+The term $K (x - x_{rest})$ is only right for small displacements. Turn an element rigidly and $x - x_{rest}$ is large, so linear elasticity sees a deformation and pushes back. A cantilever that sags then swells, and a cloth that turns balloons. In `test_corotated_fem`, moving the 0.1 demo's beam rigidly (turned 92° and shifted) costs up to $1.5 \times 10^5$ N of force per particle under plain linear elasticity.
 
 Corotation (Müller et al. 2002, "stiffness warping") measures each element's rotation R and computes the force in the element's own rest frame:
 
-```
-fᵢ = -R Σⱼ K_ij (Rᵀ xⱼ - x_rest,j)
-   = -Σⱼ K'_ij xⱼ - f0ᵢ,    K'_ij = R K_ij Rᵀ,    f0ᵢ = -R Σⱼ K_ij x_rest,j
-```
+$$
+\begin{aligned}
+\mathbf{f}_i &= -\mathbf{R} \sum_j \mathbf{K}_{ij} (\mathbf{R}^\top \mathbf{x}_j - \mathbf{x}_{\text{rest}, j}) \cr
+&= -\sum_j \mathbf{K}'_{ij} \mathbf{x}_j - \mathbf{f}_{0i}, \qquad \mathbf{K}'_{ij} = \mathbf{R} \mathbf{K}_{ij} \mathbf{R}^\top, \qquad \mathbf{f}_{0i} = -\mathbf{R} \sum_j \mathbf{K}_{ij} \mathbf{x}_{\text{rest}, j}
+\end{aligned}
+$$
 
 A rigid motion now costs nothing: the same test gives 2·10⁻⁹ N, which is rounding.
 
-**The rotation.** R is the rotation in the polar decomposition F = R·S of the deformation gradient F = Ds·Dm⁻¹ (`PolarRotation` in `opencloth/energy.h`). The core takes the eigenvectors V of FᵀF, then sets R = U·Vᵀ with U's columns F·vᵢ/σᵢ. For an inverted element (det F < 0) it flips the direction of the smallest singular value, as Irving et al. (2004) do, so R stays a proper rotation and the element is pushed back out instead of kept inside out. A flat element also gets a rotation. The 0.1 demo used Erleben's cheaper estimate instead: it built a matrix from the rest edges and the current edges' cofactors, then made it orthonormal by Gram–Schmidt. For small strains the two agree.
+**The rotation.** $R$ is the rotation in the polar decomposition $F = R·S$ of the deformation gradient $\mathbf{F} = \mathbf{D}_s \mathbf{D}_m^{-1}$ (`PolarRotation` in `opencloth/energy.h`). The core takes the eigenvectors $V$ of $F^\top F$, then sets R = U \cdot V^\top with U's columns \frac{\mathbf{F} \mathbf{v}_i}{\sigma_i}. For an inverted element $(\det \mathbf{F} < 0) it flips the direction of the smallest singular value, as Irving et al. (2004) do, so $R$ stays a proper rotation and the element is pushed back out instead of kept inside out. A flat element also gets a rotation. The 0.1 demo used Erleben's cheaper estimate instead: it built a matrix from the rest edges and the current edges' cofactors, then made it orthonormal by Gram–Schmidt. For small strains the two agree.
 
 ## Triangles: cloth as membranes
 
-A triangle's rest frame is its own plane, with one axis along its first edge. There Dm is 2×2, the bᵢ are 2D, and K_ij is 2×2 with the plane-stress λ = E·ν/(1 - ν²), E being Young's modulus times the thickness, in N/m. R is the 3×2 rotation of the triangle's 3×2 F (also in `PolarRotation`). So K'_ij = R K_ij Rᵀ is stiff only within the current plane of the triangle, and the cloth bends freely. That is Etzmuss et al.'s corotational membrane. Bending comes from springs between the ends of the cloth's bending triples, the same springs the mass-spring methods use, entered into the matrix through their clamped Hessians (see [[Core Library]], *Energies and constraints*).
+A triangle's rest frame is its own plane, with one axis along its first edge. There Dm is 2×2, the bᵢ are 2D, and $K_{ij}$ is 2×2 with the plane-stress $\lambda = \frac{E \nu}{1 - \nu^2}$, E being Young's modulus times the thickness, in N/m. $R$ is the 3×2 rotation of the triangle's 3×2 $F$ (also in `PolarRotation`). So $K'_{ij} = R K_{ij} R^\top$ is stiff only within the current plane of the triangle, and the cloth bends freely. That is Etzmuss et al.'s corotational membrane. Bending comes from springs between the ends of the cloth's bending triples, the same springs the mass-spring methods use, entered into the matrix through their clamped Hessians (see [[Core Library]], *Energies and constraints*).
 
 ## One step
 
-K' is held fixed for the step, and implicit Euler is linearised as in the 0.1 demo:
+$K'$ is held fixed for the step, and implicit Euler is linearised as in the 0.1 demo:
 
-```
-(M (1 + h α) + (h β + h²) K' - h D - h² J) v_new = M v + h (f_ext - K' x - f0 + f_bend + f_plastic) - h D v
-x_new = x + h v_new
-```
+$$
+\begin{aligned}
+\big(\mathbf{M}(1 + h\alpha) + (h\beta + h^2)\mathbf{K}' - h\mathbf{D} - h^2\mathbf{J}\big) \mathbf{v}_{\text{new}} &= \mathbf{M}\mathbf{v} + h(\mathbf{f}_{\text{ext}} - \mathbf{K}'\mathbf{x} - \mathbf{f}_0 + \mathbf{f}_{\text{bend}} + \mathbf{f}_{\text{plastic}}) - h\mathbf{D}\mathbf{v} \cr
+\mathbf{x}_{\text{new}} &= \mathbf{x} + h\mathbf{v}_{\text{new}}
+\end{aligned}
+$$
 
-Here α is the mass damping (1/s), β the stiffness damping (s), and J and D the Jacobians of the bending springs and the mouse spring. The matrix is stored as 3×3 blocks in a fixed sparsity pattern, built once from the elements, and solved with conjugate gradients preconditioned by the inverses of the diagonal blocks. Fixed particles do not move.
+Here $\alpha$ is the mass damping $(\frac{1}{s})$, $\beta$ the stiffness damping ($s$), and $J$ and $D$ the Jacobians of the bending springs and the mouse spring. The matrix is stored as 3×3 blocks in a fixed sparsity pattern, built once from the elements, and solved with conjugate gradients preconditioned by the inverses of the diagonal blocks. Fixed particles do not move.
 
 **Plasticity** (tetrahedra, as the 0.1 demo, after O'Brien et al. 2002 and Müller and Gross 2004). When the elastic part of an element's strain exceeds *yield*, it creeps into a plastic strain at the rate *creep*, and the plastic strain is limited to *max plastic*. The element then rests in that deformed shape. Bend the beam hard and it stays bent.
 
 ## Against the 0.1 demo
 
-`test_corotated_fem` runs the demo's block for one second with the same parameters: 10 × 3 × 3 cubes of 10 cm, E = 5 MPa, ν = 0.33, 1000 kg/m³, plastic, held at x = 0. The positions are compared with ones recorded from the demo itself. They agree to 4 mm, with a tip sag of 2.8 cm. The difference is not the rotation: with the demo's Gram–Schmidt rotation the core still differs by as much. It comes from the solver. The demo stopped its conjugate gradients after 20 iterations, before they converged, and a solve that stops early damps the motion. With the demo's stopping rule the core comes within 0.9 mm. The core solves to its tolerance (relative residual 10⁻³), so its beam swings a little further.
+`test_corotated_fem` runs the demo's block for one second with the same parameters: 10 × 3 × 3 cubes of 10 cm, E = 5 MPa, ν = 0.33, 1000 kg/m³, plastic, held at x = 0. The positions are compared with ones recorded from the demo itself. They agree to 4 mm, with a tip sag of 2.8 cm. The difference is not the rotation: with the demo's Gram–Schmidt rotation the core still differs by as much. It comes from the solver. The demo stopped its conjugate gradients after 20 iterations, before they converged, and a solve that stops early damps the motion. With the demo's stopping rule the core comes within 0.9 mm. The core solves to its tolerance (relative residual $10^{⁻³}$), so its beam swings a little further.
 
-After settling, the beam sags 2.8 cm. An Euler–Bernoulli cantilever would sag wL⁴/(8EI) = 3.3 cm: linear tetrahedra are a little too stiff in bending, as is well known.
+After settling, the beam sags 2.8 cm. An Euler–Bernoulli cantilever would sag $\frac{w L^4}{8 E I} = 3.3$ cm: linear tetrahedra are a little too stiff in bending, as is well known.
 
 ## In the app
 
@@ -65,9 +69,9 @@ The GPU version, after Rodriguez-Navarro and Susin (VRIPHYS 2006), is planned fo
 
 **Display > Elements** in both apps, shown when Corotated FEM is the method, is a debug view of the finite elements. `CorotatedFem::ElementStates` gives the following for each element:
 
-* its rotation R;
-* the size of its corotated strain, |sym(Rᵀ F) - I|;
-* the von Mises stress of its linear stress λ tr(ε) I + 2μ ε (plane stress for the membranes);
+* its rotation $R$;
+* the size of its corotated strain, $\lambda \,\mathrm{tr}(\varepsilon) I + 2\mu \varepsilon$;
+* the von Mises stress of its linear stress $\lambda \,\mathrm{tr}(\boldsymbol{\varepsilon})\mathbf{I} + 2\mu\boldsymbol{\varepsilon}$ (plane stress for the membranes);
 * its plastic strain;
 * its volume (area) over its rest volume;
 * the angle it has turned from its rest orientation.
@@ -100,4 +104,4 @@ The beam's stress is largest at its held end, along its top and bottom, as a can
 6. J. F. O'Brien, A. W. Bargteil and J. K. Hodgins, "Graphical Modeling and Animation of Ductile Fracture", SIGGRAPH 2002, pp. 291–294.
 7. D. Baraff and A. Witkin, "Large Steps in Cloth Simulation", SIGGRAPH 1998, pp. 43–54.
 
-_Last modified: 17 December 2026_
+_Last modified: 23 December 2026_

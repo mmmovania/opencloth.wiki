@@ -4,10 +4,12 @@ Explicit (forward) Euler is the simplest integrator: every quantity moves on wit
 
 The cloth is the mass-spring cloth: a spring on every structural and shear edge and between the ends of every bending triple, with stiffness ks and damping kd along the spring, plus gravity, air drag and the mouse spring (`MakeSprings()`, `ComputeForces()`). With f the force on a particle at the start of the step:
 
-```
-x_{n+1} = x_n + h v_n
-v_{n+1} = v_n + h f(x_n, v_n) / m
-```
+$$
+\begin{aligned}
+x_{n+1} &= x_n + h v_n \\
+v_{n+1} &= v_n + h \frac{f(x_n, v_n)}{m}
+\end{aligned}
+$$
 
 Both updates use the old state, so the position moves with the old velocity. `IntegrateExplicitEuler()` does exactly this, in the 0.1 demo's order of operations, so the core gives the demo's positions to the last bit in float (`test_solvers`).
 
@@ -15,7 +17,7 @@ Both updates use the old state, so the position moves with the old velocity. `In
 
 ## Why it needs small steps
 
-Explicit Euler multiplies a mode e^{λt} by R = 1 + hλ each step. It is stable only while |1 + hλ| ≤ 1, the disk of radius 1 round −1 in the plane of hλ. An undamped spring has λ = ±iω, on the imaginary axis, outside that disk for any h: without damping explicit Euler always adds energy. The springs' damping kd pulls the modes into the disk, but kd is per spring while the particles get lighter on a finer grid, so the damping rate per kilogram grows as quads², and a fine cloth's overdamped mode λ ≈ −d needs h·d ≤ 2. With the default 48 substeps, explicit Euler blows up from 37 quads per side.
+Explicit Euler multiplies a mode $e^{\lambda t}$ by $R = 1 + h\lambda$ each step. It is stable only while $|1 + h\lambda| ≤ 1$, the disk of radius 1 round −1 in the plane of $h\lambda$. An undamped spring has $\lambda = \pm\iota\omega$, on the imaginary axis, outside that disk for any h: without damping explicit Euler always adds energy. The springs' damping $k_d$ pulls the modes into the disk, but $k_d$ is per spring while the particles get lighter on a finer grid, so the damping rate per kilogram grows as quads², and a fine cloth's overdamped mode $\lambda ≈ −d$ needs $h·d ≤ 2$. With the default 48 substeps, explicit Euler blows up from 37 quads per side.
 
 The app's **auto substeps** (on by default) finds the springs' largest damping and stiffness rates by power iteration (`MaxSpringRates()`), turns them into the largest stable step (`ExplicitStableStep()`), and raises the substeps to it with a 5 % margin. The Stability tab of "plots" draws the region and the cloth's stiffest mode; see *Stable steps* on the [[OpenCloth App]] page, and [[Semi-Implicit Euler]], which reorders the two updates and is stable on undamped springs.
 
@@ -38,4 +40,4 @@ Even when stable, springs soft enough for a cheap step stretch visibly. The demo
 2. X. Provot, "Deformation Constraints in a Mass-Spring Model to Describe Rigid Cloth Behavior", Graphics Interface 1995.
 3. E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I*, Springer (regions of stability of Runge-Kutta methods).
 
-_Last modified: 20 December 2026_
+_Last modified: 23 December 2026_
