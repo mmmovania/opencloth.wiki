@@ -94,6 +94,8 @@ The beam's stress is largest at its held end, along its top and bottom, as a can
 * `app/methods/corotated_fem_method.cpp`, `web/app/core.js` (`CorotatedFem`), `web/app/methods.js`
 * `core/tests/test_corotated_fem.cpp`
 
+On the GPU, the cloth's membranes on GPU Implicit Euler's solver: [[Corotated FEM on the GPU]].
+
 ## References
 
 1. K. Erleben, J. Sporring, K. Henriksen and H. Dohlmann, *Physics-Based Animation*, Charles River Media, 2005, chapter 10.
@@ -104,4 +106,4 @@ The beam's stress is largest at its held end, along its top and bottom, as a can
 6. J. F. O'Brien, A. W. Bargteil and J. K. Hodgins, "Graphical Modeling and Animation of Ductile Fracture", SIGGRAPH 2002, pp. 291–294.
 7. D. Baraff and A. Witkin, "Large Steps in Cloth Simulation", SIGGRAPH 1998, pp. 43–54.
 
-_Last modified: 23 December 2026_
+_Last modified: 24 December 2026_

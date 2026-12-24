@@ -58,4 +58,6 @@ Later, the slide over the ellipsoid amplifies the rounding: on the CPU alone, mo
 
 Implicit Euler pays for its stability with the solver: about four times the passes of GPU PBD at the defaults. Its passes, though, do not grow with the springs' stiffness or the grid's fineness the way the explicit substeps do, and the paper measures its FEM version on the GPU at about 9 times the speed of the CPU (171 against 19 frames a second on a 64×64 cloth, 2006 hardware).
 
+The same solver with the paper's own finite elements is [[Corotated FEM on the GPU]].
+
 _Last modified: 24 December 2026_

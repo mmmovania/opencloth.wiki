@@ -40,6 +40,7 @@
   * [[Projective Dynamics on the GPU]]
   * [[VBD on the GPU]]
   * [[AVBD on the GPU]]
+  * [[Corotated FEM on the GPU]]
   * [[Self-Collision on the GPU]]
 * *GPU Compute*
 * *WebGPU*
