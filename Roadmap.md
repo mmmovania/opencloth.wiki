@@ -62,7 +62,7 @@ Current solvers next to the 0.1 ones, all on the shared energy layer and the 0.3
 * XPBD, and small-steps XPBD (Macklin et al. 2016, 2019). A small step from PBD, so it is the first test of the shared layer. (done, see [[XPBD]])
 * strain based dynamics (Müller et al. 2014; #61), from the author's Game Engine Gems 3 chapter: PBD on the strain tensor, anisotropic (done, see [[Strain Based Dynamics]])
 * Vertex Block Descent (Chen et al. 2024): graph colouring and per-vertex Newton steps, with collision through the 0.3 contacts (done, see [[Vertex Block Descent]]; in GLSL too, see [[VBD on the GPU]])
-* Augmented Vertex Block Descent (Giles et al. 2025; #62): hard constraints by an augmented Lagrangian, an inextensible cloth, hard contacts with Coulomb friction (done, see [[Augmented Vertex Block Descent]]; moved here from 0.5)
+* Augmented Vertex Block Descent (Giles et al. 2025; #62): hard constraints by an augmented Lagrangian, an inextensible cloth, hard contacts with Coulomb friction (done, see [[Augmented Vertex Block Descent]]; moved here from 0.5; in GLSL too, see [[AVBD on the GPU]])
 * Projective Dynamics (Bouaziz et al. 2014), starting with fast mass-spring (Liu et al. 2013), with a prefactored sparse Cholesky in the core (done, see [[Projective Dynamics]]; the grid's and the beam's matrices are banded, so the core's banded Cholesky factorization does it)
 * Efficient Simulation of Inextensible Cloth (Goldenthal et al. 2007): the warp and weft as constraints, enforced by fast projection, a velocity filter of Newton steps with one sparse solve each (done, see [[Efficient Simulation of Inextensible Cloth]]; added before the comparison)
 * comparing the solvers (#60): the same scenes for every method, the error a time budget buys on the same springs, stretch against cost, resolution, a stretch plot next to the timing plots in both apps, and the results in the wiki (done, see [[Solver Comparison]])
@@ -95,7 +95,7 @@ A feasibility study (23 December 2026) found every method through VBD and AVBD f
 *Solvers (each with a CPU twin)*
 * explicit Euler, semi-implicit Euler and IMEX (its fixed filter by conjugate gradients) (#77)
 * XPBD (the springs in 12 groups that share no particle, one pass each, the multipliers in textures, a Jacobi option; done, see [[XPBD on the GPU]]) and strain based dynamics (the triangles in 8 groups that share no particle and the bending triples in 6, one pass each, or Jacobi; done, see [[SBD on the GPU]]) (#78)
-* Vertex Block Descent and its augmented form: one pass per colour, a 3 x 3 Newton step per particle, the self-collision's contacts as per-particle terms (#79; VBD done, five colours on the grid, see [[VBD on the GPU]]; AVBD next)
+* Vertex Block Descent and its augmented form: one pass per colour, a 3 x 3 Newton step per particle, the self-collision's contacts as per-particle terms (#79; done, five colours on the grid, see [[VBD on the GPU]] and [[AVBD on the GPU]])
 * projective dynamics: the global step by Jacobi with Chebyshev acceleration (Wang 2015; Wang and Yang 2016), in place of the prefactored matrix: one pass an iteration with the local step, rho from a bound (done, see [[Projective Dynamics on the GPU]]) (#80)
 * corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006) (#52)
 * meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81)

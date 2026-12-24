@@ -69,10 +69,12 @@ Defaults: α 0.9, β 10, γ 0.99, k_start 1 (× m/h²), k_max 10⁹. With α 0.5
 
 `demos/avbd` is the inextensible cloth. I switches the springs back to 500 N/m, and Up and Down change the iterations. The title shows the largest stretch.
 
+On the GPU, its state in textures and a pass for the dual step: [[AVBD on the GPU]].
+
 ## References
 
 1. C. Giles, E. Diaz and C. Yuksel, "Augmented Vertex Block Descent", ACM Transactions on Graphics 44(4), SIGGRAPH 2025, article 90.
 2. A. H. Chen, Z. Liu, Y. Yang and C. Yuksel, "Vertex Block Descent", ACM Transactions on Graphics 43(4), SIGGRAPH 2024, article 116.
 3. J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd edition, Springer 2006, chapter 17: the augmented Lagrangian method.
 
-_Last modified: 23 December 2026_
+_Last modified: 24 December 2026_

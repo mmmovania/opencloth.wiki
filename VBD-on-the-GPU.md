@@ -76,6 +76,8 @@ With the defaults (10 substeps of 2 iterations), a 1/60 s step is 120 passes: 10
 | energies | springs or StVK, contacts, self-contacts | springs or StVK, contacts; GPU PBD's self-collision | springs or strain projections |
 | passes per 1/60 s (defaults) | — | 120 | 110 |
 
+Its augmented form, with hard springs and contacts, is [[AVBD on the GPU]].
+
 ## References
 
 1. A. H. Chen, Z. Liu, Y. Yang and C. Yuksel, **"Vertex Block Descent"**, *ACM Transactions on Graphics* 43(4) (SIGGRAPH 2024), article 116 ([doi:10.1145/3658179](https://doi.org/10.1145/3658179)): the method, graph colouring for the GPU, the per-vertex Newton step, penalty contacts with friction, the initial guesses.
