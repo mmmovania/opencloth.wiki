@@ -6,40 +6,42 @@ It is the 0.1 demo `OpenCloth_MeshlessFEM`, after Müller, Keiser, Nealen, Pauly
 
 ## Setting up the phyxels
 
-Everything here is computed once, from the rest positions X. For each phyxel i, with xᵢⱼ = Xⱼ - Xᵢ for each of its k nearest neighbours j (k = 10):
+Everything here is computed once, from the rest positions $X$. For each phyxel $i$, with $X_{ij} = X_j - X_i$ for each of its $k$ nearest neighbours $j (k = 10)$:
 
-```
-rᵢ   = the mean distance to the neighbours,    hᵢ = 3 rᵢ   (the kernel's support)
-wᵢⱼ  = 315 / (64 π hᵢ⁹) · (hᵢ² - |xᵢⱼ|²)³                  (the poly6 kernel)
-mᵢ   = s · rᵢ³ · ρ,    s = the mean over i of 1 / Σⱼ rⱼ³ wᵢⱼ
-ρᵢ   = Σⱼ mⱼ wᵢⱼ,      Vᵢ = mᵢ / ρᵢ
-Aᵢ   = Σⱼ xᵢⱼ xᵢⱼᵀ wᵢⱼ                                     (the moment matrix)
-dⱼ   = Aᵢ⁻¹ xᵢⱼ wᵢⱼ,    dᵢ = -Σⱼ dⱼ
-```
+$$
+\begin{aligned}
+r_i &= \text{the mean distance to the neighbours}, \quad h_i = 3 r_i \quad \text{(the kernel's support)} \\
+w_{ij} &= \frac{315}{64 \pi h_i^9} \left(h_i^2 - |x_{ij}|^2\right)^3 \quad \text{(the poly6 kernel)} \\
+m_i &= s \cdot r_i^3 \cdot \rho, \quad s = \text{the mean over } i \text{ of } \frac{1}{\sum_j r_j^3 w_{ij}} \\
+\rho_i &= \sum_j m_j w_{ij}, \quad V_i = \frac{m_i}{\rho_i} \\
+A_i &= \sum_j x_{ij} x_{ij}^T w_{ij} \quad \text{(the moment matrix)} \\
+d_j &= A_i^{-1} x_{ij} w_{ij}, \quad d_i = -\sum_j d_j
+\end{aligned}
+$$
 
-The scaling factor s is chosen so that the density estimate ρᵢ comes out near the material's density ρ. If the neighbours are nearly coplanar, Aᵢ is nearly singular. It is then regularised (a small multiple of its trace added to the diagonal), as section 3.3 of the paper suggests.
+The scaling factor $s$ is chosen so that the density estimate $\rho_i$ comes out near the material's density $\rho$. If the neighbours are nearly coplanar, $A_i$ is nearly singular. It is then regularised (a small multiple of its trace added to the diagonal), as section 3.3 of the paper suggests.
 
 `NearestNeighbours()` finds the k nearest by brute force and takes neighbours at the same distance in the order of their indices. You can also give `Init()` neighbour lists of your own.
 
 ## A step
 
-With the displacements u = x - X, moving least squares fits a linear displacement field around each phyxel. Its gradient gives the deformation gradient:
+With the displacements $u = x - X$, moving least squares fits a linear displacement field around each phyxel. Its gradient gives the deformation gradient:
 
-```
-Jᵢ = I + Σⱼ (uⱼ - uᵢ) dⱼᵀ
-```
+$$J_i = I + \sum_j (u_j - u_i) d_j^T$$
 
 Then the strain, the stress and the forces:
 
-```
-ε  = JᵀJ - I                      (Green's strain, doubled, as the paper writes it)
-σ  = C ε                          (isotropic: Young's modulus E, Poisson's ratio ν)
-Fₑ = -2 Vᵢ Jᵢ σᵢ                  (elastic)
-Fᵥ = -Vᵢ kᵥ (det Jᵢ - 1) cof Jᵢ   (volume conservation)
-fⱼ += (Fₑ + Fᵥ) dⱼ,    fᵢ += (Fₑ + Fᵥ) dᵢ
-```
+$$
+\begin{aligned}
+\varepsilon &= J^T J - I \quad \text{(Green's strain, doubled, as the paper writes it)} \\
+\sigma &= C \varepsilon \quad \text{(isotropic: Young's modulus } E\text{, Poisson's ratio } \nu\text{)} \\
+F_e &= -2 V_i J_i \sigma_i \quad \text{(elastic)} \\
+F_v &= -V_i k_v (\det J_i - 1) \text{cof}\, J_i \quad \text{(volume conservation)} \\
+f_j &\mathrel{+}= (F_e + F_v) d_j, \quad f_i \mathrel{+}= (F_e + F_v) d_i
+\end{aligned}
+$$
 
-Fᵥ is the gradient of Vᵢ kᵥ (det Jᵢ - 1)² / 2, so it pushes each phyxel's volume back towards its rest volume. Gravity, damping and the mouse spring are added, and the particles move by leapfrog (velocity Verlet): the positions with the forces at the start of the step, then the velocities with the mean of those forces and the forces at the new positions. Fixed phyxels do not move.
+$F_v$ is the gradient of $\frac{1}{2} V_i k_v (\det J_i - 1)^2$, so it pushes each phyxel's volume back towards its rest volume. Gravity, damping and the mouse spring are added, and the particles move by leapfrog (velocity Verlet): the positions with the forces at the start of the step, then the velocities with the mean of those forces and the forces at the new positions. Fixed phyxels do not move.
 
 Leapfrog is explicit, so the step has to be short for the stiffness. The 0.1 demo takes 10 steps a frame.
 
@@ -87,7 +89,7 @@ Nearly incompressible material is the expensive case: as ν approaches 0.5 the s
 **Display > Phyxels** in both apps, shown when Meshless FEM is the method, is a debug view. `MeshlessFem::PhyxelStates` gives the following for each phyxel:
 
 * its deformation gradient J and its rotation (the polar decomposition of J);
-* the size of its Green strain, |JᵀJ - I| / 2;
+* the size of its Green strain, $\frac{1}{2} |J^T J - I|$;
 * the von Mises stress of σ;
 * det J, its volume over its rest volume;
 * the angle it has turned.
@@ -106,4 +108,4 @@ The view can show these in three ways:
 2. M. Gross and H. Pfister (eds.), *Point-Based Graphics*, Morgan Kaufmann 2007, chapter 7.
 3. M. Müller, D. Charypar and M. Gross, "Particle-Based Fluid Simulation for Interactive Applications", Symposium on Computer Animation 2003 (the poly6 kernel).
 
-_Last modified: 21 December 2026_
+_Last modified: 24 December 2026_
