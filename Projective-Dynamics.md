@@ -91,4 +91,6 @@ It takes the [[Wind]]. `demos/pd` is the cloth on the springs. M switches to str
 3. H. Wang, "A Chebyshev Semi-Iterative Approach for Accelerating Projective and Position-based Dynamics", ACM Transactions on Graphics 34(6), SIGGRAPH Asia 2015.
 4. A. H. Chen, Z. Liu, Y. Yang and C. Yuksel, "Vertex Block Descent", ACM Transactions on Graphics 43(4), SIGGRAPH 2024, article 116.
 
-_Last modified: 23 December 2026_
+On the GPU, each iteration one pass with one Jacobi sweep of the global step and Chebyshev acceleration: [[Projective Dynamics on the GPU]].
+
+_Last modified: 24 December 2026_

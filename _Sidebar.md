@@ -36,6 +36,7 @@
 * [[IMEX on the GPU]]
 * [[XPBD on the GPU]]
 * [[SBD on the GPU]]
+* [[Projective Dynamics on the GPU]]
 * [[Self-Collision on the GPU]]
 
 **Addon Features**
