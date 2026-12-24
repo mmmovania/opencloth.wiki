@@ -24,7 +24,7 @@ xᵢ += Hᵢ⁻¹ fᵢ        (skipped when det Hᵢ is about 0)
 
 The sums run over the energies Eⱼ the particle is part of: its springs, triangles or tetrahedra. Each update lowers G, or nearly, so a step that is cut short after a few iterations is still stable. The cloth then loses energy instead of gaining it.
 
-**Colours.** The particles are coloured so that no energy has two particles of one colour. Those of a colour then do not depend on each other: their order does not matter, and on a GPU they could all move at once. The core colours them greedily, each particle taking the lowest colour none of its neighbours has. The springs, which reach two particles along a row, need 7 colours on the grid; StVK triangles need 5, and the soft body's tetrahedra 5. Display > Vertex colours (VBD) in the app draws each particle's share of the surface in its colour, as in the picture.
+**Colours.** The particles are coloured so that no energy has two particles of one colour. Those of a colour then do not depend on each other: their order does not matter, and on a GPU they all move at once (see [[VBD on the GPU]], where the grid needs only 5 colours). The core colours them greedily, each particle taking the lowest colour none of its neighbours has. The springs, which reach two particles along a row, need 7 colours on the grid; StVK triangles need 5, and the soft body's tetrahedra 5. Display > Vertex colours (VBD) in the app draws each particle's share of the surface in its colour, as in the picture.
 
 ## In OpenCloth
 
@@ -107,4 +107,4 @@ It takes the [[Wind]]. With the same substeps and iterations, a VBD step costs a
 3. E. Sifakis and J. Barbič, "FEM Simulation of 3D Deformable Solids", SIGGRAPH 2012 course notes.
 4. M. Macklin, M. Müller and N. Chentanez, "XPBD: Position-Based Simulation of Compliant Constrained Dynamics", Motion in Games 2016.
 
-_Last modified: 23 December 2026_
+_Last modified: 24 December 2026_

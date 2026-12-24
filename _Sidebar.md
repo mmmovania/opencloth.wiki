@@ -38,6 +38,7 @@
   * [[XPBD on the GPU]]
   * [[SBD on the GPU]]
   * [[Projective Dynamics on the GPU]]
+  * [[VBD on the GPU]]
   * [[Self-Collision on the GPU]]
 * *GPU Compute*
 * *WebGPU*
