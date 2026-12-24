@@ -36,7 +36,7 @@ $$
 \varepsilon &= J^T J - I \quad \text{(Green's strain, doubled, as the paper writes it)} \\
 \sigma &= C \varepsilon \quad \text{(isotropic: Young's modulus } E\text{, Poisson's ratio } \nu\text{)} \\
 F_e &= -2 V_i J_i \sigma_i \quad \text{(elastic)} \\
-F_v &= -V_i k_v (\det J_i - 1) \operatorname{cof} J_i \quad \text{(volume conservation)} \\
+F_v &= -V_i k_v (\det J_i - 1) \text{cof}\, J_i \quad \text{(volume conservation)} \\
 f_j &\mathrel{+}= (F_e + F_v) d_j, \quad f_i \mathrel{+}= (F_e + F_v) d_i
 \end{aligned}
 $$
