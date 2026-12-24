@@ -28,8 +28,8 @@
 * [[Efficient Simulation of Inextensible Cloth]]
 * [[Incremental Potential Contact]]
 
-**GPU Implementations (GLSL)**
-*GLSL*
+### GPU Implementations 
+## GLSL
 * [[Verlet Integration on the GPU]]
 * [[Position-Based Cloth on the GPU]]
 * [[Implicit Euler on the GPU]]
@@ -39,8 +39,8 @@
 * [[SBD on the GPU]]
 * [[Projective Dynamics on the GPU]]
 * [[Self-Collision on the GPU]]
-*GPU Compute*
-*WebGPU*
+## GPU Compute
+## WebGPU
 
 **Addon Features**
 * [[Wind]]
