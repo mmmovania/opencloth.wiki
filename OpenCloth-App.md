@@ -25,6 +25,7 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 | IPC | incremental potential contact (Li et al. 2020; C-IPC, Li et al. 2021): implicit Euler's step as the minimum of the incremental potential with a barrier on every contact, by Newton's method and a line search that never lets the cloth pass through itself; lagged friction, the cloth's thickness; its contacts are its own (no collision pass); see [[Incremental Potential Contact]] | 2 substeps, d̂ 1 cm, κ from the masses, ks 500/500/600 N/m |
 | GPU PBD (GLSL) | Jakobsen's position-based Verlet in GLSL fragment shaders, after Simon Green (GDC 2003): see [[Position-Based Cloth on the GPU]] | 4 substeps of 20 Jacobi passes, relaxation 1.5, damping 0.99 |
 | GPU Implicit Euler (GLSL) | backward Euler for the springs, conjugate gradients in fragment shaders after Rodriguez-Navarro and Susin (VRIPHYS 2006): see [[Implicit Euler on the GPU]] | as implicit Euler: 2 substeps of 50 iterations, kd -2 |
+| GPU Explicit Euler (GLSL), GPU Semi-implicit Euler (GLSL) | the mass-spring cloth with explicit or semi-implicit Euler in fragment shaders, one pass a substep and strain limiting: see [[Explicit Euler on the GPU]] | as explicit Euler (48 substeps, kd -1) or semi-implicit Euler (24 substeps, kd -0.25), auto substeps |
 | GPU Mass Spring Verlet (GLSL) | mass-spring forces and position Verlet in GLSL fragment shaders, after the 0.1 demo `OpenCloth_Verlet_GLSL(GPGPU)`: see [[Verlet Integration on the GPU]] | as Verlet: 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
 
 The three GPU methods simulate the cloth in float textures and draw it straight from them; the positions come back to the CPU only to pick a particle. Their panels show the GPU time per step.
@@ -114,4 +115,4 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 
-_Last modified: 23 December 2026_
+_Last modified: 24 December 2026_

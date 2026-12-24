@@ -32,6 +32,7 @@
 * [[Verlet Integration on the GPU]]
 * [[Position-Based Cloth on the GPU]]
 * [[Implicit Euler on the GPU]]
+* [[Explicit Euler on the GPU]]
 
 **Addon Features**
 * [[Wind]]

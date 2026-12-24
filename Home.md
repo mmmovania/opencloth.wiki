@@ -43,7 +43,8 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | `demos/esic` | Efficient simulation of inextensible cloth (Goldenthal et al. 2007): the warp and weft as constraints, held within 0.1 % by fast projection; also in both apps — see [[Efficient Simulation of Inextensible Cloth]] |
 | IPC in both apps (`opencloth/ipc.h`) | Incremental potential contact (Li et al. 2020; C-IPC 2021): a barrier on every contact and a line search that never lets the cloth pass through itself, with friction — see [[Incremental Potential Contact]] |
 | OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
-| WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet and GPU Implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
+| OpenCloth_ExplicitEuler_GLSL(GPGPU), OpenCloth_SemiImplicit_GLSL(GPGPU) (`demos/explicit_glsl`) | The mass-spring cloth with explicit and semi-implicit Euler in GLSL fragment shaders, the 0.1 demos on the GPU; also GPU Explicit Euler and GPU Semi-implicit Euler in both apps — see [[Explicit Euler on the GPU]] |
+| WebGL (`web/`) | mass-spring cloth in the browser with three.js r187 (ES modules: `cloth.js` simulation, `app.js` scene and mouse dragging), plain and textured; GPU PBD, GPU Mass Spring Verlet, GPU Implicit Euler, GPU Explicit Euler and GPU Semi-implicit Euler in GLSL fragment shaders (`WebGLOpenClothGPU.html`, `WebGLOpenClothGPUMassSpring.html`, `WebGLOpenClothGPUImplicit.html`, `WebGLOpenClothGPUExplicit.html`, `WebGLOpenClothGPUSemiImplicit.html`); and the [[OpenCloth App]] in WebGL (`WebGLOpenClothApp.html`) |
 
 ## Pages
 
@@ -88,4 +89,4 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 22 December 2026_
+_Last modified: 24 December 2026_
