@@ -44,6 +44,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | IPC in both apps (`opencloth/ipc.h`) | Incremental potential contact (Li et al. 2020; C-IPC 2021): a barrier on every contact and a line search that never lets the cloth pass through itself, with friction — see [[Incremental Potential Contact]] |
 | OpenCloth_ImplicitEuler_GLSL(GPGPU) (`demos/implicit_glsl`) | Implicit Euler and conjugate gradients in GLSL fragment shaders, after Rodriguez-Navarro and Susin (VRIPHYS 2006); also GPU Implicit Euler in both apps — see [[Implicit Euler on the GPU]] |
 | OpenCloth_CorotatedFEM_GLSL(GPGPU) (`demos/implicit_glsl`) | Corotated linear FEM cloth (Etzmuss et al. 2003) in GLSL fragment shaders, on the GPU implicit Euler of Rodriguez-Navarro and Susin (VRIPHYS 2006), each triangle's rotation once a step; also GPU Corotated FEM in both apps — see [[Corotated FEM on the GPU]] |
+| OpenCloth_MeshlessFEM_GLSL(GPGPU) (`demos/meshless_glsl`) | Meshless FEM (Müller et al. 2004) in GLSL fragment shaders on the 0.1 demo's block: the phyxels a texel each, their neighbours in index textures; also GPU Meshless FEM in both apps — see [[Meshless FEM on the GPU]] |
 | OpenCloth_ExplicitEuler_GLSL(GPGPU), OpenCloth_SemiImplicit_GLSL(GPGPU), OpenCloth_Midpoint_GLSL(GPGPU), OpenCloth_RK4_GLSL(GPGPU) (`demos/explicit_glsl`) | The mass-spring cloth with explicit Euler, semi-implicit Euler, midpoint and RK4 in GLSL fragment shaders, the 0.1 demos on the GPU; also GPU Explicit Euler, GPU Semi-implicit Euler, GPU Midpoint and GPU RK4 in both apps — see [[Explicit Euler on the GPU]] |
 | OpenCloth_IMEX_GLSL(GPGPU) (`demos/imex_glsl`) | Implicit-explicit integration (Desbrun et al. 1999) in GLSL fragment shaders, the filter by conjugate gradients; also GPU IMEX in both apps — see [[IMEX on the GPU]] |
 | OpenCloth_PD_GLSL(GPGPU) (`demos/pd_glsl`) | Projective dynamics (Bouaziz et al. 2014) in GLSL fragment shaders, each iteration the local projections and one Jacobi sweep of the global step, with Chebyshev acceleration (Wang 2015); also GPU PD in both apps — see [[Projective Dynamics on the GPU]] |
@@ -96,4 +97,4 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 
 If OpenCloth has helped your research or project, please let us know by opening an issue on GitHub; we would like to hear how it helped.
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

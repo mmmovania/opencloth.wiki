@@ -34,6 +34,7 @@ Each method runs the 0.1 demos' scene (a 4 m cloth held at two corners above an 
 | GPU VBD (GLSL) | VBD in fragment shaders: y, each particle's contact at y, then each iteration five passes, one a colour ((i + 2j) mod 5), each particle of the colour a Newton step on its 3 × 3 block (the springs, or StVK triangles with the bending springs, the mouse, a penalty contact with friction); GPU PBD's self-collision: see [[VBD on the GPU]] | as VBD: 10 substeps of 2 iterations, the springs 500/500/600 N/m, kd -0.25 |
 | GPU AVBD (GLSL) | AVBD in fragment shaders: GPU VBD's passes with the structural and shear springs hard, the bending springs ramped, the contacts hard with the friction cone; each constraint's penalty and multiplier in textures, warm started once a substep and updated after each iteration by passes of their own: see [[AVBD on the GPU]] | as AVBD: 20 substeps of 2 iterations |
 | GPU Corotated FEM (GLSL) | Corotated FEM's cloth in fragment shaders on GPU Implicit Euler's solver: each triangle's rotation once a step, the membranes gathered by each particle from its 6 triangles in b and in every product A w, the bending springs; plain conjugate gradients: see [[Corotated FEM on the GPU]] | as Corotated FEM's cloth: 4 substeps of 50 iterations |
+| GPU Meshless FEM (GLSL) | Meshless FEM in fragment shaders on the soft body: each phyxel's F from its neighbours' index list, each particle's force gathered from its holders' list; leapfrog: see [[Meshless FEM on the GPU]] | as Meshless FEM: 16 substeps |
 | GPU Mass Spring Verlet (GLSL) | mass-spring forces and position Verlet in GLSL fragment shaders, after the 0.1 demo `OpenCloth_Verlet_GLSL(GPGPU)`: see [[Verlet Integration on the GPU]] | as Verlet: 24 substeps (more if needed), kd -0.25, air drag -1.25 /s |
 
 The three GPU methods simulate the cloth in float textures and draw it straight from them; the positions come back to the CPU only to pick a particle. Their panels show the GPU time per step.
@@ -123,4 +124,4 @@ It has everything the C++ app has: the method selector, the sliders, pause, step
 * **CMake:** built with everything else; run `build/bin/OpenCloth_App`. GLFW is built from `dep/glfw` unless GLFW 3.3 or later is installed. On Linux that needs the X11 development headers: `sudo apt install libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev`. `-DOPENCLOTH_APP=OFF` leaves the app out.
 * **Without a screen:** `--method N` starts with method N, `--frames N` quits after N frames (stepping exactly 1/60 s each), and `--screenshot file.ppm` saves the last frame. Under Linux, `xvfb-run` provides a virtual display.
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

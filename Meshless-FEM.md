@@ -102,10 +102,12 @@ The view can show these in three ways:
 
 `demos/meshless_fem` shows the 0.1 demo's block. L shows the neighbour links, and J each phyxel's J as its three columns, as the 0.1 demo's Jacobian view did.
 
+On the GPU, its neighbours in index textures: [[Meshless FEM on the GPU]].
+
 ## References
 
 1. M. Müller, R. Keiser, A. Nealen, M. Pauly, M. Gross and M. Alexa, "Point Based Animation of Elastic, Plastic and Melting Objects", Symposium on Computer Animation 2004, pp. 141–151.
 2. M. Gross and H. Pfister (eds.), *Point-Based Graphics*, Morgan Kaufmann 2007, chapter 7.
 3. M. Müller, D. Charypar and M. Gross, "Particle-Based Fluid Simulation for Interactive Applications", Symposium on Computer Animation 2003 (the poly6 kernel).
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

@@ -98,7 +98,7 @@ A feasibility study (23 December 2026) found every method through VBD and AVBD f
 * Vertex Block Descent and its augmented form: one pass per colour, a 3 x 3 Newton step per particle, the self-collision's contacts as per-particle terms (#79; done, five colours on the grid, see [[VBD on the GPU]] and [[AVBD on the GPU]])
 * projective dynamics: the global step by Jacobi with Chebyshev acceleration (Wang 2015; Wang and Yang 2016), in place of the prefactored matrix: one pass an iteration with the local step, rho from a bound (done, see [[Projective Dynamics on the GPU]]) (#80)
 * corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006) (#52; done, see [[Corotated FEM on the GPU]])
-* meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81)
+* meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81; meshless FEM done, see [[Meshless FEM on the GPU]]; the tetrahedra next)
 * the contact scenes' rows for every GPU method in [[Contact Benchmarks]], with times from a desktop GPU
 
 ### 0.65: Every method on GPU compute
@@ -145,4 +145,4 @@ Every CPU method and the whole collision pass of 0.5 on compute shaders, which h
 
 Not planned for now: adaptive remeshing (ARCSim, Narain, Samii and O'Brien 2012) and adaptive FEM (they change the mesh, and the refitted BVH and the constraints assume it does not change), asynchronous contact mechanics (Harmon et al. 2009), variational integrators beyond those OpenCloth has (Verlet and semi-implicit Euler are variational; Kharevych et al. 2006), shell FEM after Green and Naghdi, yarn-level cloth (Kaldor, James and Marschner 2008; Cirio et al. 2014), and SOCP-based PBD. They may come back once the methods above are in.
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_
