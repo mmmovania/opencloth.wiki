@@ -30,6 +30,7 @@ All demos simulate the same kind of mass-spring (or FEM) cloth pinned at two cor
 | OpenCloth_PBD_SelfCollision_CCD | Position based dynamics with self-collision by continuous collision detection; hanging cloth, ribbon around a turning cylinder, cloth on a rotating sphere and falling ribbon scenes — see [[PBD Self-Collision with CCD]] |
 | OpenCloth_CoRotated_Linear_FEM (`demos/corotated_fem`) | Co-rotated linear FEM with plasticity; for cloth triangles too, and in both apps — see [[Corotated FEM]] |
 | OpenCloth_MeshlessFEM (`demos/meshless_fem`) | Meshless FEM (Müller et al. 2004): a block of points (phyxels) with no mesh; also in both apps, for the soft body — see [[Meshless FEM]] |
+| OpenCloth_Demo_meshless_cloth (`demos/meshless_cloth`) | Meshless cloth (Yuan et al. 2009): the cloth a Kirchhoff-Love thin shell interpolated by radial basis functions in its (u, v) plane, no springs and no triangles; also in both apps (method 15) — see [[Meshless Cloth]] |
 | OpenCloth_Verlet_GLSL(GPGPU) | Verlet integration on the GPU with GLSL — see [[Verlet Integration on the GPU]] |
 | OpenCloth_Verlet_CUDA_GLSL_OPENCL_CPU | The same Verlet cloth on CPU, GLSL, CUDA and OpenCL, switchable at run time |
 | OpenCloth_PBD_GLSL(GPGPU) (`demos/pbd_glsl`) | Position-based Verlet in GLSL fragment shaders after Simon Green, "Stupid OpenGL Shader Tricks" (GDC 2003); also GPU PBD in both apps — see [[Position-Based Cloth on the GPU]] |

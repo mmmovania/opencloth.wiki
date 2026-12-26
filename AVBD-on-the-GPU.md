@@ -1,6 +1,6 @@
 Augmented vertex block descent in GLSL fragment shaders: **GPU AVBD** (#79). Augmented VBD [1] adds an augmented Lagrangian to vertex block descent [2]: each constraint gets a penalty stiffness k and a Lagrange multiplier λ, so that constraints can be hard (infinitely stiff) without making the steps unstable, very stiff springs converge, and contacts are hard with Coulomb friction. The CPU method is [[Augmented Vertex Block Descent]]; GPU AVBD is GPU VBD's passes (see [[VBD on the GPU]]) with this state kept in textures.
 
-* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUAVBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUAVBD.html)), and as the method **GPU AVBD (GLSL)** of the web app ([27](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=27)). It uses `web/app/gpu_method.js` (`GpuAvbd`; three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUAVBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUAVBD.html)), and as the method **GPU AVBD (GLSL)** of the web app ([28](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=28)). It uses `web/app/gpu_method.js` (`GpuAvbd`; three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `OpenCloth_AVBD_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_AVBD_GLSL_GPGPU` with CMake): `demos/vbd_glsl/main.cpp` built with `OPENCLOTH_AVBD` (or the VBD demo with `--avbd`), and the same method in the C++ app. It uses `demos/common/gpu_vbd.h` with `augmented` (OpenGL 3.3).
 
 The shaders are in `shaders/vbd/`, shared with GPU VBD and written once for both apps. `opencloth::GridVbd` with `augmented` (`core/include/opencloth/grid_vbd.h`, and `GridVbd` in `web/app/core.js`) computes the same on the CPU, operation for operation.
@@ -71,4 +71,4 @@ With the defaults (20 substeps of 2 iterations), a substep is 19 passes: y, the 
 1. C. Giles, E. Diaz and C. Yuksel, **"Augmented Vertex Block Descent"**, *ACM Transactions on Graphics* 44(4) (SIGGRAPH 2025), article 90 ([doi:10.1145/3731195](https://doi.org/10.1145/3731195)): the augmented Lagrangian on VBD, hard constraints, the stiffness ramp, the friction cone, the warm start.
 2. A. H. Chen, Z. Liu, Y. Yang and C. Yuksel, **"Vertex Block Descent"**, *ACM Transactions on Graphics* 43(4) (SIGGRAPH 2024), article 116 ([doi:10.1145/3658179](https://doi.org/10.1145/3658179)): the method it extends.
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

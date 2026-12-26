@@ -1,6 +1,6 @@
 Extended position based dynamics on the grid's springs in GLSL fragment shaders: **GPU XPBD** (#78). XPBD [1] gives each constraint a compliance, the inverse of a real stiffness, and a Lagrange multiplier that adds up over a step's iterations, so the cloth is as stiff as its springs say however many iterations it gets (see [[XPBD]] for the method on the CPU). With many small substeps of one or two iterations ("small steps" [2]) it converges quickly.
 
-* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUXPBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUXPBD.html)), and as the method **GPU XPBD (GLSL)** of the web app ([23](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=23)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUXPBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUXPBD.html)), and as the method **GPU XPBD (GLSL)** of the web app ([24](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=24)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `OpenCloth_XPBD_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_XPBD_GLSL_GPGPU` with CMake), `demos/xpbd_glsl/main.cpp`, and the same method in the C++ app. It uses `demos/common/gpu_xpbd.h` (OpenGL 3.3).
 
 The shaders are in `shaders/xpbd/`, written once for both apps; the prediction and the friction are GPU PBD's (`shaders/pbd/`). `opencloth::GridXpbd` (`core/include/opencloth/grid_xpbd.h`, and `GridXpbd` in `web/app/core.js`) computes the same on the CPU, operation for operation.
@@ -78,4 +78,4 @@ With the defaults (10 substeps of 2 iterations, every kind of spring on), a subs
 3. M. Macklin, M. Müller, N. Chentanez and T.-Y. Kim, **"Unified Particle Physics for Real-Time Applications"**, *ACM Transactions on Graphics* 33(4) (SIGGRAPH 2014), 153:1–153:12 ([doi:10.1145/2601097.2601152](https://doi.org/10.1145/2601097.2601152)): a parallel (Jacobi) position-based solver on the GPU, the corrections averaged by the number of constraints.
 4. S. Green, **"Stupid OpenGL Shader Tricks"**, NVIDIA, Game Developers Conference 2003: position-based cloth in fragment shaders, whose Verlet pass GPU XPBD predicts with (see [[Position-Based Cloth on the GPU]]).
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

@@ -1,6 +1,6 @@
 Meshless finite elements in GLSL fragment shaders: **GPU Meshless FEM** (#81). This is Müller et al.'s point-based elasticity [1] on the soft body: each particle (a "phyxel") fits its deformation gradient to its nearest neighbours by moving least squares, with no mesh. The CPU method is [[Meshless FEM]]. It is the first GPU method in OpenCloth that is not on a grid, and it brings the piece the methods beyond the grid need: **index lists in textures**.
 
-* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUMeshless.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMeshless.html)), and as the method **GPU Meshless FEM (GLSL)** of the web app ([29](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=29)). It uses `web/app/gpu_method.js` (`GpuMeshlessFem`; three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUMeshless.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUMeshless.html)), and as the method **GPU Meshless FEM (GLSL)** of the web app ([30](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=30)). It uses `web/app/gpu_method.js` (`GpuMeshlessFem`; three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `OpenCloth_MeshlessFEM_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_MeshlessFEM_GLSL_GPGPU` with CMake), `demos/meshless_glsl/main.cpp`, which simulates the 0.1 demo's block of 10 × 5 × 5 phyxels. The same method is in the C++ app. It uses `demos/common/gpu_meshless.h` (OpenGL 3.3).
 
 The shaders are in `shaders/meshless/` and `shaders/common/` (`lists.glsl`, `mesh_normals.frag`), written once for both apps. `opencloth::ListMeshlessFem` (`core/include/opencloth/list_meshless_fem.h`, and `ListMeshlessFem` in `web/app/core.js`) computes the same on the CPU, operation for operation.
@@ -63,7 +63,7 @@ The grid's normals come from the neighbours on the grid. A body's come from its 
 ## What it is not (yet)
 
 * No self-collision: GPU self-collision (#76) is built on the grid.
-* The app runs it on the soft body only, as the CPU Meshless FEM: phyxels in a plane cannot fit a 3D deformation. The meshless cloth (#90) is a different model, a Kirchhoff-Love shell with shape functions in the cloth's own plane.
+* The app runs it on the soft body only, as the CPU Meshless FEM: phyxels in a plane cannot fit a 3D deformation. The meshless cloth (#90, [[Meshless Cloth]]) is a different model, a Kirchhoff-Love shell with shape functions in the cloth's own plane.
 * The soft body's tetrahedra use the same lists in GPU Corotated FEM: each particle's tetrahedra (see [[Corotated FEM on the GPU]]).
 
 ## References

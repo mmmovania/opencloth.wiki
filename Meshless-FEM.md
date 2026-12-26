@@ -60,7 +60,7 @@ So the demo's neighbour lists are recorded with its positions in `core/tests/ref
 
 ## In the app
 
-Meshless FEM simulates the scene's soft body, the foam beam of 10 × 3 × 3 cubes of 20 cm (see [[Corotated FEM]]). Its 176 particles are the phyxels; the tetrahedra are not used except to draw the surface. Meshless FEM is for solids only: a cloth's points lie in a plane, where the moving least squares fit cannot recover a 3D deformation (Aᵢ is singular). With the cloth scene selected it shows the soft body.
+Meshless FEM simulates the scene's soft body, the foam beam of 10 × 3 × 3 cubes of 20 cm (see [[Corotated FEM]]). Its 176 particles are the phyxels; the tetrahedra are not used except to draw the surface. Meshless FEM is for solids only: a cloth's points lie in a plane, where the moving least squares fit cannot recover a 3D deformation (Aᵢ is singular). With the cloth scene selected it shows the soft body. The meshless method for cloth is [[Meshless Cloth]], whose shape functions live in the cloth's own 2D plane.
 
 * **Material**: the same as Corotated FEM's beam (E = 30 kPa, ν = 0.33, 15 kg/m³), with the masses scaled to the beam's weight. With ten neighbours the phyxels are stiffer than the tetrahedra: the beam sags about 9 cm, where Corotated FEM's sags 30.
 * **Substeps**: 16 a frame. Leapfrog is explicit: too few for the material and the beam blows up. **Auto substeps** (on by default) raises them to what the material needs, found again whenever Young's modulus, Poisson's ratio, the volume stiffness or the mass damping change. The step costs about half a millisecond in the C++ app at 16 substeps.

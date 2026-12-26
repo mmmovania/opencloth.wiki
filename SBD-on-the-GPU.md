@@ -1,6 +1,6 @@
 Strain based dynamics on the grid's triangles in GLSL fragment shaders: **GPU SBD** (#78). SBD [1] constrains the entries of each triangle's strain tensor in directions of the material's own, rather than the lengths of its edges: stretch along the warp, stretch along the weft and the shear between them, each with its own stiffness, so a cloth can stretch more one way than the other (see [[Strain Based Dynamics]] for the method on the CPU, which follows [1] and the author's Game Engine Gems 3 chapter [2]).
 
-* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUSBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUSBD.html)), and as the method **GPU SBD (GLSL)** of the web app ([24](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=24)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUSBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUSBD.html)), and as the method **GPU SBD (GLSL)** of the web app ([25](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=25)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `OpenCloth_SBD_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_SBD_GLSL_GPGPU` with CMake), `demos/sbd_glsl/main.cpp`, and the same method in the C++ app. It uses `demos/common/gpu_sbd.h` (OpenGL 3.3).
 
 The shaders are in `shaders/sbd/`, written once for both apps; the prediction and the friction are GPU PBD's (`shaders/pbd/`). `opencloth::GridSbd` (`core/include/opencloth/grid_sbd.h`, and `GridSbd` in `web/app/core.js`) computes the same on the CPU, operation for operation.
@@ -85,4 +85,4 @@ With the defaults (one step of 10 iterations a frame, every mode but the area on
 4. M. Macklin, M. Müller, N. Chentanez and T.-Y. Kim, **"Unified Particle Physics for Real-Time Applications"**, *ACM Transactions on Graphics* 33(4) (SIGGRAPH 2014), 153:1–153:12 ([doi:10.1145/2601097.2601152](https://doi.org/10.1145/2601097.2601152)): a parallel (Jacobi) position-based solver, the corrections averaged by the number of constraints.
 5. S. Green, **"Stupid OpenGL Shader Tricks"**, NVIDIA, Game Developers Conference 2003: position-based cloth in fragment shaders, whose Verlet pass GPU SBD predicts with (see [[Position-Based Cloth on the GPU]]).
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

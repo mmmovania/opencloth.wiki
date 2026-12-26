@@ -1,6 +1,6 @@
 Vertex block descent in GLSL fragment shaders: **GPU VBD** (#79). Vertex block descent [1] finds implicit Euler's step by Gauss-Seidel over the particles: each particle in turn moves by one Newton step on its own 3 × 3 block, with its neighbours held, and every such move lowers the step's variational energy. Particles that share no energy do not depend on each other, so with the particles coloured, all those of a colour move at once. On the GPU that is one fragment pass a colour. The CPU method is [[Vertex Block Descent]].
 
-* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUVBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUVBD.html)), and as the method **GPU VBD (GLSL)** of the web app ([26](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=26)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUVBD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUVBD.html)), and as the method **GPU VBD (GLSL)** of the web app ([27](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=27)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `OpenCloth_VBD_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_VBD_GLSL_GPGPU` with CMake), `demos/vbd_glsl/main.cpp`, and the same method in the C++ app. It uses `demos/common/gpu_vbd.h` (OpenGL 3.3).
 
 The shaders are in `shaders/vbd/`, written once for both apps; y comes from GPU PBD's prediction pass (`shaders/pbd/integrate.frag`). `opencloth::GridVbd` (`core/include/opencloth/grid_vbd.h`, and `GridVbd` in `web/app/core.js`) computes the same on the CPU, operation for operation.
@@ -82,4 +82,4 @@ Its augmented form, with hard springs and contacts, is [[AVBD on the GPU]].
 
 1. A. H. Chen, Z. Liu, Y. Yang and C. Yuksel, **"Vertex Block Descent"**, *ACM Transactions on Graphics* 43(4) (SIGGRAPH 2024), article 116 ([doi:10.1145/3658179](https://doi.org/10.1145/3658179)): the method, graph colouring for the GPU, the per-vertex Newton step, penalty contacts with friction, the initial guesses.
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

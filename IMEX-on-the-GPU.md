@@ -1,6 +1,6 @@
 The mass-spring cloth of the 0.1 demo `OpenCloth_IMEX` in GLSL fragment shaders: **GPU IMEX** (#77), the implicit-explicit integration of Desbrun, Schröder and Barr [1] (see [[IMEX Integration]] for the method on the CPU). Each step filters the forces through one constant matrix, A = M + h² L, removes the rotation the filter adds, and applies the springs' damping exactly along each spring.
 
-* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUIMEX.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUIMEX.html)), and as the method **GPU IMEX (GLSL)** of the web app ([22](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=22)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUIMEX.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUIMEX.html)), and as the method **GPU IMEX (GLSL)** of the web app ([23](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=23)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `OpenCloth_IMEX_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_IMEX_GLSL_GPGPU` with CMake), `demos/imex_glsl/main.cpp`, and the same method in the C++ app. It uses `demos/common/gpu_imex.h` (OpenGL 3.3).
 
 The shaders are in `shaders/imex/` and `shaders/linear_algebra/`, written once for both apps. `opencloth::GridImex` (`core/include/opencloth/grid_imex.h`, and `GridImex` in `web/app/core.js`) computes the same on the CPU, operation for operation.
@@ -64,4 +64,4 @@ With the defaults (8 substeps in the 0.1 scene, 20 conjugate gradient iterations
 4. D. Baraff and A. Witkin, **"Large Steps in Cloth Simulation"**, SIGGRAPH 1998: the implicit step IMEX approximates ([[Implicit Euler]]).
 5. X. Provot, **"Deformation Constraints in a Mass-Spring Model to Describe Rigid Cloth Behavior"**, *Graphics Interface '95*, pp. 147–154 ([doi:10.20380/GI1995.17](https://doi.org/10.20380/GI1995.17)): the strain limiting.
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

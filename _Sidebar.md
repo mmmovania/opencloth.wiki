@@ -20,6 +20,7 @@
 * [[IMEX Integration]]
 * [[Corotated FEM]]
 * [[Meshless FEM]]
+* [[Meshless Cloth]]
 * [[XPBD]]
 * [[Strain Based Dynamics]]
 * [[Vertex Block Descent]]

@@ -1,6 +1,6 @@
 Projective dynamics in GLSL fragment shaders: **GPU PD** (#80). Projective dynamics [1, 2] finds implicit Euler's step by alternating a local step, every constraint projected onto its set, and a global step, one linear system whose matrix never changes. The CPU method factors that matrix once (see [[Projective Dynamics]]). On the GPU each iteration is instead one pass that does the local step and one Jacobi sweep of the global step together, accelerated across the iterations by Chebyshev's semi-iterative method, as Wang proposed for the GPU [3].
 
-* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUPD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUPD.html)), and as the method **GPU PD (GLSL)** of the web app ([25](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=25)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
+* **In the browser,** on a page of its own, `web/WebGLOpenClothGPUPD.html` ([live](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothGPUPD.html)), and as the method **GPU PD (GLSL)** of the web app ([26](https://raw.githack.com/mmmovania/opencloth/master/web/WebGLOpenClothApp.html?method=26)). It uses `web/app/gpu_method.js` (three.js render targets, GLSL ES 3.0).
 * **In C++:** the demo `OpenCloth_PD_GLSL(GPGPU)` of `visual_studio_project\opencloth.sln` (`OpenCloth_PD_GLSL_GPGPU` with CMake), `demos/pd_glsl/main.cpp`, and the same method in the C++ app. It uses `demos/common/gpu_pd.h` (OpenGL 3.3).
 
 The shader is `shaders/pd/iterate.frag`, written once for both apps; y comes from GPU PBD's prediction pass (`shaders/pbd/integrate.frag`), which now also takes the mouse as a spring force. `opencloth::GridPd` (`core/include/opencloth/grid_pd.h`, and `GridPd` in `web/app/core.js`) computes the same on the CPU, operation for operation.
@@ -92,4 +92,4 @@ With the 0.1 scene's substeps, 10 iterations are already within 9 µm of the exa
 3. H. Wang, **"A Chebyshev Semi-Iterative Approach for Accelerating Projective and Position-based Dynamics"**, *ACM Transactions on Graphics* 34(6) (SIGGRAPH Asia 2015) ([doi:10.1145/2816795.2818063](https://doi.org/10.1145/2816795.2818063)): the global step by Jacobi on the GPU, and Chebyshev's acceleration with an estimated spectral radius.
 4. H. Wang and Y. Yang, **"Descent Methods for Elastic Body Simulation on the GPU"**, *ACM Transactions on Graphics* 35(6) (SIGGRAPH Asia 2016) ([doi:10.1145/2980179.2980236](https://doi.org/10.1145/2980179.2980236)): projective dynamics and its accelerated form seen as descent methods, preconditioned by Jacobi with Chebyshev, on the GPU.
 
-_Last modified: 24 December 2026_
+_Last modified: 26 December 2026_

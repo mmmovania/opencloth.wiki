@@ -99,6 +99,7 @@ A feasibility study (23 December 2026) found every method through VBD and AVBD f
 * projective dynamics: the global step by Jacobi with Chebyshev acceleration (Wang 2015; Wang and Yang 2016), in place of the prefactored matrix: one pass an iteration with the local step, rho from a bound (done, see [[Projective Dynamics on the GPU]]) (#80)
 * corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006) (#52; done, see [[Corotated FEM on the GPU]])
 * meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81; done: see [[Meshless FEM on the GPU]] and, for the tetrahedra, [[Corotated FEM on the GPU]])
+* the meshless cloth (#90; Yuan et al. 2009): a Kirchhoff-Love shell with radial basis shape functions in the cloth's own plane, on the CPU first (done, see [[Meshless Cloth]]), then on the GPU with index lists
 * the contact scenes' rows for every GPU method in [[Contact Benchmarks]], with times from a desktop GPU
 
 ### 0.65: Every method on GPU compute
