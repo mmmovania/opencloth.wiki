@@ -98,7 +98,7 @@ A feasibility study (23 December 2026) found every method through VBD and AVBD f
 * Vertex Block Descent and its augmented form: one pass per colour, a 3 x 3 Newton step per particle, the self-collision's contacts as per-particle terms (#79; done, five colours on the grid, see [[VBD on the GPU]] and [[AVBD on the GPU]])
 * projective dynamics: the global step by Jacobi with Chebyshev acceleration (Wang 2015; Wang and Yang 2016), in place of the prefactored matrix: one pass an iteration with the local step, rho from a bound (done, see [[Projective Dynamics on the GPU]]) (#80)
 * corotated linear FEM for cloth (Rodriguez-Navarro and Susin, VRIPHYS 2006) (#52; done, see [[Corotated FEM on the GPU]])
-* meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81; meshless FEM done, see [[Meshless FEM on the GPU]]; the tetrahedra next)
+* meshless FEM and the soft body's tetrahedra: neighbour and element lists in index textures (#81; done: see [[Meshless FEM on the GPU]] and, for the tetrahedra, [[Corotated FEM on the GPU]])
 * the contact scenes' rows for every GPU method in [[Contact Benchmarks]], with times from a desktop GPU
 
 ### 0.65: Every method on GPU compute

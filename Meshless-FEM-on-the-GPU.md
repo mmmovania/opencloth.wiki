@@ -64,7 +64,7 @@ The grid's normals come from the neighbours on the grid. A body's come from its 
 
 * No self-collision: GPU self-collision (#76) is built on the grid.
 * The app runs it on the soft body only, as the CPU Meshless FEM: phyxels in a plane cannot fit a 3D deformation. The meshless cloth (#90) is a different model, a Kirchhoff-Love shell with shape functions in the cloth's own plane.
-* The soft body's tetrahedra on the GPU (GPU Corotated FEM for solids) come next, with the same lists: each particle's tetrahedra.
+* The soft body's tetrahedra use the same lists in GPU Corotated FEM: each particle's tetrahedra (see [[Corotated FEM on the GPU]]).
 
 ## References
 
